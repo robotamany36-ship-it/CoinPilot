@@ -1,0 +1,637 @@
+
+import { useEffect, useRef, useState } from 'react'
+import './News.css'
+
+const API_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/crypto-news`
+
+const newsTranslations = {
+  ru: {
+    title: 'Криптоновости', description: 'Главные события и новости криптовалютного рынка.',
+    refresh: '↻ Обновить', updating: 'Обновление...', all: 'Все новости',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Регулирование', altcoins: 'Альткоины',
+    search: 'Поиск новостей...', loading: 'Загружаем последние новости...',
+    found: 'Найдено публикаций:', updatingFeed: 'Обновляем ленту...',
+    autoUpdate: 'Автообновление каждые 5 минут', read: 'Читать оригинал ↗',
+    empty: 'По этому запросу новостей не найдено.', noDate: 'Дата не указана',
+    noSource: 'Криптоновости', error: 'Сервис новостей временно недоступен.',
+    formatError: 'Сервис вернул неверный формат данных.',
+    loadError: 'Не удалось загрузить новости.',
+    staleWarning: 'Не удалось обновить новости. Показаны ранее загруженные публикации.',
+    retry: 'Попробовать снова',
+    footer: 'Новости собираются CoinPilot из RSS-лент CoinDesk, Cointelegraph, Decrypt и The Block. Публикации принадлежат их первоначальным источникам.'
+  },
+  en: {
+    title: 'Crypto News', description: 'The latest events and news from the cryptocurrency market.',
+    refresh: '↻ Refresh', updating: 'Updating...', all: 'All news',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Regulation', altcoins: 'Altcoins',
+    search: 'Search news...', loading: 'Loading latest news...',
+    found: 'Articles found:', updatingFeed: 'Updating feed...',
+    autoUpdate: 'Auto-refresh every 5 minutes', read: 'Read original ↗',
+    empty: 'No news found for this search.', noDate: 'Date unavailable',
+    noSource: 'Crypto News', error: 'The news service is temporarily unavailable.',
+    formatError: 'The service returned an invalid data format.',
+    loadError: 'Could not load news.',
+    staleWarning: 'Could not refresh the news. Previously loaded articles are still displayed.',
+    retry: 'Try again',
+    footer: 'News is aggregated by CoinPilot from RSS feeds by CoinDesk, Cointelegraph, Decrypt, and The Block. Articles remain the property of their original publishers.'
+  },
+  de: {
+    title: 'Krypto-Nachrichten', description: 'Die wichtigsten Ereignisse und Nachrichten vom Kryptowährungsmarkt.',
+    refresh: '↻ Aktualisieren', updating: 'Wird aktualisiert...', all: 'Alle Nachrichten',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Regulierung', altcoins: 'Altcoins',
+    search: 'Nachrichten suchen...', loading: 'Neueste Nachrichten werden geladen...',
+    found: 'Gefundene Artikel:', updatingFeed: 'Feed wird aktualisiert...',
+    autoUpdate: 'Automatische Aktualisierung alle 5 Minuten', read: 'Original lesen ↗',
+    empty: 'Keine Nachrichten für diese Suche gefunden.', noDate: 'Datum nicht verfügbar',
+    noSource: 'Krypto-Nachrichten', error: 'Der Nachrichtendienst ist vorübergehend nicht verfügbar.',
+    formatError: 'Der Dienst hat ein ungültiges Datenformat zurückgegeben.',
+    loadError: 'Nachrichten konnten nicht geladen werden.',
+    staleWarning: 'Die Nachrichten konnten nicht aktualisiert werden. Zuvor geladene Artikel werden weiterhin angezeigt.',
+    retry: 'Erneut versuchen',
+    footer: 'CoinPilot bündelt Nachrichten aus den RSS-Feeds von CoinDesk, Cointelegraph, Decrypt und The Block. Die Veröffentlichungen gehören ihren jeweiligen Originalquellen.'
+  },
+  uk: {
+    title: 'Криптоновини', description: 'Головні події та новини криптовалютного ринку.',
+    refresh: '↻ Оновити', updating: 'Оновлення...', all: 'Усі новини',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Регулювання', altcoins: 'Альткоїни',
+    search: 'Пошук новин...', loading: 'Завантажуємо останні новини...',
+    found: 'Знайдено публікацій:', updatingFeed: 'Оновлюємо стрічку...',
+    autoUpdate: 'Автооновлення кожні 5 хвилин', read: 'Читати оригінал ↗',
+    empty: 'За цим запитом новин не знайдено.', noDate: 'Дату не вказано',
+    noSource: 'Криптоновини', error: 'Сервіс новин тимчасово недоступний.',
+    formatError: 'Сервіс повернув неправильний формат даних.',
+    loadError: 'Не вдалося завантажити новини.',
+    staleWarning: 'Не вдалося оновити новини. Раніше завантажені публікації залишаються на екрані.',
+    retry: 'Спробувати знову',
+    footer: 'CoinPilot збирає новини з RSS-стрічок CoinDesk, Cointelegraph, Decrypt і The Block. Публікації належать їхнім першоджерелам.'
+  },
+  es: {
+    title: 'Noticias cripto', description: 'Los principales acontecimientos y noticias del mercado de criptomonedas.',
+    refresh: '↻ Actualizar', updating: 'Actualizando...', all: 'Todas las noticias',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Regulación', altcoins: 'Altcoins',
+    search: 'Buscar noticias...', loading: 'Cargando las últimas noticias...',
+    found: 'Publicaciones encontradas:', updatingFeed: 'Actualizando el contenido...',
+    autoUpdate: 'Actualización automática cada 5 minutos', read: 'Leer original ↗',
+    empty: 'No se encontraron noticias para esta búsqueda.', noDate: 'Fecha no disponible',
+    noSource: 'Noticias cripto', error: 'El servicio de noticias no está disponible temporalmente.',
+    formatError: 'El servicio devolvió un formato de datos no válido.',
+    loadError: 'No se pudieron cargar las noticias.',
+    staleWarning: 'No se pudieron actualizar las noticias. Se siguen mostrando las publicaciones anteriores.',
+    retry: 'Intentar de nuevo',
+    footer: 'CoinPilot recopila noticias de los canales RSS de CoinDesk, Cointelegraph, Decrypt y The Block. Las publicaciones pertenecen a sus fuentes originales.'
+  },
+  fr: {
+    title: 'Actualités crypto', description: 'Les principaux événements et actualités du marché des cryptomonnaies.',
+    refresh: '↻ Actualiser', updating: 'Actualisation...', all: 'Toutes les actualités',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Réglementation', altcoins: 'Altcoins',
+    search: 'Rechercher des actualités...', loading: 'Chargement des dernières actualités...',
+    found: 'Publications trouvées :', updatingFeed: 'Mise à jour du fil...',
+    autoUpdate: 'Actualisation automatique toutes les 5 minutes', read: 'Lire l’original ↗',
+    empty: 'Aucune actualité trouvée pour cette recherche.', noDate: 'Date indisponible',
+    noSource: 'Actualités crypto', error: 'Le service d’actualités est temporairement indisponible.',
+    formatError: 'Le service a renvoyé un format de données invalide.',
+    loadError: 'Impossible de charger les actualités.',
+    staleWarning: 'Impossible de mettre à jour les actualités. Les publications précédemment chargées restent affichées.',
+    retry: 'Réessayer',
+    footer: 'CoinPilot regroupe les actualités des flux RSS de CoinDesk, Cointelegraph, Decrypt et The Block. Les publications appartiennent à leurs sources originales.'
+  },
+  pt: {
+    title: 'Notícias cripto', description: 'Os principais acontecimentos e notícias do mercado de criptomoedas.',
+    refresh: '↻ Atualizar', updating: 'Atualizando...', all: 'Todas as notícias',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Regulamentação', altcoins: 'Altcoins',
+    search: 'Pesquisar notícias...', loading: 'Carregando as últimas notícias...',
+    found: 'Publicações encontradas:', updatingFeed: 'Atualizando o feed...',
+    autoUpdate: 'Atualização automática a cada 5 minutos', read: 'Ler original ↗',
+    empty: 'Nenhuma notícia encontrada para esta pesquisa.', noDate: 'Data indisponível',
+    noSource: 'Notícias cripto', error: 'O serviço de notícias está temporariamente indisponível.',
+    formatError: 'O serviço retornou um formato de dados inválido.',
+    loadError: 'Não foi possível carregar as notícias.',
+    staleWarning: 'Não foi possível atualizar as notícias. As publicações carregadas anteriormente continuam visíveis.',
+    retry: 'Tentar novamente',
+    footer: 'A CoinPilot reúne notícias dos feeds RSS da CoinDesk, Cointelegraph, Decrypt e The Block. As publicações pertencem às suas fontes originais.'
+  },
+  tr: {
+    title: 'Kripto Haberleri', description: 'Kripto para piyasasındaki önemli gelişmeler ve haberler.',
+    refresh: '↻ Yenile', updating: 'Güncelleniyor...', all: 'Tüm haberler',
+    bitcoin: 'Bitcoin', ethereum: 'Ethereum', defi: 'DeFi',
+    regulation: 'Düzenlemeler', altcoins: 'Altcoinler',
+    search: 'Haberlerde ara...', loading: 'Son haberler yükleniyor...',
+    found: 'Bulunan yayınlar:', updatingFeed: 'Akış güncelleniyor...',
+    autoUpdate: 'Her 5 dakikada bir otomatik güncelleme', read: 'Orijinali oku ↗',
+    empty: 'Bu aramayla ilgili haber bulunamadı.', noDate: 'Tarih belirtilmemiş',
+    noSource: 'Kripto Haberleri', error: 'Haber servisi geçici olarak kullanılamıyor.',
+    formatError: 'Servis geçersiz bir veri biçimi döndürdü.',
+    loadError: 'Haberler yüklenemedi.',
+    staleWarning: 'Haberler güncellenemedi. Daha önce yüklenen yayınlar gösterilmeye devam ediyor.',
+    retry: 'Tekrar dene',
+    footer: 'CoinPilot, CoinDesk, Cointelegraph, Decrypt ve The Block RSS akışlarından haberleri bir araya getirir. Yayınlar kendi kaynaklarına aittir.'
+  }
+}
+
+const locales = {
+  ru: 'ru-RU', en: 'en-US', de: 'de-DE', uk: 'uk-UA',
+  es: 'es-ES', fr: 'fr-FR', pt: 'pt-PT', tr: 'tr-TR'
+}
+
+const categoryIds = ['all', 'bitcoin', 'ethereum', 'defi', 'regulation', 'altcoins']
+
+const categoryWords = {
+  bitcoin: [
+    'bitcoin', 'btc', 'bitcoin network', 'bitcoin mining',
+    'bitcoin etf', 'bitcoin wallet', 'bitcoin holders',
+    'bitcoin price', 'bitcoin supply', 'bitcoin market',
+    'bitcoin transaction', 'bitcoin blockchain'
+  ],
+  ethereum: [
+    'ethereum', 'ether', 'eth', 'ethereum network',
+    'ethereum foundation', 'ethereum etf', 'ethereum blockchain'
+  ],
+  defi: [
+    'defi', 'decentralized finance', 'decentralised finance',
+    'decentralized exchange', 'decentralised exchange',
+    'decentralized lending', 'defi protocol', 'liquidity pool',
+    'yield farming', 'on-chain lending', 'perpetual dex',
+    'decentralized finance protocol'
+  ],
+  regulation: [
+    'crypto regulation', 'crypto regulatory', 'crypto legislation',
+    'crypto compliance', 'crypto sanctions', 'crypto lawsuit',
+    'crypto ban', 'crypto law', 'digital asset law',
+    'crypto tax', 'crypto policy', 'crypto exchange regulation',
+    'bitcoin regulation', 'ethereum regulation',
+    'sec crypto', 'cftc crypto', 'mica crypto',
+    'fca crypto', 'crypto government'
+  ],
+  altcoins: [
+    'altcoin', 'altcoins', 'solana', 'sol', 'xrp', 'ripple',
+    'bnb', 'binance coin', 'cardano', 'ada', 'dogecoin', 'doge',
+    'avalanche', 'avax', 'toncoin', 'ton network', 'polkadot',
+    'dot', 'chainlink', 'link', 'litecoin', 'ltc', 'sui',
+    'aptos', 'near protocol', 'tron', 'trx', 'zcash', 'zec'
+  ]
+}
+
+const cryptoRelevanceWords = [
+  'crypto', 'cryptocurrency', 'cryptocurrencies', 'bitcoin', 'btc',
+  'ethereum', 'blockchain', 'digital asset', 'digital assets',
+  'token', 'tokens', 'tokenized', 'tokenised', 'tokenization',
+  'tokenisation', 'stablecoin', 'stablecoins', 'altcoin', 'altcoins',
+  'defi', 'web3', 'nft', 'crypto exchange', 'crypto market',
+  'crypto etf', 'bitcoin etf', 'ethereum etf', 'crypto wallet',
+  'crypto mining', 'cryptographic', 'smart contract',
+  'smart contracts', 'on-chain', 'on chain', 'digital currency',
+  'digital currencies', 'decentralized finance',
+  'decentralised finance', 'solana', 'xrp', 'cardano',
+  'dogecoin', 'avalanche', 'polkadot', 'chainlink',
+  'litecoin', 'zcash', 'hyperliquid'
+]
+
+function valueToText(value) {
+  if (typeof value === 'string' || typeof value === 'number') return String(value)
+  if (Array.isArray(value)) return value.map(valueToText).join(' ')
+  if (value && typeof value === 'object') {
+    return [value.name, value.label, value.symbol, value.slug, value.title]
+      .filter(Boolean).map(valueToText).join(' ')
+  }
+  return ''
+}
+
+function normalizeText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function getArticleText(article) {
+  return [
+    article.title, article.description, article.source,
+    article.category, article.categories, article.tags,
+    article.coins, article.symbols, article.tickers
+  ].map(valueToText).join(' ')
+}
+
+function getMainArticleText(article) {
+  return normalizeText([article.title, article.description].map(valueToText).join(' '))
+}
+
+function getMetadataText(article) {
+  return normalizeText([
+    article.category, article.categories, article.tags,
+    article.coins, article.symbols, article.tickers
+  ].map(valueToText).join(' '))
+}
+
+function containsTerm(text, term) {
+  const normalizedText = normalizeText(text)
+  const normalizedTerm = normalizeText(term)
+  if (!normalizedText || !normalizedTerm) return false
+
+  const escaped = normalizedTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(^| )${escaped}( |$)`).test(normalizedText)
+}
+
+function matchesAnyTerm(text, words) {
+  return words.some(word => containsTerm(text, word))
+}
+
+function isRelevantArticle(article) {
+  const mainText = getMainArticleText(article)
+  const metadataText = getMetadataText(article)
+
+  return (
+    matchesAnyTerm(mainText, cryptoRelevanceWords) ||
+    matchesAnyTerm(metadataText, cryptoRelevanceWords)
+  )
+}
+
+// Для Bitcoin заголовок сам по себе недостаточен.
+// Проверяем, подтверждает ли описание тему статьи.
+function isBitcoinArticle(article) {
+  const title = normalizeText(article.title)
+  const description = normalizeText(article.description)
+  const metadata = getMetadataText(article)
+
+  const directBitcoinTerms = [
+    'bitcoin price', 'bitcoin mining', 'bitcoin etf',
+    'bitcoin wallet', 'bitcoin holders', 'bitcoin supply',
+    'bitcoin network', 'bitcoin transaction', 'bitcoin market',
+    'bitcoin blockchain', 'btc price', 'btc holders',
+    'btc supply', 'btc mining', 'btc etf'
+  ]
+
+  if (matchesAnyTerm(metadata, ['bitcoin', 'btc'])) return true
+
+  const titleHasBitcoin = containsTerm(title, 'bitcoin') || containsTerm(title, 'btc')
+  const descriptionHasBitcoin = containsTerm(description, 'bitcoin') || containsTerm(description, 'btc')
+
+  if (!titleHasBitcoin && !descriptionHasBitcoin) return false
+  if (descriptionHasBitcoin) return true
+
+  return matchesAnyTerm(title, directBitcoinTerms)
+}
+
+function matchesCategory(article, category) {
+  if (category === 'all') return true
+
+  if (category === 'bitcoin') return isBitcoinArticle(article)
+
+  const mainText = getMainArticleText(article)
+  const metadataText = getMetadataText(article)
+  const words = categoryWords[category] || []
+
+  return (
+    matchesAnyTerm(mainText, words) ||
+    matchesAnyTerm(metadataText, words)
+  )
+}
+
+function isSafeUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return false
+  try {
+    const url = new URL(value.trim())
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
+// Убираем tracking-параметры, чтобы одна ссылка не считалась разной.
+function canonicalUrl(value) {
+  if (!isSafeUrl(value)) return ''
+
+  try {
+    const url = new URL(value.trim())
+    url.hash = ''
+    url.search = ''
+    return `${url.hostname.replace(/^www\./, '')}${url.pathname}`
+      .replace(/\/+$/, '')
+      .toLowerCase()
+  } catch {
+    return ''
+  }
+}
+
+function titleTokens(value) {
+  return new Set(
+    normalizeText(value)
+      .split(' ')
+      .filter(word => word.length > 2 && ![
+        'the', 'and', 'for', 'with', 'from', 'that',
+        'this', 'are', 'was', 'has', 'have'
+      ].includes(word))
+  )
+}
+
+function titleSimilarity(first, second) {
+  const a = titleTokens(first)
+  const b = titleTokens(second)
+
+  if (!a.size || !b.size) return 0
+
+  let common = 0
+  for (const word of a) {
+    if (b.has(word)) common++
+  }
+
+  return common / (a.size + b.size - common)
+}
+
+function getArticleTimestamp(article) {
+  const value = article.pubDate || article.publishedAt || article.date
+  const timestamp = value ? new Date(value).getTime() : 0
+  return Number.isNaN(timestamp) ? 0 : timestamp
+}
+
+// Оставляем более свежую публикацию, удаляем точные
+// и почти одинаковые заголовки.
+function removeDuplicateArticles(articles) {
+  const sorted = [...articles].sort(
+    (a, b) => getArticleTimestamp(b) - getArticleTimestamp(a)
+  )
+
+  const result = []
+  const seenUrls = new Set()
+
+  for (const article of sorted) {
+    const url = canonicalUrl(article.link || article.url)
+
+    if (url && seenUrls.has(url)) continue
+
+    const duplicate = result.some(existing => {
+      const similarity = titleSimilarity(article.title, existing.title)
+      return similarity >= 0.88
+    })
+
+    if (duplicate) continue
+
+    if (url) seenUrls.add(url)
+    result.push(article)
+  }
+
+  return result
+}
+
+function formatDate(value, locale, noDate) {
+  if (!value) return noDate
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return noDate
+
+  return date.toLocaleString(locale, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  })
+}
+
+function getArticleKey(article, index) {
+  return article.id || article.link || article.url ||
+    `${article.title || 'article'}-${index}`
+}
+
+export default function News({ language = 'ru' }) {
+  const t = newsTranslations[language] || newsTranslations.en
+  const locale = locales[language] || 'en-US'
+
+  const activeController = useRef(null)
+  const articlesRef = useRef([])
+
+  const [articles, setArticles] = useState([])
+  const [category, setCategory] = useState('all')
+  const [search, setSearch] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [updating, setUpdating] = useState(false)
+  const [error, setError] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadNews() {
+      if (activeController.current) activeController.current.abort()
+
+      const controller = new AbortController()
+      activeController.current = controller
+
+      setUpdating(true)
+      setError('')
+
+      if (articlesRef.current.length === 0) setLoading(true)
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          signal: controller.signal
+        })
+
+        if (!response.ok) throw new Error(t.error)
+
+        const result = await response.json()
+
+        if (!result || !Array.isArray(result.articles)) {
+          throw new Error(t.formatError)
+        }
+
+        const validArticles = result.articles.filter(article =>
+          article &&
+          typeof article === 'object' &&
+          !Array.isArray(article) &&
+          (typeof article.title === 'string' ||
+            typeof article.description === 'string')
+        )
+
+        const relevantArticles = validArticles.filter(isRelevantArticle)
+        const uniqueArticles = removeDuplicateArticles(relevantArticles)
+
+        if (active && !controller.signal.aborted) {
+          articlesRef.current = uniqueArticles
+          setArticles(uniqueArticles)
+          setError('')
+        }
+      } catch (err) {
+        if (active && err?.name !== 'AbortError' && !controller.signal.aborted) {
+          setError(
+            err.message === t.formatError || err.message === t.error
+              ? err.message
+              : t.loadError
+          )
+        }
+      } finally {
+        if (active && !controller.signal.aborted) {
+          setLoading(false)
+          setUpdating(false)
+        }
+      }
+    }
+
+    loadNews()
+    const interval = setInterval(loadNews, 5 * 60 * 1000)
+
+    return () => {
+      active = false
+      clearInterval(interval)
+
+      if (activeController.current) {
+        activeController.current.abort()
+        activeController.current = null
+      }
+    }
+  }, [reloadKey, language])
+
+  const normalizedSearch = normalizeText(search)
+
+  const filteredArticles = articles.filter(article => {
+    const matchesSearch =
+      !normalizedSearch ||
+      normalizeText(getArticleText(article)).includes(normalizedSearch)
+
+    return matchesCategory(article, category) && matchesSearch
+  })
+
+  const hasArticles = articles.length > 0
+  const showBlockingError = Boolean(error) && !hasArticles
+  const showRefreshWarning = Boolean(error) && hasArticles
+
+  return (
+    <main className="news-page">
+      <div className="news-heading">
+        <div>
+          <p className="news-eyebrow">COINPILOT INTELLIGENCE</p>
+          <h1>{t.title}</h1>
+          <p className="news-description">{t.description}</p>
+        </div>
+
+        <button
+          className="news-refresh"
+          onClick={() => setReloadKey(value => value + 1)}
+          disabled={updating}
+        >
+          {updating ? t.updating : t.refresh}
+        </button>
+      </div>
+
+      <div className="news-toolbar">
+        <div className="news-categories">
+          {categoryIds.map(id => (
+            <button
+              key={id}
+              className={category === id ? 'selected' : ''}
+              onClick={() => setCategory(id)}
+            >
+              {t[id]}
+            </button>
+          ))}
+        </div>
+
+        <input
+          type="search"
+          placeholder={t.search}
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+        />
+      </div>
+
+      {loading && !hasArticles && (
+        <div className="news-status">{t.loading}</div>
+      )}
+
+      {showBlockingError && (
+        <div className="news-error">
+          {error}
+          <button
+            onClick={() => setReloadKey(value => value + 1)}
+            disabled={updating}
+          >
+            {t.retry}
+          </button>
+        </div>
+      )}
+
+      {showRefreshWarning && (
+        <div className="news-error">
+          {t.staleWarning}
+          <button
+            onClick={() => setReloadKey(value => value + 1)}
+            disabled={updating}
+          >
+            {t.retry}
+          </button>
+        </div>
+      )}
+
+      {(!loading || hasArticles) && !showBlockingError && (
+        <>
+          <div className="news-results">
+            <span>{t.found} {filteredArticles.length}</span>
+            <span>{updating ? t.updatingFeed : t.autoUpdate}</span>
+          </div>
+
+          <div className="news-grid">
+            {filteredArticles.map((article, index) => {
+              const url = article.link || article.url
+              const safeUrl = isSafeUrl(url) ? url.trim() : null
+
+              const title =
+                typeof article.title === 'string' ? article.title : t.noSource
+
+              const source = valueToText(article.source) || t.noSource
+
+              const description =
+                typeof article.description === 'string' ? article.description : ''
+
+              const date = article.pubDate || article.publishedAt || article.date
+
+              return (
+                <article
+                  className="news-card"
+                  key={getArticleKey(article, index)}
+                >
+                  <div className="news-card-top">
+                    <span className="news-source">{source}</span>
+                    <span className="news-date">
+                      {formatDate(date, locale, t.noDate)}
+                    </span>
+                  </div>
+
+                  <h2>{title}</h2>
+
+                  {description && <p>{description}</p>}
+
+                  {safeUrl && (
+                    <a
+                      href={safeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.read}
+                    </a>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+
+          {filteredArticles.length === 0 && (
+            <div className="news-status">{t.empty}</div>
+          )}
+        </>
+      )}
+
+      <div className="news-footer">{t.footer}</div>
+    </main>
+  )
+}
+
+

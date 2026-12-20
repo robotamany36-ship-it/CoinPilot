@@ -1,0 +1,1093 @@
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { supabase } from './lib/supabase'
+import { translate } from './translations'
+import './Portfolio.css'
+
+const portfolioTranslations = {
+  en: {
+    eyebrow: 'YOUR CRYPTO ASSETS',
+    title: 'My portfolio',
+    description: 'Manage your crypto assets.',
+    refresh: 'Refresh',
+    value: 'Portfolio value',
+    invested: 'Invested',
+    profit: 'Total profit / loss',
+    realized: 'Realized profit',
+    unrealized: 'Unrealized profit',
+    add: 'Add transaction',
+    coin: 'Coin',
+    type: 'Transaction type',
+    buy: 'Buy',
+    sell: 'Sell',
+    quantity: 'Quantity',
+    price: 'Price per coin',
+    fee: 'Fee',
+    addButton: 'Add transaction',
+    saving: 'Saving...',
+    assets: 'My assets',
+    history: 'Transaction history',
+    date: 'Date',
+    operation: 'Operation',
+    amount: 'Amount',
+    noAssets: 'No assets yet. Add your first purchase.',
+    noHistory: 'Transaction history is empty.',
+    loading: 'Loading portfolio...',
+    login: 'Log in to CoinPilot to see your portfolio.',
+    invalidSymbol: 'Enter a valid coin symbol.',
+    invalidNumbers: 'Check the quantity, price and fee.',
+    insufficient: 'Not enough coins for this sale.',
+    saved: 'Transaction saved successfully.',
+    duplicate: 'This transaction has already been submitted. Please wait.',
+    example: 'For example BTC',
+    currency: 'Currency',
+    rateError: 'Could not retrieve the exchange rate. Please try again.',
+    loadError: 'Could not load portfolio transactions.',
+    cost: 'Cost basis',
+    proceeds: 'Sale proceeds'
+  },
+  de: {
+    eyebrow: 'DEINE KRYPTO-ASSETS',
+    title: 'Mein Portfolio',
+    description: 'Verwalte deine Krypto-Assets.',
+    refresh: 'Aktualisieren',
+    value: 'Portfoliowert',
+    invested: 'Investiert',
+    profit: 'Gesamtgewinn / -verlust',
+    realized: 'Realisierter Gewinn',
+    unrealized: 'Nicht realisierter Gewinn',
+    add: 'Transaktion hinzufügen',
+    coin: 'Coin',
+    type: 'Transaktionstyp',
+    buy: 'Kauf',
+    sell: 'Verkauf',
+    quantity: 'Menge',
+    price: 'Preis pro Coin',
+    fee: 'Gebühr',
+    addButton: 'Transaktion hinzufügen',
+    saving: 'Wird gespeichert...',
+    assets: 'Meine Assets',
+    history: 'Transaktionsverlauf',
+    date: 'Datum',
+    operation: 'Vorgang',
+    amount: 'Menge',
+    noAssets: 'Noch keine Assets. Füge deinen ersten Kauf hinzu.',
+    noHistory: 'Der Transaktionsverlauf ist leer.',
+    loading: 'Portfolio wird geladen...',
+    login: 'Melde dich bei CoinPilot an, um dein Portfolio zu sehen.',
+    invalidSymbol: 'Gib ein gültiges Coin-Symbol ein.',
+    invalidNumbers: 'Überprüfe Menge, Preis und Gebühr.',
+    insufficient: 'Nicht genügend Coins für diesen Verkauf.',
+    saved: 'Transaktion erfolgreich gespeichert.',
+    duplicate: 'Diese Transaktion wurde bereits gesendet. Bitte warte.',
+    example: 'Zum Beispiel BTC',
+    currency: 'Währung',
+    rateError: 'Wechselkurs konnte nicht geladen werden. Bitte erneut versuchen.',
+    loadError: 'Portfolio-Transaktionen konnten nicht geladen werden.',
+    cost: 'Einstandswert',
+    proceeds: 'Verkaufserlös'
+  },
+  ru: {
+    eyebrow: 'ТВОИ КРИПТОАКТИВЫ',
+    title: 'Мой портфель',
+    description: 'Управляй своими криптовалютными активами.',
+    refresh: 'Обновить',
+    value: 'Стоимость портфеля',
+    invested: 'Себестоимость оставшихся активов',
+    profit: 'Общая прибыль / убыток',
+    realized: 'Реализованная прибыль',
+    unrealized: 'Нереализованная прибыль',
+    add: 'Добавить операцию',
+    coin: 'Монета',
+    type: 'Тип операции',
+    buy: 'Покупка',
+    sell: 'Продажа',
+    quantity: 'Количество',
+    price: 'Цена за монету',
+    fee: 'Комиссия',
+    addButton: 'Добавить операцию',
+    saving: 'Сохранение...',
+    assets: 'Мои активы',
+    history: 'История операций',
+    date: 'Дата',
+    operation: 'Операция',
+    amount: 'Количество',
+    noAssets: 'Пока нет активов. Добавь первую покупку.',
+    noHistory: 'История пока пуста.',
+    loading: 'Загружаем портфель...',
+    login: 'Войди в CoinPilot, чтобы увидеть свой портфель.',
+    invalidSymbol: 'Введи корректный символ монеты.',
+    invalidNumbers: 'Проверь количество, цену и комиссию.',
+    insufficient: 'Недостаточно монет для этой продажи.',
+    saved: 'Операция успешно сохранена.',
+    duplicate: 'Эта операция уже отправлена. Подожди немного.',
+    example: 'Например BTC',
+    currency: 'Валюта',
+    rateError: 'Не удалось получить курс валют. Попробуй ещё раз.',
+    loadError: 'Не удалось загрузить операции портфеля.',
+    cost: 'Себестоимость',
+    proceeds: 'Выручка от продажи'
+  },
+  uk: {
+    eyebrow: 'ТВОЇ КРИПТОАКТИВИ',
+    title: 'Мій портфель',
+    description: 'Керуй своїми криптовалютними активами.',
+    refresh: 'Оновити',
+    value: 'Вартість портфеля',
+    invested: 'Вартість активів, що залишилися',
+    profit: 'Загальний прибуток / збиток',
+    realized: 'Реалізований прибуток',
+    unrealized: 'Нереалізований прибуток',
+    add: 'Додати операцію',
+    coin: 'Монета',
+    type: 'Тип операції',
+    buy: 'Купівля',
+    sell: 'Продаж',
+    quantity: 'Кількість',
+    price: 'Ціна за монету',
+    fee: 'Комісія',
+    addButton: 'Додати операцію',
+    saving: 'Збереження...',
+    assets: 'Мої активи',
+    history: 'Історія операцій',
+    date: 'Дата',
+    operation: 'Операція',
+    amount: 'Кількість',
+    noAssets: 'Поки немає активів. Додай першу покупку.',
+    noHistory: 'Історія поки порожня.',
+    loading: 'Завантажуємо портфель...',
+    login: 'Увійди в CoinPilot, щоб побачити свій портфель.',
+    invalidSymbol: 'Введи коректний символ монети.',
+    invalidNumbers: 'Перевір кількість, ціну та комісію.',
+    insufficient: 'Недостатньо монет для цієї продажу.',
+    saved: 'Операцію успішно збережено.',
+    duplicate: 'Цю операцію вже надіслано. Зачекай трохи.',
+    example: 'Наприклад BTC',
+    currency: 'Валюта',
+    rateError: 'Не вдалося отримати курс валют. Спробуй ще раз.',
+    loadError: 'Не вдалося завантажити операції портфеля.',
+    cost: 'Собівартість',
+    proceeds: 'Виручка від продажу'
+  },
+  es: {
+    eyebrow: 'TUS CRIPTOACTIVOS',
+    title: 'Mi cartera',
+    description: 'Gestiona tus activos de criptomonedas.',
+    refresh: 'Actualizar',
+    value: 'Valor de la cartera',
+    invested: 'Coste de los activos restantes',
+    profit: 'Ganancia / pérdida total',
+    realized: 'Ganancia realizada',
+    unrealized: 'Ganancia no realizada',
+    add: 'Añadir operación',
+    coin: 'Moneda',
+    type: 'Tipo de operación',
+    buy: 'Compra',
+    sell: 'Venta',
+    quantity: 'Cantidad',
+    price: 'Precio por moneda',
+    fee: 'Comisión',
+    addButton: 'Añadir operación',
+    saving: 'Guardando...',
+    assets: 'Mis activos',
+    history: 'Historial de operaciones',
+    date: 'Fecha',
+    operation: 'Operación',
+    amount: 'Cantidad',
+    noAssets: 'Todavía no hay activos. Añade tu primera compra.',
+    noHistory: 'El historial está vacío.',
+    loading: 'Cargando cartera...',
+    login: 'Inicia sesión en CoinPilot para ver tu cartera.',
+    invalidSymbol: 'Introduce un símbolo de moneda válido.',
+    invalidNumbers: 'Comprueba la cantidad, el precio y la comisión.',
+    insufficient: 'No tienes suficientes monedas para esta venta.',
+    saved: 'Operación guardada correctamente.',
+    duplicate: 'Esta operación ya se ha enviado. Espera un momento.',
+    example: 'Por ejemplo BTC',
+    currency: 'Moneda',
+    rateError: 'No se pudo obtener el tipo de cambio. Inténtalo de nuevo.',
+    loadError: 'No se pudieron cargar las operaciones.',
+    cost: 'Coste de adquisición',
+    proceeds: 'Ingresos por venta'
+  },
+  fr: {
+    eyebrow: 'VOS CRYPTOACTIFS',
+    title: 'Mon portefeuille',
+    description: 'Gérez vos actifs cryptographiques.',
+    refresh: 'Actualiser',
+    value: 'Valeur du portefeuille',
+    invested: 'Coût des actifs restants',
+    profit: 'Profit / perte total',
+    realized: 'Profit réalisé',
+    unrealized: 'Profit non réalisé',
+    add: 'Ajouter une opération',
+    coin: 'Cryptomonnaie',
+    type: 'Type d’opération',
+    buy: 'Achat',
+    sell: 'Vente',
+    quantity: 'Quantité',
+    price: 'Prix par unité',
+    fee: 'Frais',
+    addButton: 'Ajouter une opération',
+    saving: 'Enregistrement...',
+    assets: 'Mes actifs',
+    history: 'Historique des opérations',
+    date: 'Date',
+    operation: 'Opération',
+    amount: 'Quantité',
+    noAssets: 'Aucun actif. Ajoutez votre premier achat.',
+    noHistory: 'L’historique est vide.',
+    loading: 'Chargement du portefeuille...',
+    login: 'Connectez-vous à CoinPilot pour voir votre portefeuille.',
+    invalidSymbol: 'Saisissez un symbole valide.',
+    invalidNumbers: 'Vérifiez la quantité, le prix et les frais.',
+    insufficient: 'Vous ne possédez pas assez de cryptomonnaies.',
+    saved: 'Opération enregistrée avec succès.',
+    duplicate: 'Cette opération a déjà été envoyée. Veuillez patienter.',
+    example: 'Par exemple BTC',
+    currency: 'Devise',
+    rateError: 'Impossible de récupérer le taux de change. Réessayez.',
+    loadError: 'Impossible de charger les opérations du portefeuille.',
+    cost: 'Prix de revient',
+    proceeds: 'Produit de la vente'
+  },
+  pt: {
+    eyebrow: 'SEUS CRIPTOATIVOS',
+    title: 'Meu portfólio',
+    description: 'Gerencie seus ativos de criptomoedas.',
+    refresh: 'Atualizar',
+    value: 'Valor do portfólio',
+    invested: 'Custo dos ativos restantes',
+    profit: 'Lucro / prejuízo total',
+    realized: 'Lucro realizado',
+    unrealized: 'Lucro não realizado',
+    add: 'Adicionar operação',
+    coin: 'Moeda',
+    type: 'Tipo de operação',
+    buy: 'Compra',
+    sell: 'Venda',
+    quantity: 'Quantidade',
+    price: 'Preço por moeda',
+    fee: 'Taxa',
+    addButton: 'Adicionar operação',
+    saving: 'Salvando...',
+    assets: 'Meus ativos',
+    history: 'Histórico de operações',
+    date: 'Data',
+    operation: 'Operação',
+    amount: 'Quantidade',
+    noAssets: 'Ainda não há ativos. Adicione sua primeira compra.',
+    noHistory: 'O histórico está vazio.',
+    loading: 'Carregando portfólio...',
+    login: 'Entre no CoinPilot para ver seu portfólio.',
+    invalidSymbol: 'Insira um símbolo de moeda válido.',
+    invalidNumbers: 'Verifique a quantidade, o preço e a taxa.',
+    insufficient: 'Você não tem moedas suficientes para esta venda.',
+    saved: 'Operação salva com sucesso.',
+    duplicate: 'Esta operação já foi enviada. Aguarde um momento.',
+    example: 'Por exemplo BTC',
+    currency: 'Moeda',
+    rateError: 'Não foi possível obter a taxa de câmbio. Tente novamente.',
+    loadError: 'Não foi possível carregar as operações.',
+    cost: 'Custo dos ativos',
+    proceeds: 'Receita da venda'
+  },
+  tr: {
+    eyebrow: 'KRİPTO VARLIKLARIN',
+    title: 'Portföyüm',
+    description: 'Kripto varlıklarını yönet.',
+    refresh: 'Yenile',
+    value: 'Portföy değeri',
+    invested: 'Kalan varlıkların maliyeti',
+    profit: 'Toplam kâr / zarar',
+    realized: 'Gerçekleşen kâr',
+    unrealized: 'Gerçekleşmemiş kâr',
+    add: 'İşlem ekle',
+    coin: 'Coin',
+    type: 'İşlem türü',
+    buy: 'Alış',
+    sell: 'Satış',
+    quantity: 'Miktar',
+    price: 'Coin başına fiyat',
+    fee: 'Komisyon',
+    addButton: 'İşlem ekle',
+    saving: 'Kaydediliyor...',
+    assets: 'Varlıklarım',
+    history: 'İşlem geçmişi',
+    date: 'Tarih',
+    operation: 'İşlem',
+    amount: 'Miktar',
+    noAssets: 'Henüz varlık yok. İlk alımını ekle.',
+    noHistory: 'İşlem geçmişi boş.',
+    loading: 'Portföy yükleniyor...',
+    login: 'Portföyünü görmek için CoinPilot hesabına giriş yap.',
+    invalidSymbol: 'Geçerli bir coin sembolü gir.',
+    invalidNumbers: 'Miktarı, fiyatı ve komisyonu kontrol et.',
+    insufficient: 'Bu satış için yeterli coin yok.',
+    saved: 'İşlem başarıyla kaydedildi.',
+    duplicate: 'Bu işlem zaten gönderildi. Lütfen bekle.',
+    example: 'Örneğin BTC',
+    currency: 'Para birimi',
+    rateError: 'Döviz kuru alınamadı. Lütfen tekrar dene.',
+    loadError: 'Portföy işlemleri yüklenemedi.',
+    cost: 'Maliyet',
+    proceeds: 'Satış geliri'
+  }
+}
+
+const localeMap = {
+  en: 'en-US',
+  de: 'de-DE',
+  ru: 'ru-RU',
+  uk: 'uk-UA',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  pt: 'pt-PT',
+  tr: 'tr-TR'
+}
+
+const EPSILON = 0.00000001
+
+function getTransactionRate(transaction) {
+  const rate = Number(transaction.fx_to_eur)
+  return Number.isFinite(rate) && rate > 0 ? rate : 1
+}
+
+function amountToEur(amount, transaction) {
+  return Number(amount || 0) / getTransactionRate(transaction)
+}
+
+async function getCurrencyRate(currency) {
+  const code = String(currency || 'eur').toLowerCase()
+
+  if (code === 'eur') return 1
+
+  const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
+
+  if (!apiKey) {
+    throw new Error('CoinGecko API key is missing')
+  }
+
+  // Use CoinGecko for both market prices and currency conversion.
+  // /exchange_rates returns the value of 1 BTC in each currency.
+  const response = await fetch('https://api.coingecko.com/api/v3/exchange_rates', {
+    headers: {
+      'x-cg-demo-api-key': apiKey
+    },
+    cache: 'no-store'
+  })
+
+  if (!response.ok) {
+    throw new Error('CoinGecko exchange-rate service unavailable')
+  }
+
+  const data = await response.json()
+  const eurPerBtc = Number(data?.rates?.eur?.value)
+  const currencyPerBtc = Number(data?.rates?.[code]?.value)
+
+  if (
+    !Number.isFinite(eurPerBtc) || eurPerBtc <= 0 ||
+    !Number.isFinite(currencyPerBtc) || currencyPerBtc <= 0
+  ) {
+    throw new Error(`CoinGecko exchange rate unavailable for ${code.toUpperCase()}`)
+  }
+
+  // Number of selected-currency units for one EUR.
+  return currencyPerBtc / eurPerBtc
+}
+
+function formatMoney(value, currency, locale) {
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: String(currency || 'EUR').toUpperCase(),
+      maximumFractionDigits: 2
+    }).format(Number(value) || 0)
+  } catch {
+    return `${(Number(value) || 0).toFixed(2)} ${String(currency).toUpperCase()}`
+  }
+}
+
+export default function Portfolio({
+  user,
+  coins = [],
+  currency = 'eur',
+  language = 'ru'
+}) {
+  const base = portfolioTranslations[language] || portfolioTranslations.en
+  const t = (key) => base[key] || translate(language, key)
+  const locale = localeMap[language] || 'en-US'
+  const displayCurrency = String(currency || 'eur').toLowerCase()
+
+  const [transactions, setTransactions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  const [symbol, setSymbol] = useState('')
+  const [type, setType] = useState('buy')
+  const [quantity, setQuantity] = useState('')
+  const [price, setPrice] = useState('')
+  const [fee, setFee] = useState('0')
+
+  const savingRef = useRef(false)
+  const lastSubmissionRef = useRef({ key: '', time: 0 })
+  const coinPickerRef = useRef(null)
+  const [coinSearchOpen, setCoinSearchOpen] = useState(false)
+
+  const [displayRate, setDisplayRate] = useState(1)
+
+  const filteredCoins = useMemo(() => {
+    const query = symbol.trim().toLowerCase()
+
+    const sortedCoins = [...coins].sort((a, b) => {
+      const aSymbol = String(a.symbol || '').toLowerCase()
+      const bSymbol = String(b.symbol || '').toLowerCase()
+
+      if (query && aSymbol === query && bSymbol !== query) return -1
+      if (query && bSymbol === query && aSymbol !== query) return 1
+
+      return 0
+    })
+
+    if (!query) return sortedCoins.slice(0, 8)
+
+    return sortedCoins
+      .filter((coin) => {
+        const name = String(coin.name || '').toLowerCase()
+        const ticker = String(coin.symbol || '').toLowerCase()
+        return name.includes(query) || ticker.includes(query)
+      })
+      .slice(0, 8)
+  }, [coins, symbol])
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        coinPickerRef.current &&
+        !coinPickerRef.current.contains(event.target)
+      ) {
+        setCoinSearchOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handleOutsideClick)
+
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsideClick)
+    }
+  }, [])
+
+  const selectCoin = (coin) => {
+    setSymbol(String(coin.symbol || '').toUpperCase())
+    setCoinSearchOpen(false)
+  }
+
+  const money = (value) => formatMoney(value, displayCurrency, locale)
+
+  const transactionMoney = (value, transaction) => {
+    if (!displayRate) return '—'
+
+    const valueEur = amountToEur(value, transaction)
+    return formatMoney(valueEur * displayRate, displayCurrency, locale)
+  }
+
+  const loadTransactions = useCallback(async (showLoader = true) => {
+    if (!user?.id) {
+      setTransactions([])
+      setLoading(false)
+      return
+    }
+
+    if (showLoader) setLoading(true)
+    setError('')
+
+    try {
+      const { data, error: fetchError } = await supabase
+        .from('portfolio_transactions')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: true })
+
+      if (fetchError) throw fetchError
+
+      setTransactions(data || [])
+    } catch (loadError) {
+      console.error('Portfolio load error:', loadError)
+      setError(loadError?.message || t('loadError'))
+    } finally {
+      setLoading(false)
+    }
+  }, [user?.id])
+
+  useEffect(() => {
+    loadTransactions(true)
+  }, [loadTransactions])
+
+  const accounting = useMemo(() => {
+    const result = {}
+    let realizedProfitEur = 0
+
+    const orderedTransactions = [...transactions].sort(
+      (a, b) =>
+        new Date(a.created_at).getTime() -
+        new Date(b.created_at).getTime()
+    )
+
+    for (const transaction of orderedTransactions) {
+      const key = String(transaction.asset_symbol || '').toUpperCase()
+      if (!key) continue
+
+      const qty = Number(transaction.quantity)
+      const transactionPrice = Number(transaction.price)
+      const transactionFee = Number(transaction.fee || 0)
+
+      if (
+        !Number.isFinite(qty) ||
+        qty <= 0 ||
+        !Number.isFinite(transactionPrice) ||
+        transactionPrice < 0
+      ) {
+        continue
+      }
+
+      if (!result[key]) {
+        result[key] = {
+          symbol: key,
+          quantity: 0,
+          costEur: 0
+        }
+      }
+
+      const holding = result[key]
+      const transactionValueEur = amountToEur(
+        qty * transactionPrice,
+        transaction
+      )
+      const feeEur = amountToEur(transactionFee, transaction)
+
+      if (transaction.transaction_type === 'buy') {
+        holding.quantity += qty
+        holding.costEur += transactionValueEur + feeEur
+      }
+
+      if (transaction.transaction_type === 'sell') {
+        if (holding.quantity <= EPSILON) continue
+
+        const soldQuantity = Math.min(qty, holding.quantity)
+        const averageCostEur = holding.costEur / holding.quantity
+        const soldCostEur = averageCostEur * soldQuantity
+        const saleProceedsEur =
+          amountToEur(soldQuantity * transactionPrice, transaction) - feeEur
+
+        realizedProfitEur += saleProceedsEur - soldCostEur
+        holding.costEur = Math.max(0, holding.costEur - soldCostEur)
+        holding.quantity = Math.max(0, holding.quantity - soldQuantity)
+      }
+    }
+
+    return {
+      holdings: Object.values(result).filter(
+        (holding) => holding.quantity > EPSILON
+      ),
+      realizedProfitEur
+    }
+  }, [transactions])
+
+  const holdings = useMemo(() => {
+    return accounting.holdings.map((holding) => {
+      const coin = coins.find(
+        (item) =>
+          String(item.symbol || '').toUpperCase() === holding.symbol
+      )
+
+      const currentPrice = Number(coin?.current_price || 0)
+      const currentValue = holding.quantity * currentPrice
+
+      return {
+        ...holding,
+        name: coin?.name || holding.symbol,
+        image: coin?.image,
+        currentPrice,
+        currentValue,
+        costEur: holding.costEur
+      }
+    })
+  }, [accounting.holdings, coins])
+
+  const totalValue = holdings.reduce(
+    (sum, item) => sum + item.currentValue,
+    0
+  )
+
+  const totalCostEur = holdings.reduce(
+    (sum, item) => sum + item.costEur,
+    0
+  )
+
+  useEffect(() => {
+    let active = true
+
+    async function updateDisplayRate() {
+      try {
+        const rate = await getCurrencyRate(displayCurrency)
+        if (active) setDisplayRate(rate)
+      } catch (rateError) {
+        console.error('Portfolio display-rate error:', rateError)
+        if (active) setDisplayRate(displayCurrency === 'eur' ? 1 : null)
+      }
+    }
+
+    updateDisplayRate()
+
+    return () => {
+      active = false
+    }
+  }, [displayCurrency])
+
+  const totalCost = displayRate
+    ? totalCostEur * displayRate
+    : 0
+
+  // Рыночная стоимость и себестоимость теперь сравниваются
+  // в одной валюте интерфейса.
+  const totalUnrealizedProfit = displayRate
+    ? totalValue - totalCost
+    : 0
+
+  const totalRealizedProfit = displayRate
+    ? accounting.realizedProfitEur * displayRate
+    : 0
+
+  const totalProfit = totalUnrealizedProfit + totalRealizedProfit
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+
+    if (savingRef.current) return
+
+    setError('')
+    setMessage('')
+
+    if (!user?.id) {
+      setError(t('login'))
+      return
+    }
+
+    const cleanSymbol = symbol.trim().toUpperCase()
+    const cleanQuantity = Number(quantity)
+    const cleanPrice = Number(price)
+    const cleanFee = Number(fee)
+
+    if (!cleanSymbol || cleanSymbol.length > 20) {
+      setError(t('invalidSymbol'))
+      return
+    }
+
+    if (
+      !Number.isFinite(cleanQuantity) ||
+      cleanQuantity <= 0 ||
+      !Number.isFinite(cleanPrice) ||
+      cleanPrice <= 0 ||
+      !Number.isFinite(cleanFee) ||
+      cleanFee < 0
+    ) {
+      setError(t('invalidNumbers'))
+      return
+    }
+
+    if (type === 'sell') {
+      const holding = holdings.find(
+        (item) => item.symbol === cleanSymbol
+      )
+
+      if (!holding || cleanQuantity > holding.quantity + EPSILON) {
+        setError(t('insufficient'))
+        return
+      }
+    }
+
+    const submissionKey = JSON.stringify({
+      user: user.id,
+      symbol: cleanSymbol,
+      type,
+      quantity: cleanQuantity,
+      price: cleanPrice,
+      fee: cleanFee,
+      currency: displayCurrency
+    })
+
+    const now = Date.now()
+    const previousSubmission = lastSubmissionRef.current
+
+    if (
+      previousSubmission.key === submissionKey &&
+      now - previousSubmission.time < 15000
+    ) {
+      setError(t('duplicate'))
+      return
+    }
+
+    savingRef.current = true
+    setSaving(true)
+
+    try {
+      const transactionCurrency = displayCurrency
+      const fxToEur = await getCurrencyRate(transactionCurrency)
+
+      const { error: insertError } = await supabase
+        .from('portfolio_transactions')
+        .insert({
+          user_id: user.id,
+          asset_symbol: cleanSymbol,
+          transaction_type: type,
+          quantity: cleanQuantity,
+          price: cleanPrice,
+          fee: cleanFee,
+          currency: transactionCurrency,
+          fx_to_eur: fxToEur
+        })
+
+      if (insertError) throw insertError
+
+      lastSubmissionRef.current = {
+        key: submissionKey,
+        time: Date.now()
+      }
+
+      setMessage(t('saved'))
+      setSymbol('')
+      setCoinSearchOpen(false)
+      setQuantity('')
+      setPrice('')
+      setFee('0')
+
+      await loadTransactions(false)
+    } catch (submitError) {
+      console.error('Portfolio save error:', submitError)
+
+      if (
+        String(submitError?.message || '').toLowerCase().includes('exchange') ||
+        String(submitError?.message || '').toLowerCase().includes('rate')
+      ) {
+        setError(t('rateError'))
+      } else {
+        setError(submitError?.message || t('loadError'))
+      }
+    } finally {
+      savingRef.current = false
+      setSaving(false)
+    }
+  }
+
+  if (!user) {
+    return (
+      <section className="portfolio-page">
+        <h1>{t('title')}</h1>
+        <p>{t('login')}</p>
+      </section>
+    )
+  }
+
+  return (
+    <section className="portfolio-page" id="portfolio">
+      <div className="portfolio-heading">
+        <div>
+          <p className="label">{t('eyebrow')}</p>
+          <h1>{t('title')}</h1>
+          <p>{t('description')}</p>
+        </div>
+
+        <button
+          className="portfolio-refresh"
+          onClick={() => loadTransactions(true)}
+          disabled={loading || saving}
+        >
+          ↻ {t('refresh')}
+        </button>
+      </div>
+
+      <div className="portfolio-stats">
+        <div className="portfolio-stat-card">
+          <span>{t('value')}</span>
+          <strong>{money(totalValue)}</strong>
+        </div>
+
+        <div className="portfolio-stat-card">
+          <span>{t('invested')}</span>
+          <strong>{displayRate ? money(totalCost) : '—'}</strong>
+        </div>
+
+        <div className="portfolio-stat-card">
+          <span>{t('profit')}</span>
+          <strong className={totalProfit >= 0 ? 'positive' : 'negative'}>
+            {displayRate ? money(totalProfit) : '—'}
+          </strong>
+          <small>
+            {totalCost > 0 && displayRate
+              ? `${((totalProfit / totalCost) * 100).toFixed(2)}%`
+              : '—'}
+          </small>
+        </div>
+
+        <div className="portfolio-stat-card">
+          <span>{t('realized')}</span>
+          <strong className={
+            totalRealizedProfit >= 0 ? 'positive' : 'negative'
+          }>
+            {displayRate ? money(totalRealizedProfit) : '—'}
+          </strong>
+        </div>
+
+        <div className="portfolio-stat-card">
+          <span>{t('unrealized')}</span>
+          <strong className={
+            totalUnrealizedProfit >= 0 ? 'positive' : 'negative'
+          }>
+            {displayRate ? money(totalUnrealizedProfit) : '—'}
+          </strong>
+        </div>
+      </div>
+
+      <div className="portfolio-form-section">
+        <h2>{t('add')}</h2>
+
+        <form className="portfolio-form" onSubmit={handleSubmit}>
+          <label className="portfolio-coin-label">
+            {t('coin')}
+
+            <div className="portfolio-coin-picker" ref={coinPickerRef}>
+              <input
+                value={symbol}
+                onChange={(event) => {
+                  setSymbol(event.target.value)
+                  setCoinSearchOpen(true)
+                }}
+                onFocus={() => setCoinSearchOpen(true)}
+                placeholder={t('example')}
+                maxLength={20}
+                autoComplete="off"
+                required
+              />
+
+              {coinSearchOpen && filteredCoins.length > 0 && (
+                <div className="portfolio-coin-dropdown">
+                  {filteredCoins.map((coin) => (
+                    <button
+                      type="button"
+                      className="portfolio-coin-option"
+                      key={coin.id || coin.symbol}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => selectCoin(coin)}
+                    >
+                      {coin.image ? (
+                        <img src={coin.image} alt="" />
+                      ) : (
+                        <span className="portfolio-coin-placeholder">
+                          {String(coin.symbol || '?').slice(0, 1).toUpperCase()}
+                        </span>
+                      )}
+
+                      <span className="portfolio-coin-option-name">
+                        <strong>{coin.name}</strong>
+                        <small>{String(coin.symbol || '').toUpperCase()}</small>
+                      </span>
+
+                      <span className="portfolio-coin-option-price">
+                        {Number(coin.current_price || 0).toLocaleString(locale, {
+                          maximumFractionDigits: 8
+                        })} {displayCurrency.toUpperCase()}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </label>
+
+          <label>
+            {t('type')}
+            <select
+              value={type}
+              onChange={(event) => setType(event.target.value)}
+            >
+              <option value="buy">{t('buy')}</option>
+              <option value="sell">{t('sell')}</option>
+            </select>
+          </label>
+
+          <label>
+            {t('quantity')}
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={quantity}
+              onChange={(event) => setQuantity(event.target.value)}
+              placeholder="0.00"
+              required
+            />
+          </label>
+
+          <label>
+            {t('price')} ({displayCurrency.toUpperCase()})
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={price}
+              onChange={(event) => setPrice(event.target.value)}
+              placeholder="0.00"
+              required
+            />
+          </label>
+
+          <label>
+            {t('fee')} ({displayCurrency.toUpperCase()})
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={fee}
+              onChange={(event) => setFee(event.target.value)}
+              placeholder="0"
+            />
+          </label>
+
+          <button type="submit" disabled={saving || !displayRate}>
+            {saving ? t('saving') : t('addButton')}
+          </button>
+        </form>
+
+        {error && <p className="error-message">{error}</p>}
+        {message && <p className="portfolio-success">{message}</p>}
+      </div>
+
+      <div className="portfolio-assets">
+        <h2>{t('assets')}</h2>
+
+        {loading ? (
+          <p>{t('loading')}</p>
+        ) : holdings.length === 0 ? (
+          <p>{t('noAssets')}</p>
+        ) : (
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t('coin')}</th>
+                  <th>{t('quantity')}</th>
+                  <th>{t('price')}</th>
+                  <th>{t('value')}</th>
+                  <th>{t('unrealized')}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {holdings.map((item) => {
+                  const itemCost = displayRate
+                    ? item.costEur * displayRate
+                    : 0
+
+                  // Обе суммы уже выражены в валюте интерфейса.
+                  const itemProfit = item.currentValue - itemCost
+
+                  const itemProfitPercent = itemCost > 0
+                    ? (itemProfit / itemCost) * 100
+                    : 0
+
+                  return (
+                    <tr key={item.symbol}>
+                      <td>
+                        <div className="coin-name">
+                          {item.image && (
+                            <img src={item.image} alt={item.name} />
+                          )}
+                          <div>
+                            <strong>{item.name}</strong>
+                            <span>{item.symbol}</span>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td>{item.quantity.toLocaleString(locale)}</td>
+                      <td>{money(item.currentPrice)}</td>
+                      <td>{money(item.currentValue)}</td>
+
+                      <td className={
+                        itemProfit >= 0 ? 'positive' : 'negative'
+                      }>
+                        {displayRate ? money(itemProfit) : '—'}
+                        <br />
+                        <small>
+                          {displayRate
+                            ? `${itemProfitPercent.toFixed(2)}%`
+                            : '—'}
+                        </small>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className="portfolio-history">
+        <h2>{t('history')}</h2>
+
+        {loading ? (
+          <p>{t('loading')}</p>
+        ) : transactions.length === 0 ? (
+          <p>{t('noHistory')}</p>
+        ) : (
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t('date')}</th>
+                  <th>{t('coin')}</th>
+                  <th>{t('operation')}</th>
+                  <th>{t('quantity')}</th>
+                  <th>{t('price')}</th>
+                  <th>{t('fee')}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {[...transactions].reverse().map((item) => (
+                  <tr key={item.id}>
+                    <td>
+                      {new Date(item.created_at).toLocaleDateString(locale)}
+                    </td>
+                    <td>{item.asset_symbol}</td>
+                    <td className={
+                      item.transaction_type === 'buy'
+                        ? 'positive'
+                        : 'negative'
+                    }>
+                      {item.transaction_type === 'buy'
+                        ? t('buy')
+                        : t('sell')}
+                    </td>
+                    <td>
+                      {Number(item.quantity).toLocaleString(locale)}
+                    </td>
+                    <td>
+                      {transactionMoney(item.price, item)}
+                    </td>
+                    <td>
+                      {transactionMoney(item.fee, item)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

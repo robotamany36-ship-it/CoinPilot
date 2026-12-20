@@ -1,0 +1,456 @@
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase'
+import './Watchlist.css'
+
+const watchlistTranslations = {
+  ru: {
+    label: 'ТВОЙ ЛИЧНЫЙ СПИСОК',
+    title: 'Избранное',
+    description: 'Следи за криптовалютами, которые тебя интересуют.',
+    myCoins: 'Мои криптовалюты',
+    coins: 'монет',
+    emptyTitle: 'Список пока пуст',
+    emptyDescription: 'Добавь криптовалюты ниже, чтобы следить за их ценами.',
+    coin: 'Монета', price: 'Цена', change: 'Изменение 24ч',
+    marketCap: 'Капитализация', remove: 'Удалить',
+    addTitle: 'Добавить криптовалюту',
+    search: 'Найти монету...', add: 'Добавить',
+    notFound: 'Подходящие монеты не найдены.',
+    syncing: 'Синхронизация...',
+    synced: 'Избранное синхронизировано',
+    local: 'Сохранено на этом устройстве',
+    syncError: 'Не удалось синхронизировать избранное'
+  },
+  en: {
+    label: 'YOUR PERSONAL LIST', title: 'Watchlist',
+    description: 'Follow the cryptocurrencies you are interested in.',
+    myCoins: 'My cryptocurrencies', coins: 'coins',
+    emptyTitle: 'Your list is empty',
+    emptyDescription: 'Add cryptocurrencies below to follow their prices.',
+    coin: 'Coin', price: 'Price', change: '24h Change',
+    marketCap: 'Market Cap', remove: 'Remove',
+    addTitle: 'Add cryptocurrency', search: 'Search for a coin...',
+    add: 'Add', notFound: 'No matching coins found.',
+    syncing: 'Synchronizing...', synced: 'Watchlist synchronized',
+    local: 'Saved on this device',
+    syncError: 'Could not synchronize watchlist'
+  },
+  de: {
+    label: 'DEINE PERSÖNLICHE LISTE', title: 'Merkliste',
+    description: 'Behalte die Kryptowährungen im Blick, die dich interessieren.',
+    myCoins: 'Meine Kryptowährungen', coins: 'Coins',
+    emptyTitle: 'Deine Liste ist noch leer',
+    emptyDescription: 'Füge unten Kryptowährungen hinzu, um ihre Preise zu verfolgen.',
+    coin: 'Coin', price: 'Preis', change: 'Änderung 24 Std.',
+    marketCap: 'Marktkapitalisierung', remove: 'Entfernen',
+    addTitle: 'Kryptowährung hinzufügen', search: 'Coin suchen...',
+    add: 'Hinzufügen', notFound: 'Keine passenden Coins gefunden.',
+    syncing: 'Synchronisierung...', synced: 'Merkliste synchronisiert',
+    local: 'Auf diesem Gerät gespeichert',
+    syncError: 'Merkliste konnte nicht synchronisiert werden'
+  },
+  uk: {
+    label: 'ТВІЙ ОСОБИСТИЙ СПИСОК', title: 'Обране',
+    description: 'Стеж за криптовалютами, які тебе цікавлять.',
+    myCoins: 'Мої криптовалюти', coins: 'монет',
+    emptyTitle: 'Список поки порожній',
+    emptyDescription: 'Додай криптовалюти нижче, щоб стежити за їхніми цінами.',
+    coin: 'Монета', price: 'Ціна', change: 'Зміна за 24 год.',
+    marketCap: 'Капіталізація', remove: 'Видалити',
+    addTitle: 'Додати криптовалюту', search: 'Знайти монету...',
+    add: 'Додати', notFound: 'Відповідних монет не знайдено.',
+    syncing: 'Синхронізація...', synced: 'Обране синхронізовано',
+    local: 'Збережено на цьому пристрої',
+    syncError: 'Не вдалося синхронізувати обране'
+  },
+  es: {
+    label: 'TU LISTA PERSONAL', title: 'Favoritos',
+    description: 'Sigue las criptomonedas que te interesan.',
+    myCoins: 'Mis criptomonedas', coins: 'monedas',
+    emptyTitle: 'Tu lista está vacía',
+    emptyDescription: 'Añade criptomonedas abajo para seguir sus precios.',
+    coin: 'Moneda', price: 'Precio', change: 'Cambio 24 h',
+    marketCap: 'Capitalización', remove: 'Eliminar',
+    addTitle: 'Añadir criptomoneda', search: 'Buscar moneda...',
+    add: 'Añadir', notFound: 'No se encontraron monedas.',
+    syncing: 'Sincronizando...', synced: 'Favoritos sincronizados',
+    local: 'Guardado en este dispositivo',
+    syncError: 'No se pudieron sincronizar los favoritos'
+  },
+  fr: {
+    label: 'TA LISTE PERSONNELLE', title: 'Favoris',
+    description: 'Suis les cryptomonnaies qui t’intéressent.',
+    myCoins: 'Mes cryptomonnaies', coins: 'monnaies',
+    emptyTitle: 'Ta liste est vide',
+    emptyDescription: 'Ajoute des cryptomonnaies ci-dessous pour suivre leurs prix.',
+    coin: 'Monnaie', price: 'Prix', change: 'Variation sur 24 h',
+    marketCap: 'Capitalisation', remove: 'Supprimer',
+    addTitle: 'Ajouter une cryptomonnaie', search: 'Rechercher une monnaie...',
+    add: 'Ajouter', notFound: 'Aucune monnaie correspondante trouvée.',
+    syncing: 'Synchronisation...', synced: 'Favoris synchronisés',
+    local: 'Enregistré sur cet appareil',
+    syncError: 'Impossible de synchroniser les favoris'
+  },
+  pt: {
+    label: 'A TUA LISTA PESSOAL', title: 'Favoritos',
+    description: 'Acompanha as criptomoedas que te interessam.',
+    myCoins: 'As minhas criptomoedas', coins: 'moedas',
+    emptyTitle: 'A tua lista está vazia',
+    emptyDescription: 'Adiciona criptomoedas abaixo para acompanhar os preços.',
+    coin: 'Moeda', price: 'Preço', change: 'Variação 24 h',
+    marketCap: 'Capitalização', remove: 'Remover',
+    addTitle: 'Adicionar criptomoeda', search: 'Procurar moeda...',
+    add: 'Adicionar', notFound: 'Não foram encontradas moedas.',
+    syncing: 'A sincronizar...', synced: 'Favoritos sincronizados',
+    local: 'Guardado neste dispositivo',
+    syncError: 'Não foi possível sincronizar os favoritos'
+  },
+  tr: {
+    label: 'KİŞİSEL LİSTEN', title: 'İzleme Listesi',
+    description: 'İlgilendiğin kripto paraları takip et.',
+    myCoins: 'Kripto paralarım', coins: 'coin',
+    emptyTitle: 'Listen henüz boş',
+    emptyDescription: 'Fiyatlarını takip etmek için aşağıdan kripto para ekle.',
+    coin: 'Coin', price: 'Fiyat', change: '24 Saatlik Değişim',
+    marketCap: 'Piyasa Değeri', remove: 'Kaldır',
+    addTitle: 'Kripto para ekle', search: 'Coin ara...',
+    add: 'Ekle', notFound: 'Eşleşen coin bulunamadı.',
+    syncing: 'Senkronize ediliyor...', synced: 'Liste senkronize edildi',
+    local: 'Bu cihaza kaydedildi',
+    syncError: 'Liste senkronize edilemedi'
+  }
+}
+
+const locales = {
+  ru: 'ru-RU', en: 'en-US', de: 'de-DE', uk: 'uk-UA',
+  es: 'es-ES', fr: 'fr-FR', pt: 'pt-PT', tr: 'tr-TR'
+}
+
+function formatCoinCount(count, language, unit) {
+  const mod10 = count % 10
+  const mod100 = count % 100
+
+  if (language === 'ru') {
+    const word = mod10 === 1 && mod100 !== 11
+      ? 'монета'
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? 'монеты'
+        : 'монет'
+    return `${count} ${word}`
+  }
+
+  if (language === 'uk') {
+    const word = mod10 === 1 && mod100 !== 11
+      ? 'монета'
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? 'монети'
+        : 'монет'
+    return `${count} ${word}`
+  }
+
+  return `${count} ${unit}`
+}
+
+function getLocalFavorites() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem('coinpilot-watchlist') || '[]'
+    )
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+
+export default function Watchlist({
+  user,
+  coins = [],
+  currency = 'eur',
+  language = 'ru'
+}) {
+  const [favorites, setFavorites] = useState(getLocalFavorites)
+  const [search, setSearch] = useState('')
+  const [syncStatus, setSyncStatus] = useState('')
+
+  const t = watchlistTranslations[language] || watchlistTranslations.en
+  const locale = locales[language] || 'en-US'
+
+  // Загружаем избранное из Supabase и переносим локальный список
+  // в аккаунт при первом входе.
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadFavorites() {
+      if (!user?.id) {
+        setFavorites(getLocalFavorites())
+        setSyncStatus('')
+        return
+      }
+
+      setSyncStatus('syncing')
+
+      try {
+        const localFavorites = getLocalFavorites()
+
+        if (localFavorites.length > 0) {
+          const rows = localFavorites.map((coinId) => ({
+            user_id: user.id,
+            coin_id: coinId
+          }))
+
+          const { error: migrationError } = await supabase
+            .from('watchlist_items')
+            .upsert(rows, { onConflict: 'user_id,coin_id' })
+
+          if (migrationError) throw migrationError
+        }
+
+        const { data, error } = await supabase
+          .from('watchlist_items')
+          .select('coin_id')
+          .eq('user_id', user.id)
+
+        if (error) throw error
+        if (cancelled) return
+
+        const ids = (data || []).map((item) => item.coin_id)
+
+        setFavorites(ids)
+        localStorage.removeItem('coinpilot-watchlist')
+        setSyncStatus('synced')
+      } catch (error) {
+        console.error('Watchlist synchronization:', error)
+        if (!cancelled) setSyncStatus('error')
+      }
+    }
+
+    loadFavorites()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
+
+  // Для гостей сохраняем список локально.
+  useEffect(() => {
+    if (!user?.id) {
+      localStorage.setItem(
+        'coinpilot-watchlist',
+        JSON.stringify(favorites)
+      )
+    }
+  }, [favorites, user?.id])
+
+  async function addFavorite(id) {
+    if (favorites.includes(id)) return
+
+    setFavorites((current) => [...current, id])
+    setSearch('')
+
+    if (user?.id) {
+      const { error } = await supabase
+        .from('watchlist_items')
+        .upsert(
+          { user_id: user.id, coin_id: id },
+          { onConflict: 'user_id,coin_id' }
+        )
+
+      if (error) {
+        console.error('Adding watchlist item:', error)
+        setFavorites((current) => current.filter((item) => item !== id))
+        setSyncStatus('error')
+      } else {
+        setSyncStatus('synced')
+      }
+    }
+  }
+
+  async function removeFavorite(id) {
+    setFavorites((current) => current.filter((item) => item !== id))
+
+    if (user?.id) {
+      const { error } = await supabase
+        .from('watchlist_items')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('coin_id', id)
+
+      if (error) {
+        console.error('Removing watchlist item:', error)
+        setFavorites((current) =>
+          current.includes(id) ? current : [...current, id]
+        )
+        setSyncStatus('error')
+      } else {
+        setSyncStatus('synced')
+      }
+    }
+  }
+
+  function money(value) {
+    if (value == null || !Number.isFinite(Number(value))) {
+      return '—'
+    }
+
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency.toUpperCase(),
+      maximumSignificantDigits: 6
+    }).format(value)
+  }
+
+  function percentage(value) {
+    if (value == null || !Number.isFinite(Number(value))) {
+      return '—'
+    }
+
+    return new Intl.NumberFormat(locale, {
+      style: 'percent',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(Number(value) / 100)
+  }
+
+  const favoriteCoins = coins.filter((coin) =>
+    favorites.includes(coin.id)
+  )
+
+  const query = search.trim().toLowerCase()
+
+  const availableCoins = coins
+    .filter((coin) => {
+      const name = (coin.name || '').toLowerCase()
+      const symbol = (coin.symbol || '').toLowerCase()
+
+      return (
+        !favorites.includes(coin.id) &&
+        (!query || name.includes(query) || symbol.includes(query))
+      )
+    })
+    .slice(0, 10)
+
+  return (
+    <main className="watchlist-page">
+      <div className="watchlist-heading">
+        <p className="watchlist-label">{t.label}</p>
+        <h1>{t.title}</h1>
+        <p>{t.description}</p>
+
+        {syncStatus && (
+          <p className="watchlist-sync-status">
+            {syncStatus === 'syncing' && t.syncing}
+            {syncStatus === 'synced' && t.synced}
+            {syncStatus === 'error' && t.syncError}
+          </p>
+        )}
+
+        {!user && (
+          <p className="watchlist-sync-status">{t.local}</p>
+        )}
+      </div>
+
+      <section className="watchlist-section">
+        <div className="watchlist-section-heading">
+          <h2>{t.myCoins}</h2>
+          <span>{formatCoinCount(favoriteCoins.length, language, t.coins)}</span>
+        </div>
+
+        {favoriteCoins.length === 0 ? (
+          <div className="watchlist-empty">
+            <h3>{t.emptyTitle}</h3>
+            <p>{t.emptyDescription}</p>
+          </div>
+        ) : (
+          <div className="watchlist-table-wrap">
+            <table className="watchlist-table">
+              <thead>
+                <tr>
+                  <th>{t.coin}</th>
+                  <th>{t.price}</th>
+                  <th>{t.change}</th>
+                  <th>{t.marketCap}</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {favoriteCoins.map((coin) => (
+                  <tr key={coin.id}>
+                    <td>
+                      <div className="watchlist-coin">
+                        <img src={coin.image} alt={coin.name} />
+                        <div>
+                          <strong>{coin.name}</strong>
+                          <span>{coin.symbol.toUpperCase()}</span>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>{money(coin.current_price)}</td>
+
+                    <td
+                      className={
+                        coin.price_change_percentage_24h == null
+                          ? ''
+                          : coin.price_change_percentage_24h >= 0
+                            ? 'positive'
+                            : 'negative'
+                      }
+                    >
+                      {percentage(coin.price_change_percentage_24h)}
+                    </td>
+
+                    <td>{money(coin.market_cap)}</td>
+
+                    <td>
+                      <button
+                        className="watchlist-remove"
+                        onClick={() => removeFavorite(coin.id)}
+                      >
+                        {t.remove}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className="watchlist-section">
+        <h2>{t.addTitle}</h2>
+
+        <input
+          className="watchlist-search"
+          type="text"
+          placeholder={t.search}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+
+        <div className="watchlist-candidates">
+          {availableCoins.map((coin) => (
+            <div className="watchlist-candidate" key={coin.id}>
+              <div className="watchlist-coin">
+                <img src={coin.image} alt={coin.name} />
+                <div>
+                  <strong>{coin.name}</strong>
+                  <span>{coin.symbol.toUpperCase()}</span>
+                </div>
+              </div>
+
+              <button onClick={() => addFavorite(coin.id)}>
+                + {t.add}
+              </button>
+            </div>
+          ))}
+
+          {query && availableCoins.length === 0 && (
+            <p className="watchlist-empty-message">{t.notFound}</p>
+          )}
+        </div>
+      </section>
+    </main>
+  )
+}

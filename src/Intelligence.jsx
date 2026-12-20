@@ -1,0 +1,1040 @@
+
+import './Intelligence.css'
+
+const translations = {
+  ru: {
+    eyebrow: 'COINPILOT • РЫНОЧНАЯ АНАЛИТИКА',
+    title: 'Рыночная аналитика',
+    description: 'Анализ криптовалютного рынка на основе актуальных рыночных данных.',
+    live: 'Рыночные данные',
+    loading: 'Данные рынка загружаются. Аналитика появится автоматически.',
+    coinsAnalyzed: 'Монет в анализе',
+    loadedAssets: 'Загруженные активы',
+    rising: 'Растут за 24 часа',
+    risingSub: 'Положительное изменение',
+    falling: 'Падают за 24 часа',
+    fallingSub: 'Отрицательное изменение',
+    average: 'Среднее изменение',
+    averageSub: 'Среднее по монетам с доступными данными',
+    breadth: 'Ширина рынка',
+    breadthDescription: 'Распределение монет по изменению цены за последние 24 часа.',
+    growth: 'Рост',
+    unchanged: 'Без изменений',
+    decline: 'Снижение',
+    gainers: 'Лидеры роста · 24 ч',
+    losers: 'Лидеры снижения · 24 ч',
+    volumeLeaders: 'Наибольший объём торгов',
+    noData: 'Данные пока недоступны',
+    marketCondition: 'Состояние рынка',
+    bullish: 'Преобладает рост',
+    bearish: 'Преобладает снижение',
+    neutral: 'Нейтральный рынок',
+    mixed: 'Смешанный рынок',
+    conditionText: 'Оценка основана на изменении цен загруженных монет за 24 часа.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Что происходит на рынке',
+    positiveInsight: 'Большинство активов с доступными данными показывает рост более 0,1% за последние 24 часа.',
+    negativeInsight: 'Большинство активов с доступными данными показывает снижение более 0,1% за последние 24 часа.',
+    neutralInsight: 'Рынок не демонстрирует выраженного направления. Движение монет распределено относительно равномерно.',
+    mixedInsight: 'Среднее изменение и распределение растущих и падающих активов указывают на разные направления.',
+    strongMove: 'Среднее изменение рынка заметно положительное.',
+    weakMove: 'Среднее изменение рынка заметно отрицательное.',
+    mixedMove: 'Среднее изменение рынка находится около нуля.',
+    signals: 'Рыночные сигналы',
+    signalGrowth: 'Широкий рост',
+    signalGrowthText: 'Положительная динамика наблюдается у большинства монет.',
+    signalDecline: 'Широкое снижение',
+    signalDeclineText: 'Отрицательная динамика наблюдается у большинства монет.',
+    signalVolume: 'Высокая торговая активность',
+    signalVolumeText: 'У некоторых активов наблюдаются особенно высокие объёмы торгов.',
+    signalNone: 'Выраженных сигналов пока нет.',
+    bitcoin: 'Анализ Bitcoin',
+    btcPrice: 'Текущая цена',
+    btcChange: 'Изменение за 24 часа',
+    btcVolume: 'Объём торгов за 24 часа',
+    btcUnavailable: 'Данные Bitcoin пока недоступны.',
+    disclaimer: 'Аналитика основана на рыночных данных и предназначена только для информационных целей. Она не является инвестиционной рекомендацией. Автоматические выводы не являются прогнозом цены.'
+  },
+
+  en: {
+    eyebrow: 'COINPILOT • MARKET RESEARCH',
+    title: 'Market Intelligence',
+    description: 'Cryptocurrency market analysis based on current market data.',
+    live: 'Market data',
+    loading: 'Market data is loading. Analytics will appear automatically.',
+    coinsAnalyzed: 'Coins analyzed',
+    loadedAssets: 'Loaded assets',
+    rising: 'Rising in 24 hours',
+    risingSub: 'Positive change',
+    falling: 'Falling in 24 hours',
+    fallingSub: 'Negative change',
+    average: 'Average change',
+    averageSub: 'Average for coins with available data',
+    breadth: 'Market breadth',
+    breadthDescription: 'Distribution of coins by price change over the last 24 hours.',
+    growth: 'Rising',
+    unchanged: 'Unchanged',
+    decline: 'Falling',
+    gainers: 'Top gainers · 24h',
+    losers: 'Top losers · 24h',
+    volumeLeaders: 'Highest trading volume',
+    noData: 'Data is currently unavailable',
+    marketCondition: 'Market condition',
+    bullish: 'Broadly positive',
+    bearish: 'Broadly negative',
+    neutral: 'Neutral market',
+    mixed: 'Mixed market',
+    conditionText: 'Based on 24-hour price changes across loaded coins.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'What is happening in the market',
+    positiveInsight: 'Most assets with available data are up by more than 0.1% over the last 24 hours.',
+    negativeInsight: 'Most assets with available data are down by more than 0.1% over the last 24 hours.',
+    neutralInsight: 'The market has no clear direction. Coin movements are relatively balanced.',
+    mixedInsight: 'The average price change and the balance of rising and falling assets point in different directions.',
+    strongMove: 'The average market change is notably positive.',
+    weakMove: 'The average market change is notably negative.',
+    mixedMove: 'The average market change is close to zero.',
+    signals: 'Market signals',
+    signalGrowth: 'Broad market growth',
+    signalGrowthText: 'Most coins are showing positive movement.',
+    signalDecline: 'Broad market decline',
+    signalDeclineText: 'Most coins are showing negative movement.',
+    signalVolume: 'High trading activity',
+    signalVolumeText: 'Some assets have particularly high trading volumes.',
+    signalNone: 'No significant signals detected yet.',
+    bitcoin: 'Bitcoin analysis',
+    btcPrice: 'Current price',
+    btcChange: '24-hour change',
+    btcVolume: '24-hour trading volume',
+    btcUnavailable: 'Bitcoin data is currently unavailable.',
+    disclaimer: 'This analysis is based on market data and is provided for informational purposes only. It is not investment advice. Automated insights are not price forecasts.'
+  },
+
+  de: {
+    eyebrow: 'COINPILOT • MARKTANALYSE',
+    title: 'Marktanalyse',
+    description: 'Analyse des Kryptomarktes auf Grundlage aktueller Marktdaten.',
+    live: 'Marktdaten',
+    loading: 'Marktdaten werden geladen.',
+    coinsAnalyzed: 'Analysierte Coins',
+    loadedAssets: 'Geladene Assets',
+    rising: 'Steigend in 24 Stunden',
+    risingSub: 'Positive Veränderung',
+    falling: 'Fallend in 24 Stunden',
+    fallingSub: 'Negative Veränderung',
+    average: 'Durchschnittliche Veränderung',
+    averageSub: 'Durchschnitt aller verfügbaren Daten',
+    breadth: 'Marktbreite',
+    breadthDescription: 'Verteilung der Coins nach Preisveränderung der letzten 24 Stunden.',
+    growth: 'Steigend',
+    unchanged: 'Unverändert',
+    decline: 'Fallend',
+    gainers: 'Größte Gewinner · 24 Std.',
+    losers: 'Größte Verlierer · 24 Std.',
+    volumeLeaders: 'Höchstes Handelsvolumen',
+    noData: 'Daten derzeit nicht verfügbar',
+    marketCondition: 'Marktlage',
+    bullish: 'Überwiegend positiv',
+    bearish: 'Überwiegend negativ',
+    neutral: 'Neutraler Markt',
+    mixed: 'Gemischter Markt',
+    conditionText: 'Basierend auf den 24-Stunden-Preisänderungen.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Was passiert am Markt?',
+    positiveInsight: 'Die meisten Assets mit verfügbaren Daten liegen in den letzten 24 Stunden mehr als 0,1 % im Plus.',
+    negativeInsight: 'Die meisten Assets mit verfügbaren Daten liegen in den letzten 24 Stunden mehr als 0,1 % im Minus.',
+    neutralInsight: 'Der Markt zeigt keine klare Richtung. Die Kursbewegungen sind relativ ausgeglichen.',
+    mixedInsight: 'Die durchschnittliche Preisänderung und das Verhältnis steigender und fallender Assets weisen in unterschiedliche Richtungen.',
+    strongMove: 'Die durchschnittliche Marktveränderung ist deutlich positiv.',
+    weakMove: 'Die durchschnittliche Marktveränderung ist deutlich negativ.',
+    mixedMove: 'Die durchschnittliche Marktveränderung liegt nahe null.',
+    signals: 'Marktsignale',
+    signalGrowth: 'Breiter Marktanstieg',
+    signalGrowthText: 'Die meisten Coins zeigen eine positive Entwicklung.',
+    signalDecline: 'Breiter Marktrückgang',
+    signalDeclineText: 'Die meisten Coins zeigen eine negative Entwicklung.',
+    signalVolume: 'Hohe Handelsaktivität',
+    signalVolumeText: 'Einige Assets weisen besonders hohe Handelsvolumen auf.',
+    signalNone: 'Noch keine deutlichen Signale erkannt.',
+    bitcoin: 'Bitcoin-Analyse',
+    btcPrice: 'Aktueller Preis',
+    btcChange: 'Veränderung in 24 Stunden',
+    btcVolume: 'Handelsvolumen in 24 Stunden',
+    btcUnavailable: 'Bitcoin-Daten derzeit nicht verfügbar.',
+    disclaimer: 'Diese Analyse dient ausschließlich Informationszwecken und ist keine Anlageberatung. Automatische Erkenntnisse sind keine Kursprognosen.'
+  },
+
+  uk: {
+    eyebrow: 'COINPILOT • РИНКОВА АНАЛІТИКА',
+    title: 'Ринкова аналітика',
+    description: 'Аналіз криптовалютного ринку на основі актуальних даних.',
+    live: 'Ринкові дані',
+    loading: 'Ринкові дані завантажуються.',
+    coinsAnalyzed: 'Монет в аналізі',
+    loadedAssets: 'Завантажені активи',
+    rising: 'Зростають за 24 години',
+    risingSub: 'Позитивна зміна',
+    falling: 'Падають за 24 години',
+    fallingSub: 'Негативна зміна',
+    average: 'Середня зміна',
+    averageSub: 'Середнє за доступними даними',
+    breadth: 'Ширина ринку',
+    breadthDescription: 'Розподіл монет за зміною ціни за останні 24 години.',
+    growth: 'Зростання',
+    unchanged: 'Без змін',
+    decline: 'Зниження',
+    gainers: 'Лідери зростання · 24 год',
+    losers: 'Лідери падіння · 24 год',
+    volumeLeaders: 'Найбільший обсяг торгів',
+    noData: 'Дані поки недоступні',
+    marketCondition: 'Стан ринку',
+    bullish: 'Переважає зростання',
+    bearish: 'Переважає зниження',
+    neutral: 'Нейтральний ринок',
+    mixed: 'Змішаний ринок',
+    conditionText: 'Оцінка базується на зміні цін за 24 години.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Що відбувається на ринку',
+    positiveInsight: 'Більшість активів із доступними даними зросла більш ніж на 0,1% за останні 24 години.',
+    negativeInsight: 'Більшість активів із доступними даними знизилася більш ніж на 0,1% за останні 24 години.',
+    neutralInsight: 'Ринок не має вираженого напрямку. Рух монет відносно збалансований.',
+    mixedInsight: 'Середня зміна ціни та співвідношення активів, що зростають і падають, вказують на різні напрямки.',
+    strongMove: 'Середня зміна ринку помітно позитивна.',
+    weakMove: 'Середня зміна ринку помітно негативна.',
+    mixedMove: 'Середня зміна ринку близька до нуля.',
+    signals: 'Ринкові сигнали',
+    signalGrowth: 'Широке зростання',
+    signalGrowthText: 'Більшість монет демонструє позитивну динаміку.',
+    signalDecline: 'Широке зниження',
+    signalDeclineText: 'Більшість монет демонструє негативну динаміку.',
+    signalVolume: 'Висока торгова активність',
+    signalVolumeText: 'Деякі активи мають особливо високі обсяги торгів.',
+    signalNone: 'Поки немає виражених сигналів.',
+    bitcoin: 'Аналіз Bitcoin',
+    btcPrice: 'Поточна ціна',
+    btcChange: 'Зміна за 24 години',
+    btcVolume: 'Обсяг торгів за 24 години',
+    btcUnavailable: 'Дані Bitcoin поки недоступні.',
+    disclaimer: 'Аналітика призначена лише для інформаційних цілей і не є інвестиційною рекомендацією. Автоматичні висновки не є прогнозом ціни.'
+  },
+
+  es: {
+    eyebrow: 'COINPILOT • ANÁLISIS DEL MERCADO',
+    title: 'Inteligencia de mercado',
+    description: 'Análisis del mercado basado en datos actuales.',
+    live: 'Datos del mercado',
+    loading: 'Cargando datos del mercado.',
+    coinsAnalyzed: 'Monedas analizadas',
+    loadedAssets: 'Activos cargados',
+    rising: 'Suben en 24 horas',
+    risingSub: 'Cambio positivo',
+    falling: 'Bajan en 24 horas',
+    fallingSub: 'Cambio negativo',
+    average: 'Cambio promedio',
+    averageSub: 'Promedio de datos disponibles',
+    breadth: 'Amplitud del mercado',
+    breadthDescription: 'Distribución según el cambio de precio en las últimas 24 horas.',
+    growth: 'Subida',
+    unchanged: 'Sin cambios',
+    decline: 'Bajada',
+    gainers: 'Mayores subidas · 24 h',
+    losers: 'Mayores caídas · 24 h',
+    volumeLeaders: 'Mayor volumen de negociación',
+    noData: 'Datos no disponibles',
+    marketCondition: 'Estado del mercado',
+    bullish: 'Predominio positivo',
+    bearish: 'Predominio negativo',
+    neutral: 'Mercado neutral',
+    mixed: 'Mercado mixto',
+    conditionText: 'Basado en los cambios de precio de las últimas 24 horas.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Qué está pasando en el mercado',
+    positiveInsight: 'La mayoría de los activos con datos disponibles subió más de un 0,1 % en las últimas 24 horas.',
+    negativeInsight: 'La mayoría de los activos con datos disponibles bajó más de un 0,1 % en las últimas 24 horas.',
+    neutralInsight: 'El mercado no muestra una dirección clara.',
+    mixedInsight: 'El cambio medio y el equilibrio entre activos al alza y a la baja apuntan en direcciones distintas.',
+    strongMove: 'El cambio medio del mercado es notablemente positivo.',
+    weakMove: 'El cambio medio del mercado es notablemente negativo.',
+    mixedMove: 'El cambio medio del mercado está cerca de cero.',
+    signals: 'Señales del mercado',
+    signalGrowth: 'Subida generalizada',
+    signalGrowthText: 'La mayoría de las monedas muestra una evolución positiva.',
+    signalDecline: 'Caída generalizada',
+    signalDeclineText: 'La mayoría de las monedas muestra una evolución negativa.',
+    signalVolume: 'Alta actividad comercial',
+    signalVolumeText: 'Algunos activos presentan volúmenes especialmente altos.',
+    signalNone: 'Todavía no hay señales significativas.',
+    bitcoin: 'Análisis de Bitcoin',
+    btcPrice: 'Precio actual',
+    btcChange: 'Cambio en 24 horas',
+    btcVolume: 'Volumen en 24 horas',
+    btcUnavailable: 'Datos de Bitcoin no disponibles.',
+    disclaimer: 'Análisis informativo, no constituye asesoramiento de inversión. Los resultados automáticos no son previsiones de precios.'
+  },
+
+  fr: {
+    eyebrow: 'COINPILOT • ANALYSE DU MARCHÉ',
+    title: 'Analyse du marché',
+    description: 'Analyse du marché basée sur les données actuelles.',
+    live: 'Données du marché',
+    loading: 'Chargement des données du marché.',
+    coinsAnalyzed: 'Cryptomonnaies analysées',
+    loadedAssets: 'Actifs chargés',
+    rising: 'En hausse sur 24 heures',
+    risingSub: 'Variation positive',
+    falling: 'En baisse sur 24 heures',
+    fallingSub: 'Variation négative',
+    average: 'Variation moyenne',
+    averageSub: 'Moyenne des données disponibles',
+    breadth: 'Largeur du marché',
+    breadthDescription: 'Répartition selon la variation des prix sur 24 heures.',
+    growth: 'Hausse',
+    unchanged: 'Inchangé',
+    decline: 'Baisse',
+    gainers: 'Plus fortes hausses · 24 h',
+    losers: 'Plus fortes baisses · 24 h',
+    volumeLeaders: 'Volumes les plus élevés',
+    noData: 'Données indisponibles',
+    marketCondition: 'État du marché',
+    bullish: 'Tendance positive',
+    bearish: 'Tendance négative',
+    neutral: 'Marché neutre',
+    mixed: 'Marché contrasté',
+    conditionText: 'Basé sur les variations de prix des dernières 24 heures.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Que se passe-t-il sur le marché ?',
+    positiveInsight: 'La majorité des actifs disposant de données a progressé de plus de 0,1 % au cours des dernières 24 heures.',
+    negativeInsight: 'La majorité des actifs disposant de données a reculé de plus de 0,1 % au cours des dernières 24 heures.',
+    neutralInsight: 'Le marché ne montre pas de direction claire.',
+    mixedInsight: 'La variation moyenne et l’équilibre entre actifs en hausse et en baisse indiquent des directions différentes.',
+    strongMove: 'La variation moyenne du marché est nettement positive.',
+    weakMove: 'La variation moyenne du marché est nettement négative.',
+    mixedMove: 'La variation moyenne du marché est proche de zéro.',
+    signals: 'Signaux du marché',
+    signalGrowth: 'Hausse généralisée',
+    signalGrowthText: 'La majorité des cryptomonnaies évolue positivement.',
+    signalDecline: 'Baisse généralisée',
+    signalDeclineText: 'La majorité des cryptomonnaies évolue négativement.',
+    signalVolume: 'Activité élevée',
+    signalVolumeText: 'Certains actifs affichent des volumes particulièrement élevés.',
+    signalNone: 'Aucun signal significatif pour le moment.',
+    bitcoin: 'Analyse de Bitcoin',
+    btcPrice: 'Prix actuel',
+    btcChange: 'Variation sur 24 heures',
+    btcVolume: 'Volume sur 24 heures',
+    btcUnavailable: 'Données Bitcoin indisponibles.',
+    disclaimer: 'Analyse à titre informatif uniquement, sans conseil en investissement. Les conclusions automatiques ne sont pas des prévisions de prix.'
+  },
+
+  pt: {
+    eyebrow: 'COINPILOT • ANÁLISE DE MERCADO',
+    title: 'Inteligência de mercado',
+    description: 'Análise do mercado com base em dados atuais.',
+    live: 'Dados do mercado',
+    loading: 'A carregar dados do mercado.',
+    coinsAnalyzed: 'Moedas analisadas',
+    loadedAssets: 'Ativos carregados',
+    rising: 'Em alta nas últimas 24 horas',
+    risingSub: 'Variação positiva',
+    falling: 'Em queda nas últimas 24 horas',
+    fallingSub: 'Variação negativa',
+    average: 'Variação média',
+    averageSub: 'Média dos dados disponíveis',
+    breadth: 'Amplitude do mercado',
+    breadthDescription: 'Distribuição pela variação de preço nas últimas 24 horas.',
+    growth: 'Alta',
+    unchanged: 'Sem alteração',
+    decline: 'Queda',
+    gainers: 'Maiores altas · 24 h',
+    losers: 'Maiores quedas · 24 h',
+    volumeLeaders: 'Maior volume de negociação',
+    noData: 'Dados indisponíveis',
+    marketCondition: 'Estado do mercado',
+    bullish: 'Predomínio positivo',
+    bearish: 'Predomínio negativo',
+    neutral: 'Mercado neutro',
+    mixed: 'Mercado misto',
+    conditionText: 'Com base nas variações de preço das últimas 24 horas.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'O que está a acontecer no mercado',
+    positiveInsight: 'A maioria dos ativos com dados disponíveis subiu mais de 0,1% nas últimas 24 horas.',
+    negativeInsight: 'A maioria dos ativos com dados disponíveis caiu mais de 0,1% nas últimas 24 horas.',
+    neutralInsight: 'O mercado não apresenta uma direção clara.',
+    mixedInsight: 'A variação média e o equilíbrio entre ativos em alta e em queda apontam para direções diferentes.',
+    strongMove: 'A variação média do mercado é significativamente positiva.',
+    weakMove: 'A variação média do mercado é significativamente negativa.',
+    mixedMove: 'A variação média do mercado está próxima de zero.',
+    signals: 'Sinais do mercado',
+    signalGrowth: 'Subida generalizada',
+    signalGrowthText: 'A maioria das moedas apresenta evolução positiva.',
+    signalDecline: 'Queda generalizada',
+    signalDeclineText: 'A maioria das moedas apresenta evolução negativa.',
+    signalVolume: 'Atividade elevada',
+    signalVolumeText: 'Alguns ativos apresentam volumes particularmente elevados.',
+    signalNone: 'Ainda não existem sinais significativos.',
+    bitcoin: 'Análise do Bitcoin',
+    btcPrice: 'Preço atual',
+    btcChange: 'Variação em 24 horas',
+    btcVolume: 'Volume em 24 horas',
+    btcUnavailable: 'Dados do Bitcoin indisponíveis.',
+    disclaimer: 'Análise apenas informativa, não constitui aconselhamento de investimento. As conclusões automáticas não são previsões de preços.'
+  },
+
+  tr: {
+    eyebrow: 'COINPILOT • PİYASA ANALİZİ',
+    title: 'Piyasa Analizi',
+    description: 'Güncel piyasa verilerine dayalı analiz.',
+    live: 'Piyasa verileri',
+    loading: 'Piyasa verileri yükleniyor.',
+    coinsAnalyzed: 'Analiz edilen coinler',
+    loadedAssets: 'Yüklenen varlıklar',
+    rising: 'Son 24 saatte yükselenler',
+    risingSub: 'Pozitif değişim',
+    falling: 'Son 24 saatte düşenler',
+    fallingSub: 'Negatif değişim',
+    average: 'Ortalama değişim',
+    averageSub: 'Mevcut verilerin ortalaması',
+    breadth: 'Piyasa genişliği',
+    breadthDescription: 'Son 24 saatteki fiyat değişimlerine göre dağılım.',
+    growth: 'Yükseliş',
+    unchanged: 'Değişmedi',
+    decline: 'Düşüş',
+    gainers: 'En çok yükselenler · 24 sa',
+    losers: 'En çok düşenler · 24 sa',
+    volumeLeaders: 'En yüksek işlem hacmi',
+    noData: 'Veriler şu anda kullanılamıyor',
+    marketCondition: 'Piyasa durumu',
+    bullish: 'Genel yükseliş',
+    bearish: 'Genel düşüş',
+    neutral: 'Nötr piyasa',
+    mixed: 'Karma piyasa',
+    conditionText: 'Son 24 saatlik fiyat değişimlerine dayanır.',
+    insight: 'MARKET INSIGHT',
+    insightTitle: 'Piyasada neler oluyor?',
+    positiveInsight: "Verisi bulunan varlıkların çoğu son 24 saatte %0,1'den fazla yükseldi.",
+    negativeInsight: "Verisi bulunan varlıkların çoğu son 24 saatte %0,1'den fazla düştü.",
+    neutralInsight: 'Piyasada belirgin bir yön bulunmuyor.',
+    mixedInsight: 'Ortalama fiyat değişimi ile yükselen ve düşen varlıkların dağılımı farklı yönlere işaret ediyor.',
+    strongMove: 'Ortalama piyasa değişimi belirgin şekilde pozitif.',
+    weakMove: 'Ortalama piyasa değişimi belirgin şekilde negatif.',
+    mixedMove: 'Ortalama piyasa değişimi sıfıra yakın.',
+    signals: 'Piyasa sinyalleri',
+    signalGrowth: 'Genel yükseliş',
+    signalGrowthText: 'Coinlerin çoğu pozitif hareket gösteriyor.',
+    signalDecline: 'Genel düşüş',
+    signalDeclineText: 'Coinlerin çoğu negatif hareket gösteriyor.',
+    signalVolume: 'Yüksek işlem aktivitesi',
+    signalVolumeText: 'Bazı varlıklarda özellikle yüksek işlem hacmi görülüyor.',
+    signalNone: 'Henüz belirgin sinyal yok.',
+    bitcoin: 'Bitcoin analizi',
+    btcPrice: 'Güncel fiyat',
+    btcChange: '24 saatlik değişim',
+    btcVolume: '24 saatlik işlem hacmi',
+    btcUnavailable: 'Bitcoin verileri şu anda kullanılamıyor.',
+    disclaimer: 'Bu analiz yalnızca bilgilendirme amaçlıdır ve yatırım tavsiyesi değildir. Otomatik sonuçlar fiyat tahmini değildir.'
+  }
+}
+
+const locales = {
+  ru: 'ru-RU',
+  en: 'en-US',
+  de: 'de-DE',
+  uk: 'uk-UA',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  pt: 'pt-PT',
+  tr: 'tr-TR'
+}
+
+const decodeHtmlEntities = value => String(value ?? '').replace(
+  /&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,
+  (match, entity) => {
+    const named = {
+      amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0'
+    }
+
+    if (entity[0] !== '#') return named[entity.toLowerCase()] ?? match
+
+    const isHex = entity[1]?.toLowerCase() === 'x'
+    const digits = entity.slice(isHex ? 2 : 1)
+    const codePoint = Number.parseInt(digits, isHex ? 16 : 10)
+
+    if (!Number.isFinite(codePoint) || codePoint < 0 || codePoint > 0x10ffff) {
+      return match
+    }
+
+    try {
+      return String.fromCodePoint(codePoint)
+    } catch {
+      return match
+    }
+  }
+)
+
+const analyticsCopy = {
+  ru: {
+    coverage: 'Покрытие данных', missing: 'Без данных', flatBand: 'Почти без изменений (±0,1%)',
+    momentum: 'Сила движения', subdued: 'Слабая', moderate: 'Умеренная', strong: 'Сильная',
+    concentration: 'Доля топ-5 по объёму', concentrationText: 'Пять крупнейших активов формируют',
+    signalFlat: 'Смешанная динамика', signalFlatText: 'Большинство изменений находится в узком диапазоне около нуля.',
+    signalMixed: 'Противоречивые рыночные сигналы', signalMixedText: 'Среднее изменение и распределение растущих и падающих активов указывают на разные направления.',
+    signalCoverage: 'Неполное покрытие данных', signalCoverageText: 'Часть загруженных активов исключена из расчётов направления рынка.',
+    signalConcentration: 'Концентрация объёма', signalConcentrationText: 'Значительная часть общего торгового объёма сосредоточена в нескольких активах.',
+    volumeMeasured: 'Активов с данными об объёме', marketBasedOn: 'Доля рассчитана только по активам с доступным изменением цены.'
+  },
+  en: {
+    coverage: 'Data coverage', missing: 'No data', flatBand: 'Near unchanged (±0.1%)',
+    momentum: 'Move strength', subdued: 'Low', moderate: 'Moderate', strong: 'High',
+    concentration: 'Top-5 volume share', concentrationText: 'The five largest assets account for',
+    signalFlat: 'Mixed market movement', signalFlatText: 'Most price changes are clustered in a narrow range around zero.',
+    signalMixed: 'Conflicting market signals', signalMixedText: 'The average change and the balance of rising and falling assets point in different directions.',
+    signalCoverage: 'Incomplete data coverage', signalCoverageText: 'Some loaded assets are excluded from market-direction calculations.',
+    signalConcentration: 'Volume concentration', signalConcentrationText: 'A significant share of total trading volume is concentrated in a few assets.',
+    volumeMeasured: 'Assets with volume data', marketBasedOn: 'Share is calculated only from assets with available price-change data.'
+  },
+  de: {
+    coverage: 'Datenabdeckung', missing: 'Keine Daten', flatBand: 'Nahezu unverändert (±0,1%)',
+    momentum: 'Bewegungsstärke', subdued: 'Gering', moderate: 'Mittel', strong: 'Stark',
+    concentration: 'Volumenanteil der Top 5', concentrationText: 'Die fünf größten Assets machen aus',
+    signalFlat: 'Gemischte Marktbewegung', signalFlatText: 'Die meisten Preisänderungen liegen nahe null.',
+    signalMixed: 'Widersprüchliche Marktsignale', signalMixedText: 'Die durchschnittliche Veränderung und das Verhältnis steigender und fallender Assets weisen in unterschiedliche Richtungen.',
+    signalCoverage: 'Unvollständige Daten', signalCoverageText: 'Einige geladene Assets werden bei der Marktrichtungsberechnung ausgeschlossen.',
+    signalConcentration: 'Volumenkonzentration', signalConcentrationText: 'Ein erheblicher Teil des Handelsvolumens entfällt auf wenige Assets.',
+    volumeMeasured: 'Assets mit Volumendaten', marketBasedOn: 'Der Anteil basiert nur auf Assets mit verfügbaren Kursänderungen.'
+  },
+  uk: {
+    coverage: 'Покриття даних', missing: 'Без даних', flatBand: 'Майже без змін (±0,1%)',
+    momentum: 'Сила руху', subdued: 'Слабка', moderate: 'Помірна', strong: 'Сильна',
+    concentration: 'Частка топ-5 за обсягом', concentrationText: 'П’ять найбільших активів формують',
+    signalFlat: 'Змішана динаміка', signalFlatText: 'Більшість змін перебуває у вузькому діапазоні біля нуля.',
+    signalMixed: 'Суперечливі ринкові сигнали', signalMixedText: 'Середня зміна та співвідношення активів, що зростають і падають, вказують на різні напрямки.',
+    signalCoverage: 'Неповне покриття даних', signalCoverageText: 'Частину завантажених активів виключено з розрахунку напрямку ринку.',
+    signalConcentration: 'Концентрація обсягу', signalConcentrationText: 'Значна частина загального обсягу торгів зосереджена в кількох активах.',
+    volumeMeasured: 'Активів із даними про обсяг', marketBasedOn: 'Частка розрахована лише за активами з доступною зміною ціни.'
+  },
+  es: {
+    coverage: 'Cobertura de datos', missing: 'Sin datos', flatBand: 'Casi sin cambios (±0,1%)',
+    momentum: 'Fuerza del movimiento', subdued: 'Baja', moderate: 'Moderada', strong: 'Alta',
+    concentration: 'Cuota de volumen de los 5 principales', concentrationText: 'Los cinco activos principales representan',
+    signalFlat: 'Movimiento mixto', signalFlatText: 'La mayoría de los cambios se concentra cerca de cero.',
+    signalMixed: 'Señales de mercado contradictorias', signalMixedText: 'El cambio medio y el equilibrio entre activos al alza y a la baja apuntan en direcciones distintas.',
+    signalCoverage: 'Cobertura de datos incompleta', signalCoverageText: 'Algunos activos cargados se excluyen del cálculo de la dirección del mercado.',
+    signalConcentration: 'Concentración del volumen', signalConcentrationText: 'Una parte importante del volumen total se concentra en pocos activos.',
+    volumeMeasured: 'Activos con datos de volumen', marketBasedOn: 'La cuota se calcula solo con activos que tienen datos de cambio de precio.'
+  },
+  fr: {
+    coverage: 'Couverture des données', missing: 'Sans données', flatBand: 'Presque inchangé (±0,1%)',
+    momentum: 'Force du mouvement', subdued: 'Faible', moderate: 'Modérée', strong: 'Forte',
+    concentration: 'Part de volume du top 5', concentrationText: 'Les cinq principaux actifs représentent',
+    signalFlat: 'Mouvement de marché mitigé', signalFlatText: 'La plupart des variations restent proches de zéro.',
+    signalMixed: 'Signaux de marché contradictoires', signalMixedText: 'La variation moyenne et l’équilibre entre actifs en hausse et en baisse indiquent des directions différentes.',
+    signalCoverage: 'Couverture incomplète', signalCoverageText: 'Certains actifs chargés sont exclus du calcul de la direction du marché.',
+    signalConcentration: 'Concentration des volumes', signalConcentrationText: 'Une part importante du volume total est concentrée sur quelques actifs.',
+    volumeMeasured: 'Actifs avec données de volume', marketBasedOn: 'La part est calculée uniquement sur les actifs avec une variation disponible.'
+  },
+  pt: {
+    coverage: 'Cobertura de dados', missing: 'Sem dados', flatBand: 'Quase sem alteração (±0,1%)',
+    momentum: 'Força do movimento', subdued: 'Baixa', moderate: 'Moderada', strong: 'Forte',
+    concentration: 'Quota de volume dos 5 maiores', concentrationText: 'Os cinco maiores ativos representam',
+    signalFlat: 'Movimento misto', signalFlatText: 'A maioria das variações está concentrada perto de zero.',
+    signalMixed: 'Sinais de mercado contraditórios', signalMixedText: 'A variação média e o equilíbrio entre ativos em alta e em queda apontam para direções diferentes.',
+    signalCoverage: 'Cobertura de dados incompleta', signalCoverageText: 'Alguns ativos carregados são excluídos do cálculo da direção do mercado.',
+    signalConcentration: 'Concentração de volume', signalConcentrationText: 'Uma parte significativa do volume total está concentrada em poucos ativos.',
+    volumeMeasured: 'Ativos com dados de volume', marketBasedOn: 'A quota é calculada apenas com ativos que têm variação de preço disponível.'
+  },
+  tr: {
+    coverage: 'Veri kapsamı', missing: 'Veri yok', flatBand: 'Neredeyse değişmedi (±%0,1)',
+    momentum: 'Hareket gücü', subdued: 'Düşük', moderate: 'Orta', strong: 'Yüksek',
+    concentration: 'İlk 5 hacim payı', concentrationText: 'En büyük beş varlık toplamın',
+    signalFlat: 'Karışık piyasa hareketi', signalFlatText: 'Fiyat değişimlerinin çoğu sıfıra yakın dar bir aralıkta.',
+    signalMixed: 'Çelişkili piyasa sinyalleri', signalMixedText: 'Ortalama değişim ile yükselen ve düşen varlıkların dağılımı farklı yönlere işaret ediyor.',
+    signalCoverage: 'Eksik veri kapsamı', signalCoverageText: 'Yüklenen bazı varlıklar piyasa yönü hesaplamasına dahil edilmez.',
+    signalConcentration: 'Hacim yoğunlaşması', signalConcentrationText: 'Toplam işlem hacminin önemli bir bölümü birkaç varlıkta yoğunlaşmıştır.',
+    volumeMeasured: 'Hacim verisi olan varlıklar', marketBasedOn: 'Pay yalnızca fiyat değişimi verisi bulunan varlıklara göre hesaplanır.'
+  }
+}
+
+const decodeTranslationObject = source => Object.fromEntries(
+  Object.entries(source).map(([key, value]) => [
+    key,
+    typeof value === 'string' ? decodeHtmlEntities(value) : value
+  ])
+)
+
+export default function Intelligence({
+  coins = [],
+  currency = 'eur',
+  language = 'ru'
+}) {
+  // Decode every UI string before rendering, including analyticsCopy labels.
+  // Decoding coin names alone does not fix HTML entities in translated labels.
+  const t = decodeTranslationObject(translations[language] || translations.en)
+  const a = decodeTranslationObject(analyticsCopy[language] || analyticsCopy.en)
+  const locale = locales[language] || 'en-US'
+
+  const validCoins = Array.isArray(coins)
+    ? coins.filter(coin =>
+        coin &&
+        coin.current_price !== null &&
+        coin.current_price !== undefined &&
+        Number.isFinite(Number(coin.current_price))
+      )
+    : []
+
+  const coinsWithChange = validCoins.filter(coin =>
+    coin.price_change_percentage_24h !== null &&
+    coin.price_change_percentage_24h !== undefined &&
+    Number.isFinite(Number(coin.price_change_percentage_24h))
+  )
+
+  const missingChangeData = Math.max(0, validCoins.length - coinsWithChange.length)
+  const dataCoverage = validCoins.length ? coinsWithChange.length / validCoins.length : 0
+  const flatThreshold = 0.1
+
+  const positive = coinsWithChange.filter(
+    coin => Number(coin.price_change_percentage_24h) > flatThreshold
+  ).length
+
+  const negative = coinsWithChange.filter(
+    coin => Number(coin.price_change_percentage_24h) < -flatThreshold
+  ).length
+
+  const unchanged = coinsWithChange.length - positive - negative
+
+  const averageChange = coinsWithChange.length
+    ? coinsWithChange.reduce(
+        (sum, coin) => sum + Number(coin.price_change_percentage_24h),
+        0
+      ) / coinsWithChange.length
+    : null
+
+  const averageAbsoluteChange = coinsWithChange.length
+    ? coinsWithChange.reduce(
+        (sum, coin) => sum + Math.abs(Number(coin.price_change_percentage_24h)),
+        0
+      ) / coinsWithChange.length
+    : 0
+
+  const positiveShare = coinsWithChange.length ? positive / coinsWithChange.length : 0
+  const negativeShare = coinsWithChange.length ? negative / coinsWithChange.length : 0
+  const unchangedShare = coinsWithChange.length ? unchanged / coinsWithChange.length : 0
+  const missingShare = validCoins.length ? missingChangeData / validCoins.length : 0
+
+  // Compare market breadth with the average move. A small breadth gap (5%)
+  // is treated as balanced so a slight coin-count difference does not dominate.
+  const breadthDifference = coinsWithChange.length
+    ? Math.abs(positive - negative) / coinsWithChange.length
+    : 0
+
+  const breadthDirection = breadthDifference <= 0.05
+    ? 'balanced'
+    : positive > negative
+      ? 'bullish'
+      : 'bearish'
+
+  const averageDirection = averageChange === null || Math.abs(averageChange) <= 0.25
+    ? 'neutral'
+    : averageChange > 0
+      ? 'bullish'
+      : 'bearish'
+
+  const marketState = !coinsWithChange.length
+    ? 'neutral'
+    : averageDirection === 'neutral'
+      ? breadthDirection === 'balanced' ? 'neutral' : 'mixed'
+      : breadthDirection === 'balanced' || breadthDirection === averageDirection
+        ? averageDirection
+        : 'mixed'
+
+  const marketLabel = {
+    bullish: t.bullish,
+    bearish: t.bearish,
+    neutral: t.neutral,
+    mixed: t.mixed
+  }[marketState]
+
+  const marketInsight = {
+    bullish: t.positiveInsight,
+    bearish: t.negativeInsight,
+    neutral: t.neutralInsight,
+    mixed: t.mixedInsight
+  }[marketState]
+
+  const movementStrength = averageAbsoluteChange >= 5
+    ? a.strong
+    : averageAbsoluteChange >= 2
+      ? a.moderate
+      : a.subdued
+
+  const gainers = [...coinsWithChange]
+    .sort((a, b) =>
+      Number(b.price_change_percentage_24h) -
+      Number(a.price_change_percentage_24h)
+    )
+    .slice(0, 5)
+
+  const losers = [...coinsWithChange]
+    .sort((a, b) =>
+      Number(a.price_change_percentage_24h) -
+      Number(b.price_change_percentage_24h)
+    )
+    .slice(0, 5)
+
+  const volumeLeaders = [...validCoins]
+    .sort((a, b) =>
+      (Number(b.total_volume) || 0) -
+      (Number(a.total_volume) || 0)
+    )
+    .slice(0, 5)
+
+  const bitcoin = validCoins.find(
+    coin => coin.id === 'bitcoin' || coin.symbol?.toLowerCase() === 'btc'
+  )
+
+  // Compact formatting is used for large market values and trading volumes.
+  const money = value => {
+    const number = Number(value)
+
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency.toUpperCase(),
+      maximumFractionDigits: 2,
+      notation: 'compact'
+    }).format(Number.isFinite(number) ? number : 0)
+  }
+
+  // Small coin prices need more precision so they never appear as 0 €.
+  const price = value => {
+    const number = Number(value)
+
+    if (!Number.isFinite(number)) return '—'
+
+    if (number === 0) {
+      return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: currency.toUpperCase(),
+        maximumFractionDigits: 2
+      }).format(0)
+    }
+
+    if (Math.abs(number) >= 1) {
+      return money(number)
+    }
+
+    const fractionDigits = Math.min(
+      14,
+      Math.max(2, Math.ceil(-Math.log10(Math.abs(number))) + 4)
+    )
+
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency.toUpperCase(),
+      minimumFractionDigits: 2,
+      maximumFractionDigits: fractionDigits,
+      notation: 'standard'
+    }).format(number)
+  }
+
+  const percent = value => {
+    const number = Number(value)
+    if (!Number.isFinite(number)) return '—'
+    return `${number > 0 ? '+' : ''}${number.toFixed(2)}%`
+  }
+
+  const changeClass = value =>
+    Number(value) > 0
+      ? 'positive'
+      : Number(value) < 0
+        ? 'negative'
+        : ''
+
+  const volumeCoins = validCoins.filter(coin =>
+    Number.isFinite(Number(coin.total_volume)) && Number(coin.total_volume) > 0
+  )
+
+  const totalVolume = volumeCoins.reduce(
+    (sum, coin) => sum + Number(coin.total_volume), 0
+  )
+
+  const averageVolume = volumeCoins.length ? totalVolume / volumeCoins.length : 0
+  const highVolumeCoins = averageVolume > 0
+    ? volumeCoins.filter(coin => Number(coin.total_volume) > averageVolume * 3)
+    : []
+
+  const topFiveVolume = [...volumeCoins]
+    .sort((a, b) => Number(b.total_volume) - Number(a.total_volume))
+    .slice(0, 5)
+    .reduce((sum, coin) => sum + Number(coin.total_volume), 0)
+
+  const topFiveVolumeShare = totalVolume > 0 ? topFiveVolume / totalVolume : 0
+
+  const signals = []
+
+  if (marketState === 'bullish') {
+    signals.push({ type: 'positive', title: t.signalGrowth, description: t.signalGrowthText })
+  } else if (marketState === 'bearish') {
+    signals.push({ type: 'negative', title: t.signalDecline, description: t.signalDeclineText })
+  } else if (marketState === 'mixed') {
+    signals.push({ type: 'neutral', title: a.signalMixed, description: a.signalMixedText })
+  } else if (coinsWithChange.length) {
+    signals.push({ type: 'neutral', title: a.signalFlat, description: a.signalFlatText })
+  }
+
+  if (highVolumeCoins.length > 0) {
+    signals.push({ type: 'neutral', title: t.signalVolume, description: t.signalVolumeText })
+  }
+
+  if (missingChangeData > 0) {
+    signals.push({ type: 'neutral', title: a.signalCoverage, description: a.signalCoverageText })
+  }
+
+  if (topFiveVolumeShare >= 0.5) {
+    signals.push({ type: 'neutral', title: a.signalConcentration, description: a.signalConcentrationText })
+  }
+
+  const CoinList = ({ title, items, type }) => (
+    <section className="intel-card">
+      <h2>{title}</h2>
+
+      {items.length === 0 ? (
+        <p className="intel-muted">{t.noData}</p>
+      ) : (
+        <div className="intel-list">
+          {items.map(coin => (
+            <div className="intel-coin" key={coin.id}>
+              <div className="intel-coin-name">
+                {coin.image && (
+                  <img
+                    src={coin.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+
+                <div>
+                  <strong>{decodeHtmlEntities(coin.name)}</strong>
+                  <span>{decodeHtmlEntities(coin.symbol).toUpperCase()}</span>
+                </div>
+              </div>
+
+              <div className="intel-coin-value">
+                {type === 'volume' ? (
+                  <strong>{money(coin.total_volume)}</strong>
+                ) : (
+                  <>
+                    <strong>{price(coin.current_price)}</strong>
+                    <span className={changeClass(
+                      coin.price_change_percentage_24h
+                    )}>
+                      {percent(coin.price_change_percentage_24h)}
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+
+  return (
+    <main className="intelligence-page">
+      <div className="intel-heading">
+        <div>
+          <span className="intel-eyebrow">{t.eyebrow}</span>
+          <h1>{t.title}</h1>
+          <p>{t.description}</p>
+        </div>
+
+        <div className="intel-live">
+          <span />
+          {t.live}
+        </div>
+      </div>
+
+      {validCoins.length === 0 ? (
+        <div className="intel-empty">{t.loading}</div>
+      ) : (
+        <>
+          <section className="intel-market-state">
+            <div>
+              <span className="intel-eyebrow">{t.marketCondition}</span>
+              <h2 className={`intel-state-${marketState}`}>
+                {marketLabel}
+              </h2>
+              <p>{t.conditionText}</p>
+            </div>
+            <div className={`intel-state-indicator intel-state-indicator-${marketState}`}>
+              {percent(averageChange)}
+            </div>
+          </section>
+
+          <div className="intel-stats">
+            <div className="intel-stat">
+              <span>{t.coinsAnalyzed}</span>
+              <strong>{validCoins.length}</strong>
+              <small>{t.loadedAssets} · {a.missing}: {missingChangeData}</small>
+            </div>
+
+            <div className="intel-stat">
+              <span>{t.rising}</span>
+              <strong className="positive">{positive}</strong>
+              <small>{t.risingSub}</small>
+            </div>
+
+            <div className="intel-stat">
+              <span>{t.falling}</span>
+              <strong className="negative">{negative}</strong>
+              <small>{t.fallingSub}</small>
+            </div>
+
+            <div className="intel-stat">
+              <span>{t.average}</span>
+              <strong className={changeClass(averageChange)}>
+                {percent(averageChange)}
+              </strong>
+              <small>{t.averageSub}</small>
+            </div>
+          </div>
+
+          <section className="intel-card intel-insight">
+            <span className="intel-eyebrow">{t.insight}</span>
+            <h2>{t.insightTitle}</h2>
+            <p>{marketInsight}</p>
+            <p className="intel-insight-secondary">
+              {averageChange === null
+                ? t.noData
+                : averageChange > 0.25
+                  ? t.strongMove
+                  : averageChange < -0.25
+                    ? t.weakMove
+                    : t.mixedMove}
+            </p>
+            <div className="intel-insight-secondary">
+              <p>{a.coverage}: {(dataCoverage * 100).toFixed(1)}% · {coinsWithChange.length} / {validCoins.length}</p>
+              <p>{a.momentum}: {movementStrength} · {averageAbsoluteChange.toFixed(2)}%</p>
+              <p>{a.concentration}: {(topFiveVolumeShare * 100).toFixed(1)}% · {money(topFiveVolume)}</p>
+            </div>
+          </section>
+
+          <section className="intel-card">
+            <h2>{t.signals}</h2>
+
+            {signals.length === 0 ? (
+              <p className="intel-muted">{t.signalNone}</p>
+            ) : (
+              <div className="intel-signals">
+                {signals.map((signal, index) => (
+                  <div className={`intel-signal intel-signal-${signal.type}`} key={index}>
+                    <span className="intel-signal-dot" />
+                    <div>
+                      <strong>{signal.title}</strong>
+                      <p>{signal.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="intel-card intel-bitcoin">
+            <h2>{t.bitcoin}</h2>
+
+            {bitcoin ? (
+              <div className="intel-btc-grid">
+                <div className="intel-btc-main">
+                  {bitcoin.image && (
+                    <img src={bitcoin.image} alt="Bitcoin" />
+                  )}
+                  <div>
+                    <strong>{decodeHtmlEntities(bitcoin.name)}</strong>
+                    <span>{decodeHtmlEntities(bitcoin.symbol).toUpperCase()}</span>
+                  </div>
+                </div>
+
+                <div className="intel-btc-metric">
+                  <span>{t.btcPrice}</span>
+                  <strong>{price(bitcoin.current_price)}</strong>
+                </div>
+
+                <div className="intel-btc-metric">
+                  <span>{t.btcChange}</span>
+                  <strong className={changeClass(bitcoin.price_change_percentage_24h)}>
+                    {percent(bitcoin.price_change_percentage_24h)}
+                  </strong>
+                </div>
+
+                <div className="intel-btc-metric">
+                  <span>{t.btcVolume}</span>
+                  <strong>{money(bitcoin.total_volume)}</strong>
+                </div>
+              </div>
+            ) : (
+              <p className="intel-muted">{t.btcUnavailable}</p>
+            )}
+          </section>
+
+          <section className="intel-card intel-breadth">
+            <div>
+              <h2>{t.breadth}</h2>
+              <p>{t.breadthDescription} {a.marketBasedOn}</p>
+            </div>
+
+            <div className="intel-bar">
+              <span
+                className="intel-bar-up"
+                style={{
+                  width: `${validCoins.length ? positive / validCoins.length * 100 : 0}%`
+                }}
+              />
+              <span
+                className="intel-bar-flat"
+                style={{
+                  width: `${validCoins.length ? unchanged / validCoins.length * 100 : 0}%`
+                }}
+              />
+              <span
+                className="intel-bar-down"
+                style={{
+                  width: `${validCoins.length ? negative / validCoins.length * 100 : 0}%`
+                }}
+              />
+              <span
+                className="intel-bar-flat"
+                style={{
+                  width: `${missingShare * 100}%`,
+                  background: '#59645e',
+                  opacity: 0.75
+                }}
+                title={`${a.missing}: ${missingChangeData}`}
+              />
+            </div>
+
+            <div className="intel-legend">
+              <span><i className="dot-up" />{t.growth}: {positive}</span>
+              <span><i className="dot-flat" />{a.flatBand}: {unchanged}</span>
+              <span><i className="dot-down" />{t.decline}: {negative}</span>
+              <span><i className="dot-flat" style={{ background: '#59645e' }} />{a.missing}: {missingChangeData}</span>
+            </div>
+          </section>
+
+          <div className="intel-columns">
+            <CoinList title={t.gainers} items={gainers} />
+            <CoinList title={t.losers} items={losers} />
+          </div>
+
+          <CoinList
+            title={t.volumeLeaders}
+            items={volumeLeaders}
+            type="volume"
+          />
+
+          <div className="intel-disclaimer">
+            {t.disclaimer}
+          </div>
+        </>
+      )}
+    </main>
+  )
+}
