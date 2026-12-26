@@ -435,6 +435,65 @@ const translations = {
   }
 }
 
+const premiumGateCopy = {
+  ru: {
+    title: 'Расширенная аналитика Premium',
+    description: 'Получите доступ к рыночным сигналам, расширенным показателям и рейтингам криптовалют.',
+    features: 'В Premium доступны: рыночные сигналы, покрытие данных, сила движения, концентрация объёмов и списки лидеров.',
+    action: 'Открыть раздел Подписка',
+    checking: 'Проверяем статус подписки…'
+  },
+  en: {
+    title: 'Advanced Premium analytics',
+    description: 'Unlock market signals, advanced metrics and cryptocurrency rankings.',
+    features: 'Premium includes market signals, data coverage, move strength, volume concentration and asset rankings.',
+    action: 'Open Subscription',
+    checking: 'Checking subscription status…'
+  },
+  de: {
+    title: 'Erweiterte Premium-Analyse',
+    description: 'Erhalten Sie Zugriff auf Marktsignale, erweiterte Kennzahlen und Krypto-Rankings.',
+    features: 'Premium umfasst Marktsignale, Datenabdeckung, Bewegungsstärke, Volumenkonzentration und Asset-Rankings.',
+    action: 'Abonnement öffnen',
+    checking: 'Abonnementstatus wird geprüft…'
+  },
+  uk: {
+    title: 'Розширена аналітика Premium',
+    description: 'Отримайте доступ до ринкових сигналів, розширених показників і рейтингів криптовалют.',
+    features: 'У Premium доступні ринкові сигнали, покриття даних, сила руху, концентрація обсягів і списки лідерів.',
+    action: 'Відкрити розділ Підписка',
+    checking: 'Перевіряємо статус підписки…'
+  },
+  es: {
+    title: 'Análisis avanzado Premium',
+    description: 'Accede a señales del mercado, métricas avanzadas y clasificaciones de criptomonedas.',
+    features: 'Premium incluye señales del mercado, cobertura de datos, fuerza del movimiento, concentración de volumen y rankings.',
+    action: 'Abrir Suscripción',
+    checking: 'Comprobando el estado de la suscripción…'
+  },
+  fr: {
+    title: 'Analyse avancée Premium',
+    description: 'Accédez aux signaux du marché, aux indicateurs avancés et aux classements des cryptomonnaies.',
+    features: 'Premium comprend les signaux du marché, la couverture des données, la force du mouvement, la concentration des volumes et les classements.',
+    action: 'Ouvrir Abonnement',
+    checking: 'Vérification de l’abonnement…'
+  },
+  pt: {
+    title: 'Análise avançada Premium',
+    description: 'Aceda a sinais de mercado, métricas avançadas e classificações de criptomoedas.',
+    features: 'O Premium inclui sinais de mercado, cobertura de dados, força do movimento, concentração de volume e rankings.',
+    action: 'Abrir Subscrição',
+    checking: 'A verificar o estado da subscrição…'
+  },
+  tr: {
+    title: 'Gelişmiş Premium analizi',
+    description: 'Piyasa sinyallerine, gelişmiş metriklere ve kripto para sıralamalarına erişin.',
+    features: 'Premium; piyasa sinyalleri, veri kapsamı, hareket gücü, hacim yoğunlaşması ve varlık sıralamalarını içerir.',
+    action: 'Aboneliği aç',
+    checking: 'Abonelik durumu kontrol ediliyor…'
+  }
+}
+
 const locales = {
   ru: 'ru-RU',
   en: 'en-US',
@@ -450,7 +509,12 @@ const decodeHtmlEntities = value => String(value ?? '').replace(
   /&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,
   (match, entity) => {
     const named = {
-      amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0'
+      amp: '&',
+      lt: '<',
+      gt: '>',
+      quot: '"',
+      apos: "'",
+      nbsp: '\u00a0'
     }
 
     if (entity[0] !== '#') return named[entity.toLowerCase()] ?? match
@@ -473,84 +537,172 @@ const decodeHtmlEntities = value => String(value ?? '').replace(
 
 const analyticsCopy = {
   ru: {
-    coverage: 'Покрытие данных', missing: 'Без данных', flatBand: 'Почти без изменений (±0,1%)',
-    momentum: 'Сила движения', subdued: 'Слабая', moderate: 'Умеренная', strong: 'Сильная',
-    concentration: 'Доля топ-5 по объёму', concentrationText: 'Пять крупнейших активов формируют',
-    signalFlat: 'Смешанная динамика', signalFlatText: 'Большинство изменений находится в узком диапазоне около нуля.',
-    signalMixed: 'Противоречивые рыночные сигналы', signalMixedText: 'Среднее изменение и распределение растущих и падающих активов указывают на разные направления.',
-    signalCoverage: 'Неполное покрытие данных', signalCoverageText: 'Часть загруженных активов исключена из расчётов направления рынка.',
-    signalConcentration: 'Концентрация объёма', signalConcentrationText: 'Значительная часть общего торгового объёма сосредоточена в нескольких активах.',
-    volumeMeasured: 'Активов с данными об объёме', marketBasedOn: 'Доля рассчитана только по активам с доступным изменением цены.'
+    coverage: 'Покрытие данных',
+    missing: 'Без данных',
+    flatBand: 'Почти без изменений (±0,1%)',
+    momentum: 'Сила движения',
+    subdued: 'Слабая',
+    moderate: 'Умеренная',
+    strong: 'Сильная',
+    concentration: 'Доля топ-5 по объёму',
+    concentrationText: 'Пять крупнейших активов формируют',
+    signalFlat: 'Смешанная динамика',
+    signalFlatText: 'Большинство изменений находится в узком диапазоне около нуля.',
+    signalMixed: 'Противоречивые рыночные сигналы',
+    signalMixedText: 'Среднее изменение и распределение растущих и падающих активов указывают на разные направления.',
+    signalCoverage: 'Неполное покрытие данных',
+    signalCoverageText: 'Часть загруженных активов исключена из расчётов направления рынка.',
+    signalConcentration: 'Концентрация объёма',
+    signalConcentrationText: 'Значительная часть общего торгового объёма сосредоточена в нескольких активах.',
+    volumeMeasured: 'Активов с данными об объёме',
+    marketBasedOn: 'Доля рассчитана только по активам с доступным изменением цены.'
   },
   en: {
-    coverage: 'Data coverage', missing: 'No data', flatBand: 'Near unchanged (±0.1%)',
-    momentum: 'Move strength', subdued: 'Low', moderate: 'Moderate', strong: 'High',
-    concentration: 'Top-5 volume share', concentrationText: 'The five largest assets account for',
-    signalFlat: 'Mixed market movement', signalFlatText: 'Most price changes are clustered in a narrow range around zero.',
-    signalMixed: 'Conflicting market signals', signalMixedText: 'The average change and the balance of rising and falling assets point in different directions.',
-    signalCoverage: 'Incomplete data coverage', signalCoverageText: 'Some loaded assets are excluded from market-direction calculations.',
-    signalConcentration: 'Volume concentration', signalConcentrationText: 'A significant share of total trading volume is concentrated in a few assets.',
-    volumeMeasured: 'Assets with volume data', marketBasedOn: 'Share is calculated only from assets with available price-change data.'
+    coverage: 'Data coverage',
+    missing: 'No data',
+    flatBand: 'Near unchanged (±0.1%)',
+    momentum: 'Move strength',
+    subdued: 'Low',
+    moderate: 'Moderate',
+    strong: 'High',
+    concentration: 'Top-5 volume share',
+    concentrationText: 'The five largest assets account for',
+    signalFlat: 'Mixed market movement',
+    signalFlatText: 'Most price changes are clustered in a narrow range around zero.',
+    signalMixed: 'Conflicting market signals',
+    signalMixedText: 'The average change and the balance of rising and falling assets point in different directions.',
+    signalCoverage: 'Incomplete data coverage',
+    signalCoverageText: 'Some loaded assets are excluded from market-direction calculations.',
+    signalConcentration: 'Volume concentration',
+    signalConcentrationText: 'A significant share of total trading volume is concentrated in a few assets.',
+    volumeMeasured: 'Assets with volume data',
+    marketBasedOn: 'Share is calculated only from assets with available price-change data.'
   },
   de: {
-    coverage: 'Datenabdeckung', missing: 'Keine Daten', flatBand: 'Nahezu unverändert (±0,1%)',
-    momentum: 'Bewegungsstärke', subdued: 'Gering', moderate: 'Mittel', strong: 'Stark',
-    concentration: 'Volumenanteil der Top 5', concentrationText: 'Die fünf größten Assets machen aus',
-    signalFlat: 'Gemischte Marktbewegung', signalFlatText: 'Die meisten Preisänderungen liegen nahe null.',
-    signalMixed: 'Widersprüchliche Marktsignale', signalMixedText: 'Die durchschnittliche Veränderung und das Verhältnis steigender und fallender Assets weisen in unterschiedliche Richtungen.',
-    signalCoverage: 'Unvollständige Daten', signalCoverageText: 'Einige geladene Assets werden bei der Marktrichtungsberechnung ausgeschlossen.',
-    signalConcentration: 'Volumenkonzentration', signalConcentrationText: 'Ein erheblicher Teil des Handelsvolumens entfällt auf wenige Assets.',
-    volumeMeasured: 'Assets mit Volumendaten', marketBasedOn: 'Der Anteil basiert nur auf Assets mit verfügbaren Kursänderungen.'
+    coverage: 'Datenabdeckung',
+    missing: 'Keine Daten',
+    flatBand: 'Nahezu unverändert (±0,1%)',
+    momentum: 'Bewegungsstärke',
+    subdued: 'Gering',
+    moderate: 'Mittel',
+    strong: 'Stark',
+    concentration: 'Volumenanteil der Top 5',
+    concentrationText: 'Die fünf größten Assets machen aus',
+    signalFlat: 'Gemischte Marktbewegung',
+    signalFlatText: 'Die meisten Preisänderungen liegen nahe null.',
+    signalMixed: 'Widersprüchliche Marktsignale',
+    signalMixedText: 'Die durchschnittliche Veränderung und das Verhältnis steigender und fallender Assets weisen in unterschiedliche Richtungen.',
+    signalCoverage: 'Unvollständige Daten',
+    signalCoverageText: 'Einige geladene Assets werden bei der Marktrichtungsberechnung ausgeschlossen.',
+    signalConcentration: 'Volumenkonzentration',
+    signalConcentrationText: 'Ein erheblicher Teil des Handelsvolumens entfällt auf wenige Assets.',
+    volumeMeasured: 'Assets mit Volumendaten',
+    marketBasedOn: 'Der Anteil basiert nur auf Assets mit verfügbaren Kursänderungen.'
   },
   uk: {
-    coverage: 'Покриття даних', missing: 'Без даних', flatBand: 'Майже без змін (±0,1%)',
-    momentum: 'Сила руху', subdued: 'Слабка', moderate: 'Помірна', strong: 'Сильна',
-    concentration: 'Частка топ-5 за обсягом', concentrationText: 'П’ять найбільших активів формують',
-    signalFlat: 'Змішана динаміка', signalFlatText: 'Більшість змін перебуває у вузькому діапазоні біля нуля.',
-    signalMixed: 'Суперечливі ринкові сигнали', signalMixedText: 'Середня зміна та співвідношення активів, що зростають і падають, вказують на різні напрямки.',
-    signalCoverage: 'Неповне покриття даних', signalCoverageText: 'Частину завантажених активів виключено з розрахунку напрямку ринку.',
-    signalConcentration: 'Концентрація обсягу', signalConcentrationText: 'Значна частина загального обсягу торгів зосереджена в кількох активах.',
-    volumeMeasured: 'Активів із даними про обсяг', marketBasedOn: 'Частка розрахована лише за активами з доступною зміною ціни.'
+    coverage: 'Покриття даних',
+    missing: 'Без даних',
+    flatBand: 'Майже без змін (±0,1%)',
+    momentum: 'Сила руху',
+    subdued: 'Слабка',
+    moderate: 'Помірна',
+    strong: 'Сильна',
+    concentration: 'Частка топ-5 за обсягом',
+    concentrationText: 'П’ять найбільших активів формують',
+    signalFlat: 'Змішана динаміка',
+    signalFlatText: 'Більшість змін перебуває у вузькому діапазоні біля нуля.',
+    signalMixed: 'Суперечливі ринкові сигнали',
+    signalMixedText: 'Середня зміна та співвідношення активів, що зростають і падають, вказують на різні напрямки.',
+    signalCoverage: 'Неповне покриття даних',
+    signalCoverageText: 'Частину завантажених активів виключено з розрахунку напрямку ринку.',
+    signalConcentration: 'Концентрація обсягу',
+    signalConcentrationText: 'Значна частина загального обсягу торгів зосереджена в кількох активах.',
+    volumeMeasured: 'Активів із даними про обсяг',
+    marketBasedOn: 'Частка розрахована лише за активами з доступною зміною ціни.'
   },
   es: {
-    coverage: 'Cobertura de datos', missing: 'Sin datos', flatBand: 'Casi sin cambios (±0,1%)',
-    momentum: 'Fuerza del movimiento', subdued: 'Baja', moderate: 'Moderada', strong: 'Alta',
-    concentration: 'Cuota de volumen de los 5 principales', concentrationText: 'Los cinco activos principales representan',
-    signalFlat: 'Movimiento mixto', signalFlatText: 'La mayoría de los cambios se concentra cerca de cero.',
-    signalMixed: 'Señales de mercado contradictorias', signalMixedText: 'El cambio medio y el equilibrio entre activos al alza y a la baja apuntan en direcciones distintas.',
-    signalCoverage: 'Cobertura de datos incompleta', signalCoverageText: 'Algunos activos cargados se excluyen del cálculo de la dirección del mercado.',
-    signalConcentration: 'Concentración del volumen', signalConcentrationText: 'Una parte importante del volumen total se concentra en pocos activos.',
-    volumeMeasured: 'Activos con datos de volumen', marketBasedOn: 'La cuota se calcula solo con activos que tienen datos de cambio de precio.'
+    coverage: 'Cobertura de datos',
+    missing: 'Sin datos',
+    flatBand: 'Casi sin cambios (±0,1%)',
+    momentum: 'Fuerza del movimiento',
+    subdued: 'Baja',
+    moderate: 'Moderada',
+    strong: 'Alta',
+    concentration: 'Cuota de volumen de los 5 principales',
+    concentrationText: 'Los cinco activos principales representan',
+    signalFlat: 'Movimiento mixto',
+    signalFlatText: 'La mayoría de los cambios se concentra cerca de cero.',
+    signalMixed: 'Señales de mercado contradictorias',
+    signalMixedText: 'El cambio medio y el equilibrio entre activos al alza y a la baja apuntan en direcciones distintas.',
+    signalCoverage: 'Cobertura de datos incompleta',
+    signalCoverageText: 'Algunos activos cargados se excluyen del cálculo de la dirección del mercado.',
+    signalConcentration: 'Concentración del volumen',
+    signalConcentrationText: 'Una parte importante del volumen total se concentra en pocos activos.',
+    volumeMeasured: 'Activos con datos de volumen',
+    marketBasedOn: 'La cuota se calcula solo con activos que tienen datos de cambio de precio.'
   },
   fr: {
-    coverage: 'Couverture des données', missing: 'Sans données', flatBand: 'Presque inchangé (±0,1%)',
-    momentum: 'Force du mouvement', subdued: 'Faible', moderate: 'Modérée', strong: 'Forte',
-    concentration: 'Part de volume du top 5', concentrationText: 'Les cinq principaux actifs représentent',
-    signalFlat: 'Mouvement de marché mitigé', signalFlatText: 'La plupart des variations restent proches de zéro.',
-    signalMixed: 'Signaux de marché contradictoires', signalMixedText: 'La variation moyenne et l’équilibre entre actifs en hausse et en baisse indiquent des directions différentes.',
-    signalCoverage: 'Couverture incomplète', signalCoverageText: 'Certains actifs chargés sont exclus du calcul de la direction du marché.',
-    signalConcentration: 'Concentration des volumes', signalConcentrationText: 'Une part importante du volume total est concentrée sur quelques actifs.',
-    volumeMeasured: 'Actifs avec données de volume', marketBasedOn: 'La part est calculée uniquement sur les actifs avec une variation disponible.'
+    coverage: 'Couverture des données',
+    missing: 'Sans données',
+    flatBand: 'Presque inchangé (±0,1%)',
+    momentum: 'Force du mouvement',
+    subdued: 'Faible',
+    moderate: 'Modérée',
+    strong: 'Forte',
+    concentration: 'Part de volume du top 5',
+    concentrationText: 'Les cinq principaux actifs représentent',
+    signalFlat: 'Mouvement de marché mitigé',
+    signalFlatText: 'La plupart des variations restent proches de zéro.',
+    signalMixed: 'Signaux de marché contradictoires',
+    signalMixedText: 'La variation moyenne et l’équilibre entre actifs en hausse et en baisse indiquent des directions différentes.',
+    signalCoverage: 'Couverture incomplète',
+    signalCoverageText: 'Certains actifs chargés sont exclus du calcul de la direction du marché.',
+    signalConcentration: 'Concentration des volumes',
+    signalConcentrationText: 'Une part importante du volume total est concentrée sur quelques actifs.',
+    volumeMeasured: 'Actifs avec données de volume',
+    marketBasedOn: 'La part est calculée uniquement sur les actifs avec une variation disponible.'
   },
   pt: {
-    coverage: 'Cobertura de dados', missing: 'Sem dados', flatBand: 'Quase sem alteração (±0,1%)',
-    momentum: 'Força do movimento', subdued: 'Baixa', moderate: 'Moderada', strong: 'Forte',
-    concentration: 'Quota de volume dos 5 maiores', concentrationText: 'Os cinco maiores ativos representam',
-    signalFlat: 'Movimento misto', signalFlatText: 'A maioria das variações está concentrada perto de zero.',
-    signalMixed: 'Sinais de mercado contraditórios', signalMixedText: 'A variação média e o equilíbrio entre ativos em alta e em queda apontam para direções diferentes.',
-    signalCoverage: 'Cobertura de dados incompleta', signalCoverageText: 'Alguns ativos carregados são excluídos do cálculo da direção do mercado.',
-    signalConcentration: 'Concentração de volume', signalConcentrationText: 'Uma parte significativa do volume total está concentrada em poucos ativos.',
-    volumeMeasured: 'Ativos com dados de volume', marketBasedOn: 'A quota é calculada apenas com ativos que têm variação de preço disponível.'
+    coverage: 'Cobertura de dados',
+    missing: 'Sem dados',
+    flatBand: 'Quase sem alteração (±0,1%)',
+    momentum: 'Força do movimento',
+    subdued: 'Baixa',
+    moderate: 'Moderada',
+    strong: 'Forte',
+    concentration: 'Quota de volume dos 5 maiores',
+    concentrationText: 'Os cinco maiores ativos representam',
+    signalFlat: 'Movimento misto',
+    signalFlatText: 'A maioria das variações está concentrada perto de zero.',
+    signalMixed: 'Sinais de mercado contraditórios',
+    signalMixedText: 'A variação média e o equilíbrio entre ativos em alta e em queda apontam para direções diferentes.',
+    signalCoverage: 'Cobertura de dados incompleta',
+    signalCoverageText: 'Alguns ativos carregados são excluídos do cálculo da direção do mercado.',
+    signalConcentration: 'Concentração de volume',
+    signalConcentrationText: 'Uma parte significativa do volume total está concentrada em poucos ativos.',
+    volumeMeasured: 'Ativos com dados de volume',
+    marketBasedOn: 'A quota é calculada apenas com ativos que têm variação de preço disponível.'
   },
   tr: {
-    coverage: 'Veri kapsamı', missing: 'Veri yok', flatBand: 'Neredeyse değişmedi (±%0,1)',
-    momentum: 'Hareket gücü', subdued: 'Düşük', moderate: 'Orta', strong: 'Yüksek',
-    concentration: 'İlk 5 hacim payı', concentrationText: 'En büyük beş varlık toplamın',
-    signalFlat: 'Karışık piyasa hareketi', signalFlatText: 'Fiyat değişimlerinin çoğu sıfıra yakın dar bir aralıkta.',
-    signalMixed: 'Çelişkili piyasa sinyalleri', signalMixedText: 'Ortalama değişim ile yükselen ve düşen varlıkların dağılımı farklı yönlere işaret ediyor.',
-    signalCoverage: 'Eksik veri kapsamı', signalCoverageText: 'Yüklenen bazı varlıklar piyasa yönü hesaplamasına dahil edilmez.',
-    signalConcentration: 'Hacim yoğunlaşması', signalConcentrationText: 'Toplam işlem hacminin önemli bir bölümü birkaç varlıkta yoğunlaşmıştır.',
-    volumeMeasured: 'Hacim verisi olan varlıklar', marketBasedOn: 'Pay yalnızca fiyat değişimi verisi bulunan varlıklara göre hesaplanır.'
+    coverage: 'Veri kapsamı',
+    missing: 'Veri yok',
+    flatBand: 'Neredeyse değişmedi (±%0,1)',
+    momentum: 'Hareket gücü',
+    subdued: 'Düşük',
+    moderate: 'Orta',
+    strong: 'Yüksek',
+    concentration: 'İlk 5 hacim payı',
+    concentrationText: 'En büyük beş varlık toplamın',
+    signalFlat: 'Karışık piyasa hareketi',
+    signalFlatText: 'Fiyat değişimlerinin çoğu sıfıra yakın dar bir aralıkta.',
+    signalMixed: 'Çelişkili piyasa sinyalleri',
+    signalMixedText: 'Ortalama değişim ile yükselen ve düşen varlıkların dağılımı farklı yönlere işaret ediyor.',
+    signalCoverage: 'Eksik veri kapsamı',
+    signalCoverageText: 'Yüklenen bazı varlıklar piyasa yönü hesaplamasına dahil edilmez.',
+    signalConcentration: 'Hacim yoğunlaşması',
+    signalConcentrationText: 'Toplam işlem hacminin önemli bir bölümü birkaç varlıkta yoğunlaşmıştır.',
+    volumeMeasured: 'Hacim verisi olan varlıklar',
+    marketBasedOn: 'Pay yalnızca fiyat değişimi verisi bulunan varlıklara göre hesaplanır.'
   }
 }
 
@@ -564,12 +716,14 @@ const decodeTranslationObject = source => Object.fromEntries(
 export default function Intelligence({
   coins = [],
   currency = 'eur',
-  language = 'ru'
+  language = 'ru',
+  isPremium = false,
+  subscriptionChecking = false,
+  onNavigate = () => {}
 }) {
-  // Decode every UI string before rendering, including analyticsCopy labels.
-  // Decoding coin names alone does not fix HTML entities in translated labels.
   const t = decodeTranslationObject(translations[language] || translations.en)
   const a = decodeTranslationObject(analyticsCopy[language] || analyticsCopy.en)
+  const gate = decodeTranslationObject(premiumGateCopy[language] || premiumGateCopy.en)
   const locale = locales[language] || 'en-US'
 
   const validCoins = Array.isArray(coins)
@@ -618,10 +772,7 @@ export default function Intelligence({
   const positiveShare = coinsWithChange.length ? positive / coinsWithChange.length : 0
   const negativeShare = coinsWithChange.length ? negative / coinsWithChange.length : 0
   const unchangedShare = coinsWithChange.length ? unchanged / coinsWithChange.length : 0
-  const missingShare = validCoins.length ? missingChangeData / validCoins.length : 0
 
-  // Compare market breadth with the average move. A small breadth gap (5%)
-  // is treated as balanced so a slight coin-count difference does not dominate.
   const breadthDifference = coinsWithChange.length
     ? Math.abs(positive - negative) / coinsWithChange.length
     : 0
@@ -691,7 +842,6 @@ export default function Intelligence({
     coin => coin.id === 'bitcoin' || coin.symbol?.toLowerCase() === 'btc'
   )
 
-  // Compact formatting is used for large market values and trading volumes.
   const money = value => {
     const number = Number(value)
 
@@ -703,7 +853,6 @@ export default function Intelligence({
     }).format(Number.isFinite(number) ? number : 0)
   }
 
-  // Small coin prices need more precision so they never appear as 0 €.
   const price = value => {
     const number = Number(value)
 
@@ -757,6 +906,7 @@ export default function Intelligence({
   )
 
   const averageVolume = volumeCoins.length ? totalVolume / volumeCoins.length : 0
+
   const highVolumeCoins = averageVolume > 0
     ? volumeCoins.filter(coin => Number(coin.total_volume) > averageVolume * 3)
     : []
@@ -771,25 +921,53 @@ export default function Intelligence({
   const signals = []
 
   if (marketState === 'bullish') {
-    signals.push({ type: 'positive', title: t.signalGrowth, description: t.signalGrowthText })
+    signals.push({
+      type: 'positive',
+      title: t.signalGrowth,
+      description: t.signalGrowthText
+    })
   } else if (marketState === 'bearish') {
-    signals.push({ type: 'negative', title: t.signalDecline, description: t.signalDeclineText })
+    signals.push({
+      type: 'negative',
+      title: t.signalDecline,
+      description: t.signalDeclineText
+    })
   } else if (marketState === 'mixed') {
-    signals.push({ type: 'neutral', title: a.signalMixed, description: a.signalMixedText })
+    signals.push({
+      type: 'neutral',
+      title: a.signalMixed,
+      description: a.signalMixedText
+    })
   } else if (coinsWithChange.length) {
-    signals.push({ type: 'neutral', title: a.signalFlat, description: a.signalFlatText })
+    signals.push({
+      type: 'neutral',
+      title: a.signalFlat,
+      description: a.signalFlatText
+    })
   }
 
   if (highVolumeCoins.length > 0) {
-    signals.push({ type: 'neutral', title: t.signalVolume, description: t.signalVolumeText })
+    signals.push({
+      type: 'neutral',
+      title: t.signalVolume,
+      description: t.signalVolumeText
+    })
   }
 
   if (missingChangeData > 0) {
-    signals.push({ type: 'neutral', title: a.signalCoverage, description: a.signalCoverageText })
+    signals.push({
+      type: 'neutral',
+      title: a.signalCoverage,
+      description: a.signalCoverageText
+    })
   }
 
   if (topFiveVolumeShare >= 0.5) {
-    signals.push({ type: 'neutral', title: a.signalConcentration, description: a.signalConcentrationText })
+    signals.push({
+      type: 'neutral',
+      title: a.signalConcentration,
+      description: a.signalConcentrationText
+    })
   }
 
   const CoinList = ({ title, items, type }) => (
@@ -838,6 +1016,40 @@ export default function Intelligence({
     </section>
   )
 
+  const PremiumGate = () => (
+    <section
+      className="intel-card intel-premium-gate"
+      style={{
+        border: '1px solid rgba(0, 245, 138, 0.28)',
+        background: 'linear-gradient(135deg, rgba(0, 245, 138, 0.08), rgba(10, 20, 15, 0.7))',
+        padding: '24px',
+        marginTop: '20px'
+      }}
+    >
+      <span className="intel-eyebrow">COINPILOT PREMIUM</span>
+      <h2>{gate.title}</h2>
+      <p>{gate.description}</p>
+      <p className="intel-insight-secondary">{gate.features}</p>
+
+      <button
+        type="button"
+        onClick={() => onNavigate('subscription')}
+        style={{
+          background: 'rgba(0, 245, 138, 0.12)',
+          border: '1px solid rgba(0, 245, 138, 0.4)',
+          color: '#00f58a',
+          fontWeight: 600,
+          padding: '12px 18px',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          marginTop: '12px'
+        }}
+      >
+        {gate.action} →
+      </button>
+    </section>
+  )
+
   return (
     <main className="intelligence-page">
       <div className="intel-heading">
@@ -865,6 +1077,7 @@ export default function Intelligence({
               </h2>
               <p>{t.conditionText}</p>
             </div>
+
             <div className={`intel-state-indicator intel-state-indicator-${marketState}`}>
               {percent(averageChange)}
             </div>
@@ -874,7 +1087,7 @@ export default function Intelligence({
             <div className="intel-stat">
               <span>{t.coinsAnalyzed}</span>
               <strong>{validCoins.length}</strong>
-              <small>{t.loadedAssets} · {a.missing}: {missingChangeData}</small>
+              <small>{t.loadedAssets}</small>
             </div>
 
             <div className="intel-stat">
@@ -911,32 +1124,49 @@ export default function Intelligence({
                     ? t.weakMove
                     : t.mixedMove}
             </p>
-            <div className="intel-insight-secondary">
-              <p>{a.coverage}: {(dataCoverage * 100).toFixed(1)}% · {coinsWithChange.length} / {validCoins.length}</p>
-              <p>{a.momentum}: {movementStrength} · {averageAbsoluteChange.toFixed(2)}%</p>
-              <p>{a.concentration}: {(topFiveVolumeShare * 100).toFixed(1)}% · {money(topFiveVolume)}</p>
-            </div>
-          </section>
 
-          <section className="intel-card">
-            <h2>{t.signals}</h2>
-
-            {signals.length === 0 ? (
-              <p className="intel-muted">{t.signalNone}</p>
-            ) : (
-              <div className="intel-signals">
-                {signals.map((signal, index) => (
-                  <div className={`intel-signal intel-signal-${signal.type}`} key={index}>
-                    <span className="intel-signal-dot" />
-                    <div>
-                      <strong>{signal.title}</strong>
-                      <p>{signal.description}</p>
-                    </div>
-                  </div>
-                ))}
+            {isPremium && (
+              <div className="intel-insight-secondary">
+                <p>
+                  {a.coverage}: {(dataCoverage * 100).toFixed(1)}% · {coinsWithChange.length} / {validCoins.length}
+                </p>
+                <p>
+                  {a.momentum}: {movementStrength} · {averageAbsoluteChange.toFixed(2)}%
+                </p>
+                <p>
+                  {a.concentration}: {(topFiveVolumeShare * 100).toFixed(1)}% · {money(topFiveVolume)}
+                </p>
               </div>
             )}
           </section>
+
+          {isPremium ? (
+            <section className="intel-card">
+              <h2>{t.signals}</h2>
+
+              {signals.length === 0 ? (
+                <p className="intel-muted">{t.signalNone}</p>
+              ) : (
+                <div className="intel-signals">
+                  {signals.map((signal, index) => (
+                    <div className={`intel-signal intel-signal-${signal.type}`} key={index}>
+                      <span className="intel-signal-dot" />
+                      <div>
+                        <strong>{signal.title}</strong>
+                        <p>{signal.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : !subscriptionChecking ? (
+            <PremiumGate />
+          ) : (
+            <section className="intel-card">
+              <p className="intel-muted">{gate.checking}</p>
+            </section>
+          )}
 
           <section className="intel-card intel-bitcoin">
             <h2>{t.bitcoin}</h2>
@@ -978,57 +1208,51 @@ export default function Intelligence({
           <section className="intel-card intel-breadth">
             <div>
               <h2>{t.breadth}</h2>
-              <p>{t.breadthDescription} {a.marketBasedOn}</p>
+              <p>{t.breadthDescription}</p>
             </div>
 
             <div className="intel-bar">
               <span
                 className="intel-bar-up"
                 style={{
-                  width: `${validCoins.length ? positive / validCoins.length * 100 : 0}%`
+                  width: `${coinsWithChange.length ? positiveShare * 100 : 0}%`
                 }}
               />
               <span
                 className="intel-bar-flat"
                 style={{
-                  width: `${validCoins.length ? unchanged / validCoins.length * 100 : 0}%`
+                  width: `${coinsWithChange.length ? unchangedShare * 100 : 0}%`
                 }}
               />
               <span
                 className="intel-bar-down"
                 style={{
-                  width: `${validCoins.length ? negative / validCoins.length * 100 : 0}%`
+                  width: `${coinsWithChange.length ? negativeShare * 100 : 0}%`
                 }}
-              />
-              <span
-                className="intel-bar-flat"
-                style={{
-                  width: `${missingShare * 100}%`,
-                  background: '#59645e',
-                  opacity: 0.75
-                }}
-                title={`${a.missing}: ${missingChangeData}`}
               />
             </div>
 
             <div className="intel-legend">
               <span><i className="dot-up" />{t.growth}: {positive}</span>
-              <span><i className="dot-flat" />{a.flatBand}: {unchanged}</span>
+              <span><i className="dot-flat" />{t.unchanged}: {unchanged}</span>
               <span><i className="dot-down" />{t.decline}: {negative}</span>
-              <span><i className="dot-flat" style={{ background: '#59645e' }} />{a.missing}: {missingChangeData}</span>
             </div>
           </section>
 
-          <div className="intel-columns">
-            <CoinList title={t.gainers} items={gainers} />
-            <CoinList title={t.losers} items={losers} />
-          </div>
+          {isPremium && (
+            <>
+              <div className="intel-columns">
+                <CoinList title={t.gainers} items={gainers} />
+                <CoinList title={t.losers} items={losers} />
+              </div>
 
-          <CoinList
-            title={t.volumeLeaders}
-            items={volumeLeaders}
-            type="volume"
-          />
+              <CoinList
+                title={t.volumeLeaders}
+                items={volumeLeaders}
+                type="volume"
+              />
+            </>
+          )}
 
           <div className="intel-disclaimer">
             {t.disclaimer}

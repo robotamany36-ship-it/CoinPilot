@@ -1,0 +1,1272 @@
+
+import { useEffect, useState } from 'react'
+
+function calculateEMA(values, period) {
+  if (values.length < period) return null
+
+  const multiplier = 2 / (period + 1)
+  let result = values.slice(0, period).reduce((a, b) => a + b, 0) / period
+
+  for (let i = period; i < values.length; i++) {
+    result = (values[i] - result) * multiplier + result
+  }
+
+  return result
+}
+
+function calculateEMAArray(values, period) {
+  if (values.length < period) return []
+
+  const multiplier = 2 / (period + 1)
+  const result = Array(values.length).fill(null)
+
+  let ema = values.slice(0, period).reduce((a, b) => a + b, 0) / period
+  result[period - 1] = ema
+
+  for (let i = period; i < values.length; i++) {
+    ema = (values[i] - ema) * multiplier + ema
+    result[i] = ema
+  }
+
+  return result
+}
+
+function calculateIndicators(prices) {
+  const values = prices
+    .map(item => Number(item[1]))
+    .filter(Number.isFinite)
+
+  if (values.length < 220) {
+    throw new Error('Недостаточно данных для расчёта индикаторов')
+  }
+
+  const currentPrice = values.at(-1)
+
+  const ema20 = calculateEMA(values, 20)
+  const ema50 = calculateEMA(values, 50)
+
+  const sma200Values = values.slice(-200)
+  const sma200 = sma200Values.reduce((a, b) => a + b, 0) / 200
+
+  const previousSmaValues = values.slice(-220, -20)
+
+  const previousSma200 = previousSmaValues.length === 200
+    ? previousSmaValues.reduce((a, b) => a + b, 0) / 200
+    : null
+
+  const trendSpreadPct = currentPrice > 0
+    ? Math.abs(ema20 - ema50) / currentPrice * 100
+    : 0
+
+  const sma200SlopePct = previousSma200 && previousSma200 !== 0
+    ? ((sma200 - previousSma200) / previousSma200) * 100
+    : 0
+
+  const changes = values.slice(1).map(
+    (value, index) => value - values[index]
+  )
+
+  let avgGain = 0
+  let avgLoss = 0
+
+  for (let i = 0; i < 14; i++) {
+    avgGain += Math.max(changes[i], 0)
+    avgLoss += Math.max(-changes[i], 0)
+  }
+
+  avgGain /= 14
+  avgLoss /= 14
+
+  for (let i = 14; i < changes.length; i++) {
+    avgGain = (avgGain * 13 + Math.max(changes[i], 0)) / 14
+    avgLoss = (avgLoss * 13 + Math.max(-changes[i], 0)) / 14
+  }
+
+  const rsi = avgGain === 0 && avgLoss === 0
+    ? 50
+    : avgLoss === 0
+      ? 100
+      : 100 - 100 / (1 + avgGain / avgLoss)
+
+  const fastEMA = calculateEMAArray(values, 12)
+  const slowEMA = calculateEMAArray(values, 26)
+
+  const macdSeries = fastEMA.map((value, index) =>
+    value === null || slowEMA[index] === null
+      ? null
+      : value - slowEMA[index]
+  )
+
+  const validMacdSeries = macdSeries.filter(Number.isFinite)
+  const signalSeries = calculateEMAArray(validMacdSeries, 9)
+
+  const macd = validMacdSeries.at(-1)
+  const signal = signalSeries.at(-1)
+
+  return {
+    currentPrice,
+    ema20,
+    ema50,
+    sma200,
+    rsi,
+    macd,
+    signal,
+    histogram: macd - signal,
+    trendSpreadPct,
+    sma200SlopePct
+  }
+}
+
+const translations = {
+  ru: {
+    title: 'ТЕХНИЧЕСКИЕ ИНДИКАТОРЫ',
+    subtitle: 'Расчёт по дневным историческим ценам',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Сигнальная линия',
+    histogram: 'Гистограмма',
+    loading: 'Загрузка индикаторов...',
+    error: 'Не удалось загрузить индикаторы',
+    above: 'Выше',
+    below: 'Ниже',
+    neutral: 'Нейтрально',
+    bullish: 'MACD выше сигнальной линии',
+    bearish: 'MACD ниже сигнальной линии',
+    analysis: 'ОБЩИЙ ТЕХНИЧЕСКИЙ СИГНАЛ',
+    strongBull: 'Выраженный восходящий тренд',
+    bull: 'Восходящий тренд',
+    bear: 'Нисходящий тренд',
+    strongBear: 'Выраженный нисходящий тренд',
+    recovery: 'Импульс восстановления',
+    weakening: 'Ослабление восходящего импульса',
+    oversold: 'RSI показывает перепроданность',
+    overbought: 'RSI показывает перекупленность',
+    mixed: 'Смешанные рыночные сигналы',
+    alignment: 'СОГЛАСОВАННОСТЬ ИНДИКАТОРОВ',
+    trendStrength: 'СИЛА ТРЕНДА',
+    weak: 'Слабый',
+    moderate: 'Умеренный',
+    strong: 'Сильный',
+    confirmations: 'подтверждений',
+    trendUnclear: 'Направление тренда не определено',
+    emaSpread: 'Расхождение EMA 20–50',
+    smaSlope: 'Изменение SMA 200 за 20 дней',
+    whySignal: 'ПОЧЕМУ ТАКОЙ СИГНАЛ?',
+    confirms: 'Подтверждают направление',
+    opposes: 'Противоречат направлению',
+    noOpposition: 'Явных противоречий нет',
+    noConfirmation: 'Нет подтверждающих показателей',
+    explainBear: 'Структура EMA, RSI и MACD указывает на слабость рынка и преобладание нисходящего направления.',
+    explainRecovery: 'Положительная гистограмма MACD показывает восстановление краткосрочного импульса. Это ещё не подтверждает разворот долгосрочного тренда.',
+    explainBull: 'Структура EMA, RSI и MACD указывает на преобладание восходящего направления.',
+    explainWeakening: 'Отрицательная гистограмма MACD указывает на ослабление восходящего импульса.',
+    explainMixed: 'Показатели расходятся между собой. Устойчивое направление пока не подтверждено.',
+    biasBear: 'Преобладает нисходящее направление',
+    biasBull: 'Преобладает восходящее направление',
+    biasMixed: 'Направление пока не определено',
+    note: 'Анализ основан на дневных исторических данных. Сила тренда оценивается по расхождению EMA, наклону SMA 200 и согласованности индикаторов. Не является торговой рекомендацией.'
+  },
+
+  uk: {
+    title: 'ТЕХНІЧНІ ІНДИКАТОРИ',
+    subtitle: 'Розрахунок за денними історичними цінами',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Сигнальна лінія',
+    histogram: 'Гістограма',
+    loading: 'Завантаження індикаторів...',
+    error: 'Не вдалося завантажити індикатори',
+    above: 'Вище',
+    below: 'Нижче',
+    neutral: 'Нейтрально',
+    bullish: 'MACD вище сигнальної лінії',
+    bearish: 'MACD нижче сигнальної лінії',
+    analysis: 'ЗАГАЛЬНИЙ ТЕХНІЧНИЙ СИГНАЛ',
+    strongBull: 'Виражений висхідний тренд',
+    bull: 'Висхідний тренд',
+    bear: 'Низхідний тренд',
+    strongBear: 'Виражений низхідний тренд',
+    recovery: 'Імпульс відновлення',
+    weakening: 'Ослаблення висхідного імпульсу',
+    oversold: 'RSI показує перепроданість',
+    overbought: 'RSI показує перекупленість',
+    mixed: 'Змішані ринкові сигнали',
+    alignment: 'УЗГОДЖЕНІСТЬ ІНДИКАТОРІВ',
+    trendStrength: 'СИЛА ТРЕНДУ',
+    weak: 'Слабкий',
+    moderate: 'Помірний',
+    strong: 'Сильний',
+    confirmations: 'підтверджень',
+    trendUnclear: 'Напрямок тренду не визначений',
+    emaSpread: 'Розбіжність EMA 20–50',
+    smaSlope: 'Зміна SMA 200 за 20 днів',
+    whySignal: 'ЧОМУ ТАКИЙ СИГНАЛ?',
+    confirms: 'Підтверджують напрямок',
+    opposes: 'Суперечать напрямку',
+    noOpposition: 'Явних суперечностей немає',
+    noConfirmation: 'Немає підтверджувальних показників',
+    explainBear: 'Структура EMA, RSI та MACD вказує на слабкість ринку та перевагу низхідного напрямку.',
+    explainRecovery: 'Позитивна гістограма MACD показує відновлення короткострокового імпульсу. Це ще не підтверджує розворот довгострокового тренду.',
+    explainBull: 'Структура EMA, RSI та MACD вказує на перевагу висхідного напрямку.',
+    explainWeakening: 'Негативна гістограма MACD вказує на ослаблення висхідного імпульсу.',
+    explainMixed: 'Показники розходяться між собою. Стійкий напрямок поки не підтверджений.',
+    biasBear: 'Переважає низхідний напрямок',
+    biasBull: 'Переважає висхідний напрямок',
+    biasMixed: 'Напрямок поки не визначений',
+    note: 'Аналіз базується на денних історичних даних. Сила тренду оцінюється за розбіжністю EMA, нахилом SMA 200 та узгодженістю індикаторів. Не є торговою рекомендацією.'
+  },
+
+  de: {
+    title: 'TECHNISCHE INDIKATOREN',
+    subtitle: 'Berechnung anhand täglicher historischer Preise',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Signallinie',
+    histogram: 'Histogramm',
+    loading: 'Indikatoren werden geladen...',
+    error: 'Indikatoren konnten nicht geladen werden',
+    above: 'Über',
+    below: 'Unter',
+    neutral: 'Neutral',
+    bullish: 'MACD über Signallinie',
+    bearish: 'MACD unter Signallinie',
+    analysis: 'ALLGEMEINES TECHNISCHES SIGNAL',
+    strongBull: 'Deutlicher Aufwärtstrend',
+    bull: 'Aufwärtstrend',
+    bear: 'Abwärtstrend',
+    strongBear: 'Deutlicher Abwärtstrend',
+    recovery: 'Erholungsimpuls',
+    weakening: 'Nachlassender Aufwärtsimpuls',
+    oversold: 'RSI zeigt überverkaufte Lage',
+    overbought: 'RSI zeigt überkaufte Lage',
+    mixed: 'Gemischte Marktsignale',
+    alignment: 'ÜBEREINSTIMMUNG DER INDIKATOREN',
+    trendStrength: 'TRENDSTÄRKE',
+    weak: 'Schwach',
+    moderate: 'Mittel',
+    strong: 'Stark',
+    confirmations: 'Bestätigungen',
+    trendUnclear: 'Trendrichtung nicht eindeutig',
+    emaSpread: 'Abstand zwischen EMA 20 und 50',
+    smaSlope: 'Änderung der SMA 200 in 20 Tagen',
+    whySignal: 'WARUM DIESES SIGNAL?',
+    confirms: 'Bestätigen die Richtung',
+    opposes: 'Sprechen gegen die Richtung',
+    noOpposition: 'Keine deutlichen Gegensignale',
+    noConfirmation: 'Keine bestätigenden Indikatoren',
+    explainBear: 'EMA, RSI und MACD weisen auf einen schwachen Markt und eine vorherrschende Abwärtsrichtung hin.',
+    explainRecovery: 'Das positive MACD-Histogramm zeigt eine Erholung des kurzfristigen Momentums, bestätigt aber noch keine langfristige Trendwende.',
+    explainBull: 'EMA, RSI und MACD weisen überwiegend auf eine Aufwärtsrichtung hin.',
+    explainWeakening: 'Das negative MACD-Histogramm zeigt ein nachlassendes Aufwärtsmomentum.',
+    explainMixed: 'Die Indikatoren widersprechen sich. Eine stabile Marktrichtung ist noch nicht bestätigt.',
+    biasBear: 'Abwärtsrichtung überwiegt',
+    biasBull: 'Aufwärtsrichtung überwiegt',
+    biasMixed: 'Richtung noch unklar',
+    note: 'Analyse anhand täglicher historischer Daten. Die Trendstärke basiert auf EMA-Abstand, SMA-200-Steigung und Indikatorübereinstimmung. Keine Anlageempfehlung.'
+  },
+
+  en: {
+    title: 'TECHNICAL INDICATORS',
+    subtitle: 'Calculated from daily historical prices',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Signal line',
+    histogram: 'Histogram',
+    loading: 'Loading indicators...',
+    error: 'Unable to load indicators',
+    above: 'Above',
+    below: 'Below',
+    neutral: 'Neutral',
+    bullish: 'MACD above signal line',
+    bearish: 'MACD below signal line',
+    analysis: 'OVERALL TECHNICAL SIGNAL',
+    strongBull: 'Strong upward trend',
+    bull: 'Upward trend',
+    bear: 'Downward trend',
+    strongBear: 'Strong downward trend',
+    recovery: 'Recovery momentum',
+    weakening: 'Weakening upward momentum',
+    oversold: 'RSI indicates oversold conditions',
+    overbought: 'RSI indicates overbought conditions',
+    mixed: 'Mixed market signals',
+    alignment: 'INDICATOR ALIGNMENT',
+    trendStrength: 'TREND STRENGTH',
+    weak: 'Weak',
+    moderate: 'Moderate',
+    strong: 'Strong',
+    confirmations: 'confirmations',
+    trendUnclear: 'Trend direction is unclear',
+    emaSpread: 'EMA 20–50 spread',
+    smaSlope: 'SMA 200 change over 20 days',
+    whySignal: 'WHY THIS SIGNAL?',
+    confirms: 'Confirm the direction',
+    opposes: 'Conflict with the direction',
+    noOpposition: 'No clear opposing indicators',
+    noConfirmation: 'No confirming indicators',
+    explainBear: 'EMA structure, RSI and MACD indicate market weakness and a prevailing downward direction.',
+    explainRecovery: 'The positive MACD histogram shows recovering short-term momentum, but does not yet confirm a long-term trend reversal.',
+    explainBull: 'EMA structure, RSI and MACD mostly indicate an upward direction.',
+    explainWeakening: 'The negative MACD histogram indicates weakening upward momentum.',
+    explainMixed: 'The indicators disagree. A stable market direction has not yet been confirmed.',
+    biasBear: 'Downward direction prevails',
+    biasBull: 'Upward direction prevails',
+    biasMixed: 'Direction is not yet clear',
+    note: 'Based on daily historical data. Trend strength is estimated using EMA spread, SMA 200 slope and indicator alignment. Not a trading recommendation.'
+  },
+
+  es: {
+    title: 'INDICADORES TÉCNICOS',
+    subtitle: 'Cálculo basado en precios diarios',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Línea de señal',
+    histogram: 'Histograma',
+    loading: 'Cargando indicadores...',
+    error: 'No se pudieron cargar los indicadores',
+    above: 'Por encima',
+    below: 'Por debajo',
+    neutral: 'Neutral',
+    bullish: 'MACD sobre la señal',
+    bearish: 'MACD bajo la señal',
+    analysis: 'SEÑAL TÉCNICA GENERAL',
+    strongBull: 'Fuerte tendencia alcista',
+    bull: 'Tendencia alcista',
+    bear: 'Tendencia bajista',
+    strongBear: 'Fuerte tendencia bajista',
+    recovery: 'Impulso de recuperación',
+    weakening: 'Debilitamiento del impulso alcista',
+    oversold: 'RSI indica sobreventa',
+    overbought: 'RSI indica sobrecompra',
+    mixed: 'Señales de mercado mixtas',
+    alignment: 'COHERENCIA DE LOS INDICADORES',
+    trendStrength: 'FUERZA DE LA TENDENCIA',
+    weak: 'Débil',
+    moderate: 'Moderada',
+    strong: 'Fuerte',
+    confirmations: 'confirmaciones',
+    trendUnclear: 'La dirección de la tendencia no está clara',
+    emaSpread: 'Separación EMA 20–50',
+    smaSlope: 'Cambio de SMA 200 en 20 días',
+    whySignal: '¿POR QUÉ ESTA SEÑAL?',
+    confirms: 'Confirman la dirección',
+    opposes: 'Contradicen la dirección',
+    noOpposition: 'No hay contradicciones claras',
+    noConfirmation: 'No hay indicadores confirmatorios',
+    explainBear: 'La estructura EMA, RSI y MACD indica debilidad del mercado y predominio de la tendencia bajista.',
+    explainRecovery: 'El histograma MACD positivo muestra una recuperación del impulso a corto plazo, pero todavía no confirma un cambio de tendencia a largo plazo.',
+    explainBull: 'La estructura EMA, RSI y MACD indica principalmente una dirección alcista.',
+    explainWeakening: 'El histograma MACD negativo indica un debilitamiento del impulso alcista.',
+    explainMixed: 'Los indicadores muestran señales diferentes. Todavía no se confirma una dirección estable.',
+    biasBear: 'Predomina la dirección bajista',
+    biasBull: 'Predomina la dirección alcista',
+    biasMixed: 'La dirección aún no está clara',
+    note: 'Basado en datos históricos diarios. La fuerza de la tendencia se estima mediante la separación EMA, la pendiente de SMA 200 y la coherencia de los indicadores. No es una recomendación de inversión.'
+  },
+
+  fr: {
+    title: 'INDICATEURS TECHNIQUES',
+    subtitle: 'Calcul basé sur les prix quotidiens',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Ligne de signal',
+    histogram: 'Histogramme',
+    loading: 'Chargement des indicateurs...',
+    error: 'Impossible de charger les indicateurs',
+    above: 'Au-dessus',
+    below: 'En dessous',
+    neutral: 'Neutre',
+    bullish: 'MACD au-dessus du signal',
+    bearish: 'MACD sous le signal',
+    analysis: 'SIGNAL TECHNIQUE GLOBAL',
+    strongBull: 'Forte tendance haussière',
+    bull: 'Tendance haussière',
+    bear: 'Tendance baissière',
+    strongBear: 'Forte tendance baissière',
+    recovery: 'Impulsion de reprise',
+    weakening: 'Affaiblissement de la dynamique haussière',
+    oversold: 'RSI indique une situation de survente',
+    overbought: 'RSI indique une situation de surachat',
+    mixed: 'Signaux de marché mixtes',
+    alignment: 'COHÉRENCE DES INDICATEURS',
+    trendStrength: 'FORCE DE LA TENDANCE',
+    weak: 'Faible',
+    moderate: 'Modérée',
+    strong: 'Forte',
+    confirmations: 'confirmations',
+    trendUnclear: 'Direction de tendance incertaine',
+    emaSpread: 'Écart entre EMA 20 et 50',
+    smaSlope: 'Variation de SMA 200 sur 20 jours',
+    whySignal: 'POURQUOI CE SIGNAL ?',
+    confirms: 'Confirment la direction',
+    opposes: 'Contredisent la direction',
+    noOpposition: 'Aucune contradiction claire',
+    noConfirmation: 'Aucun indicateur de confirmation',
+    explainBear: 'La structure EMA, le RSI et le MACD indiquent une faiblesse du marché et une tendance baissière dominante.',
+    explainRecovery: 'L’histogramme MACD positif montre une reprise du momentum à court terme, mais ne confirme pas encore un retournement de tendance à long terme.',
+    explainBull: 'La structure EMA, le RSI et le MACD indiquent principalement une direction haussière.',
+    explainWeakening: 'L’histogramme MACD négatif indique un affaiblissement du momentum haussier.',
+    explainMixed: 'Les indicateurs sont contradictoires. Aucune direction stable n’est encore confirmée.',
+    biasBear: 'La tendance baissière domine',
+    biasBull: 'La tendance haussière domine',
+    biasMixed: 'La direction reste incertaine',
+    note: 'Basé sur les données historiques quotidiennes. La force de la tendance est estimée à partir de l’écart EMA, de la pente SMA 200 et de la cohérence des indicateurs. Pas un conseil financier.'
+  },
+
+  pt: {
+    title: 'INDICADORES TÉCNICOS',
+    subtitle: 'Cálculo baseado em preços diários',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Linha de sinal',
+    histogram: 'Histograma',
+    loading: 'A carregar indicadores...',
+    error: 'Não foi possível carregar os indicadores',
+    above: 'Acima',
+    below: 'Abaixo',
+    neutral: 'Neutro',
+    bullish: 'MACD acima da linha de sinal',
+    bearish: 'MACD abaixo da linha de sinal',
+    analysis: 'SINAL TÉCNICO GERAL',
+    strongBull: 'Tendência forte de alta',
+    bull: 'Tendência de alta',
+    bear: 'Tendência de baixa',
+    strongBear: 'Tendência forte de baixa',
+    recovery: 'Impulso de recuperação',
+    weakening: 'Enfraquecimento do impulso de alta',
+    oversold: 'RSI indica sobrevenda',
+    overbought: 'RSI indica sobrecompra',
+    mixed: 'Sinais de mercado mistos',
+    alignment: 'CONCORDÂNCIA DOS INDICADORES',
+    trendStrength: 'FORÇA DA TENDÊNCIA',
+    weak: 'Fraca',
+    moderate: 'Moderada',
+    strong: 'Forte',
+    confirmations: 'confirmações',
+    trendUnclear: 'Direção da tendência indefinida',
+    emaSpread: 'Distância entre EMA 20 e 50',
+    smaSlope: 'Variação da SMA 200 em 20 dias',
+    whySignal: 'POR QUE ESTE SINAL?',
+    confirms: 'Confirmam a direção',
+    opposes: 'Contradizem a direção',
+    noOpposition: 'Sem contradições claras',
+    noConfirmation: 'Sem indicadores de confirmação',
+    explainBear: 'A estrutura EMA, RSI e MACD indica fraqueza do mercado e predominância da direção de baixa.',
+    explainRecovery: 'O histograma MACD positivo mostra recuperação do impulso de curto prazo, mas ainda não confirma uma reversão da tendência de longo prazo.',
+    explainBull: 'A estrutura EMA, RSI e MACD indica principalmente uma direção de alta.',
+    explainWeakening: 'O histograma MACD negativo indica enfraquecimento do impulso de alta.',
+    explainMixed: 'Os indicadores apresentam sinais divergentes. Uma direção estável ainda não foi confirmada.',
+    biasBear: 'Predomina a direção de baixa',
+    biasBull: 'Predomina a direção de alta',
+    biasMixed: 'A direção ainda não está clara',
+    note: 'Baseado em dados históricos diários. A força da tendência é estimada pela distância EMA, inclinação da SMA 200 e concordância dos indicadores. Não é uma recomendação de negociação.'
+  },
+
+  tr: {
+    title: 'TEKNİK GÖSTERGELER',
+    subtitle: 'Günlük geçmiş fiyatlarla hesaplanır',
+    ema20: 'EMA 20',
+    ema50: 'EMA 50',
+    sma200: 'SMA 200',
+    rsi: 'RSI 14',
+    macd: 'MACD',
+    signal: 'Sinyal çizgisi',
+    histogram: 'Histogram',
+    loading: 'Göstergeler yükleniyor...',
+    error: 'Göstergeler yüklenemedi',
+    above: 'Üstünde',
+    below: 'Altında',
+    neutral: 'Nötr',
+    bullish: 'MACD sinyal çizgisinin üzerinde',
+    bearish: 'MACD sinyal çizgisinin altında',
+    analysis: 'GENEL TEKNİK SİNYAL',
+    strongBull: 'Güçlü yükseliş trendi',
+    bull: 'Yükseliş trendi',
+    bear: 'Düşüş trendi',
+    strongBear: 'Güçlü düşüş trendi',
+    recovery: 'Toparlanma momentumu',
+    weakening: 'Yükseliş momentumunda zayıflama',
+    oversold: 'RSI aşırı satımı gösteriyor',
+    overbought: 'RSI aşırı alımı gösteriyor',
+    mixed: 'Karışık piyasa sinyalleri',
+    alignment: 'GÖSTERGE UYUMU',
+    trendStrength: 'TREND GÜCÜ',
+    weak: 'Zayıf',
+    moderate: 'Orta',
+    strong: 'Güçlü',
+    confirmations: 'doğrulama',
+    trendUnclear: 'Trend yönü net değil',
+    emaSpread: 'EMA 20–50 farkı',
+    smaSlope: 'SMA 200 değerinin 20 günlük değişimi',
+    whySignal: 'BU SİNYAL NEDEN VERİLDİ?',
+    confirms: 'Yönü doğrulayan göstergeler',
+    opposes: 'Yönle çelişen göstergeler',
+    noOpposition: 'Belirgin bir çelişki yok',
+    noConfirmation: 'Doğrulayıcı gösterge yok',
+    explainBear: 'EMA yapısı, RSI ve MACD piyasa zayıflığına ve düşüş yönünün baskın olduğuna işaret ediyor.',
+    explainRecovery: 'Pozitif MACD histogramı kısa vadeli momentumun toparlandığını gösteriyor, ancak uzun vadeli trend dönüşünü henüz doğrulamıyor.',
+    explainBull: 'EMA yapısı, RSI ve MACD ağırlıklı olarak yükseliş yönüne işaret ediyor.',
+    explainWeakening: 'Negatif MACD histogramı yükseliş momentumunun zayıfladığını gösteriyor.',
+    explainMixed: 'Göstergeler birbiriyle çelişiyor. İstikrarlı bir piyasa yönü henüz doğrulanmadı.',
+    biasBear: 'Düşüş yönü baskın',
+    biasBull: 'Yükseliş yönü baskın',
+    biasMixed: 'Yön henüz net değil',
+    note: 'Günlük geçmiş verilere dayanır. Trend gücü EMA farkı, SMA 200 eğimi ve gösterge uyumuyla tahmin edilir. Yatırım tavsiyesi değildir.'
+  }
+}
+
+// Перевод числового показателя в баллы от 0 до 100.
+function normalizeSpread(value) {
+  if (value >= 8) return 100
+  if (value >= 5) return 85
+  if (value >= 3) return 70
+  if (value >= 1.5) return 50
+  if (value >= 0.75) return 30
+  return 10
+}
+
+function normalizeSlope(value) {
+  if (value >= 5) return 100
+  if (value >= 3) return 85
+  if (value >= 1.5) return 70
+  if (value >= 0.75) return 50
+  if (value >= 0.25) return 30
+  return 10
+}
+
+function getMarketSignal(data, text) {
+  const bearish = data.ema20 < data.ema50 && data.ema50 < data.sma200
+  const bullish = data.ema20 > data.ema50 && data.ema50 > data.sma200
+
+  const macdImproving = data.histogram > 0
+  const macdWeakening = data.histogram < 0
+
+  const bearishChecks = [
+    { name: text.ema20, passed: data.ema20 < data.ema50 },
+    { name: text.ema50, passed: data.ema50 < data.sma200 },
+    { name: text.rsi, passed: data.rsi < 45 },
+    { name: text.macd, passed: data.macd < 0 },
+    { name: text.histogram, passed: data.histogram < 0 }
+  ]
+
+  const bullishChecks = [
+    { name: text.ema20, passed: data.ema20 > data.ema50 },
+    { name: text.ema50, passed: data.ema50 > data.sma200 },
+    { name: text.rsi, passed: data.rsi > 55 },
+    { name: text.macd, passed: data.macd > 0 },
+    { name: text.histogram, passed: data.histogram > 0 }
+  ]
+
+  const bearishScore = bearishChecks.filter(item => item.passed).length
+  const bullishScore = bullishChecks.filter(item => item.passed).length
+
+  const direction = bearish
+    ? 'bearish'
+    : bullish
+      ? 'bullish'
+      : bearishScore > bullishScore
+        ? 'bearish'
+        : bullishScore > bearishScore
+          ? 'bullish'
+          : 'mixed'
+
+  const activeChecks = direction === 'bearish'
+    ? bearishChecks
+    : direction === 'bullish'
+      ? bullishChecks
+      : []
+
+  const score = direction === 'bearish'
+    ? bearishScore
+    : direction === 'bullish'
+      ? bullishScore
+      : 0
+
+  const strength = score >= 5
+    ? 'strong'
+    : score >= 3
+      ? 'moderate'
+      : 'weak'
+
+  const strengthColor = strength === 'strong'
+    ? '#00f58a'
+    : strength === 'moderate'
+      ? '#f5c451'
+      : '#89978e'
+
+  const confirmed = activeChecks
+    .filter(item => item.passed)
+    .map(item => item.name)
+
+  const opposed = activeChecks
+    .filter(item => !item.passed)
+    .map(item => item.name)
+
+  // 1. Расхождение EMA: насколько выражено движение.
+  const spread = Math.abs(data.trendSpreadPct || 0)
+  const spreadScore = normalizeSpread(spread)
+
+  // 2. Наклон SMA 200: учитываем не только величину,
+  // но и совпадение направления с общим сигналом.
+  const slope = Math.abs(data.sma200SlopePct || 0)
+
+  const slopeAligned = direction === 'bearish'
+    ? data.sma200SlopePct < 0
+    : direction === 'bullish'
+      ? data.sma200SlopePct > 0
+      : false
+
+  const slopeOpposed = direction === 'bearish'
+    ? data.sma200SlopePct > 0
+    : direction === 'bullish'
+      ? data.sma200SlopePct < 0
+      : false
+
+  let slopeScore = normalizeSlope(slope)
+
+  if (slopeOpposed) {
+    slopeScore *= 0.2
+  } else if (!slopeAligned) {
+    slopeScore *= 0.35
+  }
+
+  // 3. Согласованность пяти условий.
+  const alignmentScore = score / 5 * 100
+
+  // Итоговая оценка: EMA 40%, SMA 30%, согласованность 30%.
+  const trendStrengthScore = Math.round(
+    spreadScore * 0.4 +
+    slopeScore * 0.3 +
+    alignmentScore * 0.3
+  )
+
+  // Без определённого направления сильный тренд не назначаем.
+  const trendStrength = direction === 'mixed'
+    ? 'weak'
+    : trendStrengthScore >= 75 && score >= 4 && slopeAligned && spread >= 3
+      ? 'strong'
+      : trendStrengthScore >= 48 && score >= 3
+        ? 'moderate'
+        : 'weak'
+
+  const trendStrengthColor = direction === 'bearish'
+    ? '#ff5268'
+    : direction === 'bullish'
+      ? '#00f58a'
+      : '#f5c451'
+
+  let result
+
+  if (bearish && macdImproving) {
+    result = {
+      title: text.bear,
+      detail: text.recovery,
+      color: '#f5c451'
+    }
+  } else if (bullish && macdWeakening) {
+    result = {
+      title: text.bull,
+      detail: text.weakening,
+      color: '#f5c451'
+    }
+  } else if (bullish) {
+    result = {
+      title: text.bull,
+      detail: data.rsi >= 70 ? text.overbought : text.bullish,
+      color: '#00f58a'
+    }
+  } else if (bearish) {
+    result = {
+      title: text.bear,
+      detail: data.rsi <= 30 ? text.oversold : text.bearish,
+      color: '#ff5268'
+    }
+  } else if (data.rsi <= 30) {
+    result = {
+      title: text.mixed,
+      detail: text.oversold,
+      color: '#f5c451'
+    }
+  } else if (data.rsi >= 70) {
+    result = {
+      title: text.mixed,
+      detail: text.overbought,
+      color: '#f5c451'
+    }
+  } else {
+    result = {
+      title: text.mixed,
+      detail: macdImproving ? text.recovery : text.neutral,
+      color: '#f5c451'
+    }
+  }
+
+  let explanation
+
+  if (direction === 'bearish') {
+    explanation = bearish && macdImproving
+      ? `${text.explainBear} ${text.explainRecovery}`
+      : text.explainBear
+  } else if (direction === 'bullish') {
+    explanation = bullish && macdWeakening
+      ? `${text.explainBull} ${text.explainWeakening}`
+      : text.explainBull
+  } else {
+    explanation = text.explainMixed
+  }
+
+  const biasLabel = direction === 'bearish'
+    ? text.biasBear
+    : direction === 'bullish'
+      ? text.biasBull
+      : text.biasMixed
+
+  return {
+    ...result,
+    direction,
+    biasLabel,
+    explanation,
+    confirmed,
+    opposed,
+    strength,
+    strengthColor,
+    score,
+    trendStrength,
+    trendStrengthColor,
+    trendStrengthScore,
+    trendSpreadPct: data.trendSpreadPct,
+    sma200SlopePct: data.sma200SlopePct
+  }
+}
+
+export default function MarketIndicators({
+  coin,
+  currency = 'usd',
+  language = 'en'
+}) {
+  const [data, setData] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const text = translations[language] || translations.en
+
+  useEffect(() => {
+    if (!coin?.id) return
+
+    const controller = new AbortController()
+
+    async function load() {
+      setLoading(true)
+      setError('')
+      setData(null)
+
+      try {
+        const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
+
+        const params = new URLSearchParams({
+          vs_currency: currency.toLowerCase(),
+          days: '365',
+          interval: 'daily'
+        })
+
+        const response = await fetch(
+          `https://api.coingecko.com/api/v3/coins/${coin.id}/market_chart?${params}`,
+          {
+            headers: apiKey
+              ? { 'x-cg-demo-api-key': apiKey }
+              : {},
+            signal: controller.signal
+          }
+        )
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+
+        const result = await response.json()
+
+        if (!Array.isArray(result.prices) || result.prices.length < 220) {
+          throw new Error('Insufficient historical data')
+        }
+
+        setData(calculateIndicators(result.prices))
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          setError(err.message)
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    load()
+
+    return () => controller.abort()
+  }, [coin?.id, currency])
+
+  const money = value => {
+    if (value == null || !Number.isFinite(value)) return '—'
+
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency',
+        currency: currency.toUpperCase(),
+        maximumSignificantDigits: 7
+      }).format(value)
+    } catch {
+      return value.toLocaleString()
+    }
+  }
+
+  const cards = data ? [
+    {
+      name: text.ema20,
+      value: money(data.ema20),
+      color: '#00f58a',
+      status: data.currentPrice >= data.ema20 ? text.above : text.below
+    },
+    {
+      name: text.ema50,
+      value: money(data.ema50),
+      color: '#42a5f5',
+      status: data.currentPrice >= data.ema50 ? text.above : text.below
+    },
+    {
+      name: text.sma200,
+      value: money(data.sma200),
+      color: '#c084fc',
+      status: data.currentPrice >= data.sma200 ? text.above : text.below
+    },
+    {
+      name: text.rsi,
+      value: data.rsi.toFixed(2),
+      color: data.rsi >= 70
+        ? '#ff5268'
+        : data.rsi <= 30
+          ? '#00f58a'
+          : '#f5c451',
+      status: data.rsi >= 70
+        ? text.overbought
+        : data.rsi <= 30
+          ? text.oversold
+          : text.neutral
+    },
+    {
+      name: text.macd,
+      value: data.macd.toFixed(6),
+      color: data.macd >= 0 ? '#00f58a' : '#ff5268',
+      status: data.histogram >= 0 ? text.bullish : text.bearish
+    },
+    {
+      name: text.signal,
+      value: data.signal.toFixed(6),
+      color: '#42a5f5',
+      status: `${text.histogram}: ${data.histogram.toFixed(6)}`
+    }
+  ] : []
+
+  const marketSignal = data ? getMarketSignal(data, text) : null
+
+  return (
+    <section style={{
+      margin: '22px 0',
+      padding: 20,
+      background: 'linear-gradient(145deg, #101913, #090e0b)',
+      border: '1px solid #263a2e',
+      borderRadius: 16,
+      color: '#e8f3ec'
+    }}>
+      <div style={{ marginBottom: 18 }}>
+        <div style={{
+          color: '#00f58a',
+          fontSize: 11,
+          letterSpacing: 2,
+          fontWeight: 700
+        }}>
+          {text.title}
+        </div>
+
+        <div style={{
+          color: '#89978e',
+          fontSize: 12,
+          marginTop: 5
+        }}>
+          {text.subtitle} · {coin?.symbol?.toUpperCase()}
+        </div>
+      </div>
+
+      {loading && (
+        <p style={{ color: '#aab8ae' }}>{text.loading}</p>
+      )}
+
+      {error && (
+        <p style={{ color: '#ff7183' }}>
+          {text.error}: {error}
+        </p>
+      )}
+
+      {!loading && !error && data && (
+        <>
+          <div style={{
+            padding: 16,
+            marginBottom: 14,
+            background: 'rgba(255,255,255,0.035)',
+            border: `1px solid ${marketSignal.color}55`,
+            borderLeft: `3px solid ${marketSignal.color}`,
+            borderRadius: 11
+          }}>
+            <div style={{
+              color: '#89978e',
+              fontSize: 11,
+              letterSpacing: 1.5,
+              fontWeight: 700
+            }}>
+              {text.analysis}
+            </div>
+
+            <div style={{
+              color: marketSignal.color,
+              fontSize: 20,
+              fontWeight: 800,
+              marginTop: 9
+            }}>
+              {marketSignal.title}
+            </div>
+
+            <div style={{
+              color: '#c0ccc4',
+              fontSize: 13,
+              marginTop: 6
+            }}>
+              {marketSignal.detail}
+            </div>
+
+            <div style={{
+              marginTop: 16,
+              paddingTop: 13,
+              borderTop: '1px solid #263a2e'
+            }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 8
+              }}>
+                <span style={{
+                  color: '#89978e',
+                  fontSize: 11,
+                  letterSpacing: 1,
+                  fontWeight: 700
+                }}>
+                  {text.alignment}
+                </span>
+
+                <span style={{
+                  color: marketSignal.strengthColor,
+                  fontSize: 13,
+                  fontWeight: 800
+                }}>
+                  {marketSignal.score}/5 {text.confirmations}
+                </span>
+              </div>
+
+              <div style={{
+                display: 'flex',
+                gap: 5,
+                marginTop: 10
+              }}>
+                {[1, 2, 3, 4, 5].map(point => (
+                  <div
+                    key={point}
+                    style={{
+                      height: 5,
+                      flex: 1,
+                      borderRadius: 5,
+                      background: point <= marketSignal.score
+                        ? marketSignal.strengthColor
+                        : '#263a2e'
+                    }}
+                  />
+                ))}
+              </div>
+
+              <div style={{
+                color: '#89978e',
+                fontSize: 10,
+                marginTop: 7
+              }}>
+                {marketSignal.score}/5 — количество условий, подтверждающих направление, а не вероятность прогноза.
+              </div>
+            </div>
+
+            <div style={{
+              marginTop: 15,
+              paddingTop: 13,
+              borderTop: '1px solid #263a2e'
+            }}>
+              <div style={{
+                color: '#89978e',
+                fontSize: 11,
+                letterSpacing: 1,
+                fontWeight: 700
+              }}>
+                {text.trendStrength}
+              </div>
+
+              <div style={{
+                color: marketSignal.trendStrengthColor,
+                fontSize: 17,
+                fontWeight: 800,
+                marginTop: 8
+              }}>
+                {text[marketSignal.trendStrength]}
+              </div>
+
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                gap: 10,
+                marginTop: 12
+              }}>
+                <div style={{
+                  padding: 10,
+                  background: 'rgba(255,255,255,0.025)',
+                  borderRadius: 8
+                }}>
+                  <div style={{
+                    color: '#89978e',
+                    fontSize: 10
+                  }}>
+                    {text.emaSpread}
+                  </div>
+
+                  <div style={{
+                    color: '#e8f3ec',
+                    fontSize: 14,
+                    fontWeight: 700,
+                    marginTop: 5
+                  }}>
+                    {marketSignal.trendSpreadPct.toFixed(2)}%
+                  </div>
+                </div>
+
+                <div style={{
+                  padding: 10,
+                  background: 'rgba(255,255,255,0.025)',
+                  borderRadius: 8
+                }}>
+                  <div style={{
+                    color: '#89978e',
+                    fontSize: 10
+                  }}>
+                    {text.smaSlope}
+                  </div>
+
+                  <div style={{
+                    color: marketSignal.sma200SlopePct >= 0
+                      ? '#00f58a'
+                      : '#ff5268',
+                    fontSize: 14,
+                    fontWeight: 700,
+                    marginTop: 5
+                  }}>
+                    {marketSignal.sma200SlopePct > 0 ? '+' : ''}
+                    {marketSignal.sma200SlopePct.toFixed(2)}%
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style={{
+            padding: 16,
+            marginBottom: 14,
+            background: 'rgba(255,255,255,0.025)',
+            border: '1px solid #263a2e',
+            borderRadius: 11
+          }}>
+            <div style={{
+              color: '#00f58a',
+              fontSize: 11,
+              letterSpacing: 1.5,
+              fontWeight: 700,
+              marginBottom: 10
+            }}>
+              {text.whySignal}
+            </div>
+
+            <div style={{
+              color: '#e8f3ec',
+              fontSize: 13,
+              fontWeight: 700,
+              marginBottom: 7
+            }}>
+              {marketSignal.biasLabel}
+            </div>
+
+            <p style={{
+              color: '#aab8ae',
+              fontSize: 12,
+              lineHeight: 1.65,
+              margin: '0 0 14px'
+            }}>
+              {marketSignal.explanation}
+            </p>
+
+            <div style={{
+              color: '#00f58a',
+              fontSize: 11,
+              fontWeight: 700,
+              marginBottom: 7
+            }}>
+              {text.confirms}
+            </div>
+
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 7,
+              marginBottom: 13
+            }}>
+              {marketSignal.confirmed.length > 0
+                ? marketSignal.confirmed.map(name => (
+                  <span key={name} style={{
+                    padding: '5px 9px',
+                    borderRadius: 6,
+                    background: 'rgba(0,245,138,0.08)',
+                    border: '1px solid rgba(0,245,138,0.2)',
+                    color: '#00f58a',
+                    fontSize: 11
+                  }}>
+                    {name}
+                  </span>
+                ))
+                : (
+                  <span style={{ color: '#89978e', fontSize: 11 }}>
+                    {text.noConfirmation}
+                  </span>
+                )}
+            </div>
+
+            <div style={{
+              color: '#f5c451',
+              fontSize: 11,
+              fontWeight: 700,
+              marginBottom: 7
+            }}>
+              {text.opposes}
+            </div>
+
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 7
+            }}>
+              {marketSignal.opposed.length > 0
+                ? marketSignal.opposed.map(name => (
+                  <span key={name} style={{
+                    padding: '5px 9px',
+                    borderRadius: 6,
+                    background: 'rgba(245,196,81,0.08)',
+                    border: '1px solid rgba(245,196,81,0.2)',
+                    color: '#f5c451',
+                    fontSize: 11
+                  }}>
+                    {name}
+                  </span>
+                ))
+                : (
+                  <span style={{ color: '#89978e', fontSize: 11 }}>
+                    {text.noOpposition}
+                  </span>
+                )}
+            </div>
+          </div>
+
+          <div style={{
+            color: '#00f58a',
+            fontSize: 11,
+            letterSpacing: 1.5,
+            fontWeight: 700,
+            marginBottom: 10
+          }}>
+            ЗНАЧЕНИЯ ИНДИКАТОРОВ
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+            gap: 12
+          }}>
+            {cards.map(card => (
+              <div key={card.name} style={{
+                minWidth: 0,
+                padding: 15,
+                background: 'rgba(255,255,255,0.025)',
+                border: '1px solid #263a2e',
+                borderRadius: 11
+              }}>
+                <div style={{
+                  color: '#9aa99f',
+                  fontSize: 12
+                }}>
+                  {card.name}
+                </div>
+
+                <div style={{
+                  color: card.color,
+                  fontSize: 19,
+                  fontWeight: 700,
+                  marginTop: 9,
+                  overflowWrap: 'anywhere'
+                }}>
+                  {card.value}
+                </div>
+
+                <div style={{
+                  color: '#87958b',
+                  fontSize: 11,
+                  marginTop: 7
+                }}>
+                  {card.status}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <p style={{
+        color: '#77877c',
+        fontSize: 11,
+        lineHeight: 1.5,
+        margin: '16px 0 0'
+      }}>
+        {text.note}
+      </p>
+    </section>
+  )
+}

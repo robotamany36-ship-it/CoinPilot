@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase'
 import './Subscription.css'
 
 const translations = {
@@ -15,6 +16,9 @@ const translations = {
     included: 'В тариф входит',
     freeButton: 'Начать бесплатно',
     premiumButton: 'Выбрать Premium',
+    premiumActive: 'Premium активен',
+    checking: 'Проверка подписки...',
+    loading: 'Переход к оплате...',
     freeFeatures: [
       'Данные рынка криптовалют',
       'До 500 криптовалют',
@@ -38,11 +42,13 @@ const translations = {
     ],
     noteTitle: 'Прозрачные условия',
     note1: 'CoinPilot предоставляет информационные и аналитические инструменты. Платформа не принимает депозиты, не хранит средства пользователей и не выполняет торговые операции.',
-    note2: 'Оплата Premium пока не подключена. Реальную подписку и обработку платежей настроим отдельно.',
+    note2: 'Подписка Premium стоит 9,99 € в месяц. Оплата обрабатывается Stripe. Управление подпиской и её отмена доступны через платёжный портал.',
     login: 'Для выбора тарифа сначала войдите в аккаунт CoinPilot.',
-    premiumAlert: 'Оплата Premium будет подключена на следующем этапе.',
+    checkoutError: 'Не удалось открыть оплату. Попробуйте ещё раз.',
+    sessionError: 'Сессия истекла. Войдите в аккаунт повторно.',
     freeAlert: 'Вы выбрали бесплатный тариф CoinPilot.'
   },
+
   en: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Choose your plan',
@@ -55,6 +61,9 @@ const translations = {
     included: 'What is included',
     freeButton: 'Start for free',
     premiumButton: 'Choose Premium',
+    premiumActive: 'Premium Active',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
     freeFeatures: [
       'Cryptocurrency market data',
       'Up to 500 cryptocurrencies',
@@ -78,11 +87,13 @@ const translations = {
     ],
     noteTitle: 'Transparent terms',
     note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
-    note2: 'Premium payments are not yet enabled. Real subscriptions and payment processing will be configured separately.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
     login: 'Please sign in to your CoinPilot account before choosing a plan.',
-    premiumAlert: 'Premium payments will be connected at a later stage.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
     freeAlert: 'You selected the free CoinPilot plan.'
   },
+
   de: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Wähle deinen Tarif',
@@ -95,6 +106,9 @@ const translations = {
     included: 'Im Tarif enthalten',
     freeButton: 'Kostenlos starten',
     premiumButton: 'Premium wählen',
+    premiumActive: 'Premium aktiv',
+    checking: 'Abonnement wird geprüft...',
+    loading: 'Weiter zur Zahlung...',
     freeFeatures: [
       'Kryptowährungsmarktdaten',
       'Bis zu 500 Kryptowährungen',
@@ -118,11 +132,13 @@ const translations = {
     ],
     noteTitle: 'Transparente Bedingungen',
     note1: 'CoinPilot bietet Informations- und Analysewerkzeuge. Die Plattform nimmt keine Einzahlungen entgegen, verwahrt keine Kundengelder und führt keine Handelsgeschäfte aus.',
-    note2: 'Die Premium-Zahlung ist noch nicht aktiviert. Echte Abonnements und die Zahlungsabwicklung werden separat eingerichtet.',
+    note2: 'Premium kostet 9,99 € pro Monat. Die Zahlung wird über Stripe abgewickelt. Die Verwaltung und Kündigung des Abonnements ist über das Zahlungsportal möglich.',
     login: 'Bitte melde dich zuerst bei deinem CoinPilot-Konto an.',
-    premiumAlert: 'Die Premium-Zahlung wird zu einem späteren Zeitpunkt eingerichtet.',
+    checkoutError: 'Die Zahlung konnte nicht geöffnet werden. Bitte versuche es erneut.',
+    sessionError: 'Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.',
     freeAlert: 'Du hast den kostenlosen CoinPilot-Tarif gewählt.'
   },
+
   uk: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Обери свій тариф',
@@ -135,6 +151,9 @@ const translations = {
     included: 'До тарифу входить',
     freeButton: 'Почати безкоштовно',
     premiumButton: 'Обрати Premium',
+    premiumActive: 'Premium активний',
+    checking: 'Перевірка підписки...',
+    loading: 'Перехід до оплати...',
     freeFeatures: [
       'Дані криптовалютного ринку',
       'До 500 криптовалют',
@@ -158,11 +177,13 @@ const translations = {
     ],
     noteTitle: 'Прозорі умови',
     note1: 'CoinPilot надає інформаційні та аналітичні інструменти. Платформа не приймає депозити, не зберігає кошти користувачів і не виконує торгові операції.',
-    note2: 'Оплату Premium ще не підключено. Реальну підписку та обробку платежів налаштуємо окремо.',
+    note2: 'Premium коштує 9,99 € на місяць. Оплата обробляється Stripe. Керування підпискою та її скасування доступні через платіжний портал.',
     login: 'Спочатку увійди до свого облікового запису CoinPilot.',
-    premiumAlert: 'Оплату Premium буде підключено на наступному етапі.',
+    checkoutError: 'Не вдалося відкрити оплату. Спробуй ще раз.',
+    sessionError: 'Термін дії сесії завершився. Увійди знову.',
     freeAlert: 'Ти обрав безкоштовний тариф CoinPilot.'
   },
+
   es: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Elige tu plan',
@@ -175,6 +196,9 @@ const translations = {
     included: 'Incluido en el plan',
     freeButton: 'Empezar gratis',
     premiumButton: 'Elegir Premium',
+    premiumActive: 'Premium activo',
+    checking: 'Comprobando suscripción...',
+    loading: 'Redirigiendo al pago...',
     freeFeatures: [
       'Datos del mercado de criptomonedas',
       'Hasta 500 criptomonedas',
@@ -198,11 +222,13 @@ const translations = {
     ],
     noteTitle: 'Condiciones transparentes',
     note1: 'CoinPilot ofrece herramientas informativas y analíticas. La plataforma no acepta depósitos, no custodia fondos de usuarios ni ejecuta operaciones comerciales.',
-    note2: 'Los pagos Premium aún no están habilitados. Las suscripciones reales y el procesamiento de pagos se configurarán por separado.',
+    note2: 'Premium cuesta 9,99 € al mes. Los pagos se procesan mediante Stripe. La gestión y cancelación de la suscripción están disponibles en el portal de pagos.',
     login: 'Inicia sesión en tu cuenta de CoinPilot antes de elegir un plan.',
-    premiumAlert: 'Los pagos Premium se habilitarán en una etapa posterior.',
+    checkoutError: 'No se pudo abrir el pago. Inténtalo de nuevo.',
+    sessionError: 'Tu sesión ha caducado. Inicia sesión de nuevo.',
     freeAlert: 'Has elegido el plan gratuito de CoinPilot.'
   },
+
   fr: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Choisissez votre offre',
@@ -215,6 +241,9 @@ const translations = {
     included: 'Inclus dans l’offre',
     freeButton: 'Commencer gratuitement',
     premiumButton: 'Choisir Premium',
+    premiumActive: 'Premium actif',
+    checking: 'Vérification de l’abonnement...',
+    loading: 'Redirection vers le paiement...',
     freeFeatures: [
       'Données du marché des cryptomonnaies',
       'Jusqu’à 500 cryptomonnaies',
@@ -238,11 +267,13 @@ const translations = {
     ],
     noteTitle: 'Conditions transparentes',
     note1: 'CoinPilot fournit des outils informatifs et analytiques. La plateforme n’accepte pas de dépôts, ne conserve pas les fonds des utilisateurs et n’effectue aucune opération de trading.',
-    note2: 'Les paiements Premium ne sont pas encore activés. Les abonnements réels et le traitement des paiements seront configurés séparément.',
+    note2: 'Premium coûte 9,99 € par mois. Les paiements sont traités par Stripe. La gestion et la résiliation de l’abonnement sont disponibles via le portail de paiement.',
     login: 'Connectez-vous à votre compte CoinPilot avant de choisir une offre.',
-    premiumAlert: 'Les paiements Premium seront activés ultérieurement.',
+    checkoutError: 'Impossible d’ouvrir le paiement. Veuillez réessayer.',
+    sessionError: 'Votre session a expiré. Veuillez vous reconnecter.',
     freeAlert: 'Vous avez choisi l’offre gratuite CoinPilot.'
   },
+
   pt: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Escolha o seu plano',
@@ -255,6 +286,9 @@ const translations = {
     included: 'Incluído no plano',
     freeButton: 'Começar grátis',
     premiumButton: 'Escolher Premium',
+    premiumActive: 'Premium ativo',
+    checking: 'A verificar a assinatura...',
+    loading: 'A redirecionar para o pagamento...',
     freeFeatures: [
       'Dados do mercado de criptomoedas',
       'Até 500 criptomoedas',
@@ -278,11 +312,13 @@ const translations = {
     ],
     noteTitle: 'Condições transparentes',
     note1: 'A CoinPilot fornece ferramentas informativas e analíticas. A plataforma não aceita depósitos, não guarda fundos dos utilizadores e não executa operações de negociação.',
-    note2: 'Os pagamentos Premium ainda não estão ativados. As assinaturas reais e o processamento de pagamentos serão configurados separadamente.',
+    note2: 'O Premium custa 9,99 € por mês. Os pagamentos são processados pela Stripe. A gestão e o cancelamento da assinatura estão disponíveis no portal de pagamentos.',
     login: 'Entre na sua conta CoinPilot antes de escolher um plano.',
-    premiumAlert: 'Os pagamentos Premium serão ativados numa fase posterior.',
+    checkoutError: 'Não foi possível abrir o pagamento. Tente novamente.',
+    sessionError: 'A sua sessão expirou. Inicie sessão novamente.',
     freeAlert: 'Você escolheu o plano gratuito CoinPilot.'
   },
+
   tr: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Planını seç',
@@ -295,6 +331,9 @@ const translations = {
     included: 'Plana dahil olanlar',
     freeButton: 'Ücretsiz başla',
     premiumButton: 'Premium’u seç',
+    premiumActive: 'Premium aktif',
+    checking: 'Abonelik kontrol ediliyor...',
+    loading: 'Ödeme sayfasına yönlendiriliyor...',
     freeFeatures: [
       'Kripto para piyasa verileri',
       '500 kripto paraya kadar',
@@ -318,10 +357,54 @@ const translations = {
     ],
     noteTitle: 'Şeffaf koşullar',
     note1: 'CoinPilot bilgi ve analiz araçları sunar. Platform para yatırma kabul etmez, kullanıcı fonlarını saklamaz ve alım satım işlemleri gerçekleştirmez.',
-    note2: 'Premium ödemeleri henüz etkinleştirilmedi. Gerçek abonelikler ve ödeme işlemleri ayrı olarak yapılandırılacaktır.',
+    note2: 'Premium aylık 9,99 € tutarındadır. Ödemeler Stripe üzerinden işlenir. Abonelik yönetimi ve iptali ödeme portalından yapılabilir.',
     login: 'Bir plan seçmeden önce CoinPilot hesabınıza giriş yapın.',
-    premiumAlert: 'Premium ödemeleri sonraki aşamada etkinleştirilecektir.',
+    checkoutError: 'Ödeme sayfası açılamadı. Lütfen tekrar deneyin.',
+    sessionError: 'Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.',
     freeAlert: 'Ücretsiz CoinPilot planını seçtiniz.'
+  }
+}
+
+const portalTranslations = {
+  ru: {
+    manage: 'Управлять подпиской',
+    loading: 'Открываем платёжный портал...',
+    error: 'Не удалось открыть управление подпиской. Попробуйте ещё раз.'
+  },
+  en: {
+    manage: 'Manage subscription',
+    loading: 'Opening billing portal...',
+    error: 'Unable to open subscription management. Please try again.'
+  },
+  de: {
+    manage: 'Abonnement verwalten',
+    loading: 'Zahlungsportal wird geöffnet...',
+    error: 'Das Abonnementportal konnte nicht geöffnet werden. Bitte erneut versuchen.'
+  },
+  uk: {
+    manage: 'Керувати підпискою',
+    loading: 'Відкриваємо платіжний портал...',
+    error: 'Не вдалося відкрити керування підпискою. Спробуй ще раз.'
+  },
+  es: {
+    manage: 'Gestionar suscripción',
+    loading: 'Abriendo el portal de pagos...',
+    error: 'No se pudo abrir la gestión de la suscripción. Inténtalo de nuevo.'
+  },
+  fr: {
+    manage: 'Gérer l’abonnement',
+    loading: 'Ouverture du portail de paiement...',
+    error: 'Impossible d’ouvrir la gestion de l’abonnement. Veuillez réessayer.'
+  },
+  pt: {
+    manage: 'Gerir assinatura',
+    loading: 'A abrir o portal de pagamentos...',
+    error: 'Não foi possível abrir a gestão da assinatura. Tente novamente.'
+  },
+  tr: {
+    manage: 'Aboneliği yönet',
+    loading: 'Ödeme portalı açılıyor...',
+    error: 'Abonelik yönetimi açılamadı. Lütfen tekrar deneyin.'
   }
 }
 
@@ -331,8 +414,76 @@ export default function Subscription({
   language = 'ru'
 }) {
   const [selectedPlan, setSelectedPlan] = useState('free')
+  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const [portalLoading, setPortalLoading] = useState(false)
+  const [premiumActive, setPremiumActive] = useState(false)
+  const [subscriptionChecking, setSubscriptionChecking] = useState(true)
 
   const t = translations[language] || translations.en
+  const portalText = portalTranslations[language] || portalTranslations.en
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function checkSubscription() {
+      if (!user?.id) {
+        setPremiumActive(false)
+        setSubscriptionChecking(false)
+        return
+      }
+
+      setSubscriptionChecking(true)
+
+      try {
+        const { data, error } = await supabase
+          .from('subscriptions')
+          .select('plan, status')
+          .eq('user_id', user.id)
+          .order('updated_at', { ascending: false })
+          .limit(1)
+          .maybeSingle()
+
+        if (cancelled) return
+
+        if (error) {
+          console.error('Subscription status error:', error)
+          setPremiumActive(false)
+        } else {
+          const active =
+            data?.plan === 'premium' &&
+            data?.status === 'active'
+
+          setPremiumActive(active)
+
+          if (active) {
+            setSelectedPlan('premium')
+          }
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('Subscription check failed:', error)
+          setPremiumActive(false)
+        }
+      } finally {
+        if (!cancelled) {
+          setSubscriptionChecking(false)
+        }
+      }
+    }
+
+    checkSubscription()
+
+    const handleFocus = () => {
+      checkSubscription()
+    }
+
+    window.addEventListener('focus', handleFocus)
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('focus', handleFocus)
+    }
+  }, [user?.id])
 
   const plans = [
     {
@@ -356,7 +507,7 @@ export default function Subscription({
     }
   ]
 
-  function choosePlan(planId) {
+  async function choosePlan(planId) {
     setSelectedPlan(planId)
 
     if (!user) {
@@ -365,10 +516,107 @@ export default function Subscription({
       return
     }
 
-    if (planId === 'premium') {
-      alert(t.premiumAlert)
-    } else {
+    if (planId === 'free') {
       alert(t.freeAlert)
+      return
+    }
+
+    if (premiumActive || subscriptionChecking || checkoutLoading) {
+      return
+    }
+
+    setCheckoutLoading(true)
+
+    try {
+      const { data, error } = await supabase.auth.getSession()
+
+      if (error || !data?.session?.access_token) {
+        alert(t.sessionError)
+        return
+      }
+
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+      const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+
+      if (!supabaseUrl || !publishableKey) {
+        throw new Error('Supabase configuration is missing')
+      }
+
+      const response = await fetch(
+        `${supabaseUrl}/functions/v1/stripe-checkout`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${data.session.access_token}`,
+            'apikey': publishableKey
+          },
+          body: JSON.stringify({})
+        }
+      )
+
+      const result = await response.json()
+
+      if (!response.ok || !result?.url) {
+        console.error('Stripe Checkout error:', result)
+        throw new Error(result?.error || 'Checkout session creation failed')
+      }
+
+      window.location.assign(result.url)
+    } catch (error) {
+      console.error('Premium checkout error:', error)
+      alert(t.checkoutError)
+    } finally {
+      setCheckoutLoading(false)
+    }
+  }
+
+  async function manageSubscription() {
+    if (!user || portalLoading) return
+
+    setPortalLoading(true)
+
+    try {
+      const { data, error } = await supabase.auth.getSession()
+
+      if (error || !data?.session?.access_token) {
+        alert(t.sessionError)
+        return
+      }
+
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+      const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+
+      if (!supabaseUrl || !publishableKey) {
+        throw new Error('Supabase configuration is missing')
+      }
+
+      const response = await fetch(
+        `${supabaseUrl}/functions/v1/stripe-portal`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${data.session.access_token}`,
+            'apikey': publishableKey
+          },
+          body: JSON.stringify({})
+        }
+      )
+
+      const result = await response.json()
+
+      if (!response.ok || !result?.url) {
+        console.error('Stripe Billing Portal error:', result)
+        throw new Error(result?.error || 'Billing Portal session creation failed')
+      }
+
+      window.location.assign(result.url)
+    } catch (error) {
+      console.error('Subscription management error:', error)
+      alert(portalText.error)
+    } finally {
+      setPortalLoading(false)
     }
   }
 
@@ -410,17 +658,41 @@ export default function Subscription({
                   : 'plan-button'
               }
               onClick={() => choosePlan(plan.id)}
+              disabled={
+                plan.id === 'premium' &&
+                (checkoutLoading || subscriptionChecking || premiumActive)
+              }
             >
               {plan.id === 'premium'
-                ? t.premiumButton
+                ? premiumActive
+                  ? t.premiumActive
+                  : subscriptionChecking
+                    ? t.checking
+                    : checkoutLoading
+                      ? t.loading
+                      : t.premiumButton
                 : t.freeButton}
             </button>
+
+            {plan.id === 'premium' && premiumActive && (
+              <button
+                type="button"
+                className="plan-button"
+                onClick={manageSubscription}
+                disabled={portalLoading || subscriptionChecking}
+              >
+                {portalLoading ? portalText.loading : portalText.manage}
+              </button>
+            )}
 
             <div className="plan-features">
               <h3>{t.included}</h3>
 
               {plan.features.map((feature, index) => (
-                <div className="plan-feature" key={`${plan.id}-feature-${index}`}>
+                <div
+                  className="plan-feature"
+                  key={`${plan.id}-feature-${index}`}
+                >
                   <span className="feature-check">✓</span>
                   <span>{feature}</span>
                 </div>

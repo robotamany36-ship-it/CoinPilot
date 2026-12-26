@@ -1,5 +1,9 @@
-import { useEffect, useState } from 'react'
+
+import { useEffect, useRef, useState } from 'react'
+import { supabase } from './lib/supabase'
 import './Academy.css'
+
+const STORAGE_KEY = 'coinpilot-academy-completed'
 
 const translations = {
   ru: {
@@ -374,28 +378,256 @@ const lessonMeta = [
   { id: 8, category: 'technology', level: 'advanced', duration: 18 }
 ]
 
+function readLocalProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    const parsed = saved ? JSON.parse(saved) : []
+
+    return Array.isArray(parsed)
+      ? [...new Set(
+          parsed.filter(
+            id => Number.isInteger(id) && id >= 1 && id <= lessonMeta.length
+          )
+        )]
+      : []
+  } catch {
+    return []
+  }
+}
+
+function normalizeProgress(value) {
+  if (!Array.isArray(value)) return []
+
+  return [...new Set(
+    value
+      .map(Number)
+      .filter(
+        id => Number.isInteger(id) && id >= 1 && id <= lessonMeta.length
+      )
+  )]
+}
+
 export default function Academy({ language = 'ru' }) {
   const t = translations[language] || translations.en
 
   const [category, setCategory] = useState('all')
   const [selectedLesson, setSelectedLesson] = useState(null)
-  const [completed, setCompleted] = useState(() => {
-    try {
-      const saved = localStorage.getItem('coinpilot-academy-completed')
-      const parsed = saved ? JSON.parse(saved) : []
-      return Array.isArray(parsed)
-        ? parsed.filter(id => Number.isInteger(id) && id >= 1 && id <= lessonMeta.length)
-        : []
-    } catch {
-      return []
-    }
-  })
+  const [completed, setCompleted] = useState(readLocalProgress)
+  const [syncStatus, setSyncStatus] = useState('loading')
 
+  const userRef = useRef(null)
+  const loadedUserRef = useRef(null)
+  const saveTimerRef = useRef(null)
+  const mountedRef = useRef(true)
+
+  // Keep the existing local browser copy as a fallback.
   useEffect(() => {
     try {
-      localStorage.setItem('coinpilot-academy-completed', JSON.stringify(completed))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completed))
     } catch (error) {
-      console.error('Could not save Academy progress:', error)
+      console.error('Could not save Academy progress locally:', error)
+    }
+  }, [completed])
+
+  // Listen for the current Supabase authentication session.
+  useEffect(() => {
+    mountedRef.current = true
+
+    let active = true
+
+    const loadSession = async () => {
+      const { data, error } = await supabase.auth.getSession()
+
+      if (!active) return
+
+      if (error) {
+        console.error('Academy session error:', error)
+        setSyncStatus('local')
+        return
+      }
+
+      userRef.current = data?.session?.user ?? null
+      setSyncStatus(userRef.current ? 'loading' : 'local')
+
+      if (!userRef.current) {
+        loadedUserRef.current = null
+      }
+    }
+
+    loadSession()
+
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return
+
+      const nextUser = session?.user ?? null
+      const previousUserId = userRef.current?.id ?? null
+      const nextUserId = nextUser?.id ?? null
+
+      userRef.current = nextUser
+
+      if (previousUserId !== nextUserId) {
+        loadedUserRef.current = null
+        setSyncStatus(nextUser ? 'loading' : 'local')
+      }
+    })
+
+    return () => {
+      active = false
+      mountedRef.current = false
+      subscription.unsubscribe()
+
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current)
+      }
+    }
+  }, [])
+
+  // Load progress belonging to the authenticated user.
+  useEffect(() => {
+    let active = true
+
+    const loadProgress = async () => {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession()
+
+      if (!active) return
+
+      if (sessionError) {
+        console.error('Academy session lookup:', sessionError)
+        setSyncStatus('local')
+        return
+      }
+
+      const user = sessionData?.session?.user ?? null
+      userRef.current = user
+
+      if (!user) {
+        loadedUserRef.current = null
+        setSyncStatus('local')
+        return
+      }
+
+      setSyncStatus('loading')
+
+      const { data, error } = await supabase
+        .from('academy_progress')
+        .select('completed_lessons')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (!active) return
+
+      if (error) {
+        console.error('Could not load Academy progress:', error)
+        loadedUserRef.current = user.id
+        setSyncStatus('error')
+        return
+      }
+
+      if (data) {
+        const cloudProgress = normalizeProgress(data.completed_lessons)
+
+        setCompleted(cloudProgress)
+
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(cloudProgress)
+          )
+        } catch (storageError) {
+          console.error('Academy local backup:', storageError)
+        }
+      } else {
+        // First cloud save: transfer existing browser progress.
+        const localProgress = readLocalProgress()
+
+        const { error: insertError } = await supabase
+          .from('academy_progress')
+          .upsert(
+            {
+              user_id: user.id,
+              completed_lessons: localProgress,
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: 'user_id' }
+          )
+
+        if (!active) return
+
+        if (insertError) {
+          console.error('Could not initialize Academy progress:', insertError)
+          loadedUserRef.current = user.id
+          setSyncStatus('error')
+          return
+        }
+
+        setCompleted(localProgress)
+      }
+
+      loadedUserRef.current = user.id
+      setSyncStatus('synced')
+    }
+
+    loadProgress()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Save changes to Supabase after the initial cloud load.
+  useEffect(() => {
+    const user = userRef.current
+
+    if (!user || loadedUserRef.current !== user.id) return
+
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current)
+    }
+
+    saveTimerRef.current = setTimeout(async () => {
+      const currentUser = userRef.current
+
+      if (
+        !currentUser ||
+        currentUser.id !== user.id ||
+        loadedUserRef.current !== user.id
+      ) {
+        return
+      }
+
+      const { error } = await supabase
+        .from('academy_progress')
+        .upsert(
+          {
+            user_id: user.id,
+            completed_lessons: completed,
+            updated_at: new Date().toISOString()
+          },
+          { onConflict: 'user_id' }
+        )
+
+      if (error) {
+        console.error('Could not sync Academy progress:', error)
+
+        if (mountedRef.current) {
+          setSyncStatus('error')
+        }
+
+        return
+      }
+
+      if (mountedRef.current) {
+        setSyncStatus('synced')
+      }
+    }, 500)
+
+    return () => {
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current)
+      }
     }
   }, [completed])
 
@@ -439,6 +671,7 @@ export default function Academy({ language = 'ru' }) {
         <div className="academy-progress">
           <span>{t.progress}</span>
           <strong>{completed.length} / {lessons.length}</strong>
+
           <div className="academy-progress-bar">
             <span
               style={{
@@ -446,6 +679,7 @@ export default function Academy({ language = 'ru' }) {
               }}
             />
           </div>
+
           <small>{t.completedCount}</small>
         </div>
       </section>
@@ -506,6 +740,7 @@ export default function Academy({ language = 'ru' }) {
               <h2>{t.library}</h2>
               <p>{t.choose}</p>
             </div>
+
             <span>{filteredLessons.length} {t.lessons}</span>
           </div>
 
@@ -514,8 +749,11 @@ export default function Academy({ language = 'ru' }) {
               <article className="academy-card" key={lesson.id}>
                 <div className="academy-card-top">
                   <span>{lesson.categoryLabel}</span>
+
                   {completed.includes(lesson.id) && (
-                    <span className="academy-done">{t.completed}</span>
+                    <span className="academy-done">
+                      {t.completed}
+                    </span>
                   )}
                 </div>
 

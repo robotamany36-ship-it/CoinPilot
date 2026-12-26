@@ -19,8 +19,10 @@ import Academy from './Academy'
 import Subscription from './Subscription'
 import Settings from './Settings'
 import CandlestickChart from './CandlestickChart'
+import MarketIndicators from './MarketIndicators'
 import BitcoinHero from './BitcoinHero'
 import { translations, translate } from './translations'
+import { supabase } from './lib/supabase'
 
 const SUPPORTED_CURRENCIES = [
   { code: 'eur', label: 'EUR €' },
@@ -40,108 +42,277 @@ const SUPPORTED_CURRENCIES = [
   { code: 'mxn', label: 'MXN $' }
 ]
 
-
 const MARKET_UI_TRANSLATIONS = {
   en: {
-    heroTitleStart: 'Master the', heroTitleEnd: 'Crypto Market.',
+    heroTitleStart: 'Master the',
+    heroTitleEnd: 'Crypto Market.',
     heroDescription: 'Track the market, discover opportunities and make smarter crypto decisions.',
-    bitcoinPrice: 'Bitcoin price', change24h: '24H change', bitcoinName: 'BITCOIN', marketMovement: 'MARKET MOVEMENT', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'LIVE CRYPTO MARKET', poweredBy: 'POWERED BY COINPILOT',
-    line: 'Line', candles: 'Candles', fullscreen: 'Fullscreen', exit: 'Exit',
-    openFullscreenAria: 'Open fullscreen chart', exitFullscreenAria: 'Exit fullscreen chart',
-    openFullscreenTitle: 'Open fullscreen chart', exitFullscreenTitle: 'Exit fullscreen (Esc)',
-    minute1: '1 minute', minute5: '5 minutes', minute15: '15 minutes', minute30: '30 minutes',
-    hour1: '1 hour', hour4: '4 hours', day1: '1 day', week1: '1 week', month1: '1 month',
-    hours24: '24 hours', days7: '7 days', days30: '30 days', days90: '90 days'
+    bitcoinPrice: 'Bitcoin price',
+    change24h: '24H change',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'MARKET MOVEMENT',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'LIVE CRYPTO MARKET',
+    poweredBy: 'POWERED BY COINPILOT',
+    line: 'Line',
+    candles: 'Candles',
+    fullscreen: 'Fullscreen',
+    exit: 'Exit',
+    openFullscreenAria: 'Open fullscreen chart',
+    exitFullscreenAria: 'Exit fullscreen chart',
+    openFullscreenTitle: 'Open fullscreen chart',
+    exitFullscreenTitle: 'Exit fullscreen (Esc)',
+    minute1: '1 minute',
+    minute5: '5 minutes',
+    minute15: '15 minutes',
+    minute30: '30 minutes',
+    hour1: '1 hour',
+    hour4: '4 hours',
+    day1: '1 day',
+    week1: '1 week',
+    month1: '1 month',
+    hours24: '24 hours',
+    days7: '7 days',
+    days30: '30 days',
+    days90: '90 days'
   },
   de: {
-    heroTitleStart: 'Meistere den', heroTitleEnd: 'Kryptomarkt.',
+    heroTitleStart: 'Meistere den',
+    heroTitleEnd: 'Kryptomarkt.',
     heroDescription: 'Behalte den Markt im Blick, entdecke Chancen und triff fundiertere Krypto-Entscheidungen.',
-    bitcoinPrice: 'Bitcoin-Preis', change24h: 'Änderung 24 Std.', bitcoinName: 'BITCOIN', marketMovement: 'MARKTBEWEGUNG', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'KRYPTOMARKT LIVE', poweredBy: 'UNTERSTÜTZT VON COINPILOT',
-    line: 'Linie', candles: 'Kerzen', fullscreen: 'Vollbild', exit: 'Beenden',
-    openFullscreenAria: 'Diagramm im Vollbild öffnen', exitFullscreenAria: 'Vollbildmodus verlassen',
-    openFullscreenTitle: 'Diagramm im Vollbild öffnen', exitFullscreenTitle: 'Vollbild verlassen (Esc)',
-    minute1: '1 Minute', minute5: '5 Minuten', minute15: '15 Minuten', minute30: '30 Minuten',
-    hour1: '1 Stunde', hour4: '4 Stunden', day1: '1 Tag', week1: '1 Woche', month1: '1 Monat',
-    hours24: '24 Stunden', days7: '7 Tage', days30: '30 Tage', days90: '90 Tage'
+    bitcoinPrice: 'Bitcoin-Preis',
+    change24h: 'Änderung 24 Std.',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'MARKTBEWEGUNG',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'KRYPTOMARKT LIVE',
+    poweredBy: 'UNTERSTÜTZT VON COINPILOT',
+    line: 'Linie',
+    candles: 'Kerzen',
+    fullscreen: 'Vollbild',
+    exit: 'Beenden',
+    openFullscreenAria: 'Diagramm im Vollbild öffnen',
+    exitFullscreenAria: 'Vollbildmodus verlassen',
+    openFullscreenTitle: 'Diagramm im Vollbild öffnen',
+    exitFullscreenTitle: 'Vollbild verlassen (Esc)',
+    minute1: '1 Minute',
+    minute5: '5 Minuten',
+    minute15: '15 Minuten',
+    minute30: '30 Minuten',
+    hour1: '1 Stunde',
+    hour4: '4 Stunden',
+    day1: '1 Tag',
+    week1: '1 Woche',
+    month1: '1 Monat',
+    hours24: '24 Stunden',
+    days7: '7 Tage',
+    days30: '30 Tage',
+    days90: '90 Tage'
   },
   ru: {
-    heroTitleStart: 'Покори', heroTitleEnd: 'крипторынок.',
+    heroTitleStart: 'Покори',
+    heroTitleEnd: 'крипторынок.',
     heroDescription: 'Следи за рынком, находи возможности и принимай более взвешенные решения в мире криптовалют.',
-    bitcoinPrice: 'Цена Bitcoin', change24h: 'Изменение за 24 часа', bitcoinName: 'БИТКОИН',
-    liveCryptoMarket: 'КРИПТОРЫНОК В РЕАЛЬНОМ ВРЕМЕНИ', poweredBy: 'ПРИ ПОДДЕРЖКЕ COINPILOT',
-    line: 'Линия', candles: 'Свечи', fullscreen: 'На весь экран', exit: 'Выйти',
-    openFullscreenAria: 'Открыть график на весь экран', exitFullscreenAria: 'Выйти из полноэкранного режима',
-    openFullscreenTitle: 'Открыть график на весь экран', exitFullscreenTitle: 'Выйти из полноэкранного режима (Esc)',
-    minute1: '1 минута', minute5: '5 минут', minute15: '15 минут', minute30: '30 минут',
-    hour1: '1 час', hour4: '4 часа', day1: '1 день', week1: '1 неделя', month1: '1 месяц',
-    hours24: '24 часа', days7: '7 дней', days30: '30 дней', days90: '90 дней'
+    bitcoinPrice: 'Цена Bitcoin',
+    change24h: 'Изменение за 24 часа',
+    bitcoinName: 'БИТКОИН',
+    marketMovement: 'ДВИЖЕНИЕ РЫНКА',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'КРИПТОРЫНОК В РЕАЛЬНОМ ВРЕМЕНИ',
+    poweredBy: 'ПРИ ПОДДЕРЖКЕ COINPILOT',
+    line: 'Линия',
+    candles: 'Свечи',
+    fullscreen: 'На весь экран',
+    exit: 'Выйти',
+    openFullscreenAria: 'Открыть график на весь экран',
+    exitFullscreenAria: 'Выйти из полноэкранного режима',
+    openFullscreenTitle: 'Открыть график на весь экран',
+    exitFullscreenTitle: 'Выйти из полноэкранного режима (Esc)',
+    minute1: '1 минута',
+    minute5: '5 минут',
+    minute15: '15 минут',
+    minute30: '30 минут',
+    hour1: '1 час',
+    hour4: '4 часа',
+    day1: '1 день',
+    week1: '1 неделя',
+    month1: '1 месяц',
+    hours24: '24 часа',
+    days7: '7 дней',
+    days30: '30 дней',
+    days90: '90 дней'
   },
   uk: {
-    heroTitleStart: 'Підкорюй', heroTitleEnd: 'крипторинок.',
+    heroTitleStart: 'Підкорюй',
+    heroTitleEnd: 'крипторинок.',
     heroDescription: 'Стеж за ринком, знаходь можливості та ухвалюй зваженіші рішення щодо криптовалют.',
-    bitcoinPrice: 'Ціна Bitcoin', change24h: 'Зміна за 24 години', bitcoinName: 'БІТКОЇН',
-    liveCryptoMarket: 'КРИПТОРИНОК У РЕАЛЬНОМУ ЧАСІ', poweredBy: 'ЗА ПІДТРИМКИ COINPILOT',
-    line: 'Лінія', candles: 'Свічки', fullscreen: 'На весь екран', exit: 'Вийти',
-    openFullscreenAria: 'Відкрити графік на весь екран', exitFullscreenAria: 'Вийти з повноекранного режиму',
-    openFullscreenTitle: 'Відкрити графік на весь екран', exitFullscreenTitle: 'Вийти з повноекранного режиму (Esc)',
-    minute1: '1 хвилина', minute5: '5 хвилин', minute15: '15 хвилин', minute30: '30 хвилин',
-    hour1: '1 година', hour4: '4 години', day1: '1 день', week1: '1 тиждень', month1: '1 місяць',
-    hours24: '24 години', days7: '7 днів', days30: '30 днів', days90: '90 днів'
+    bitcoinPrice: 'Ціна Bitcoin',
+    change24h: 'Зміна за 24 години',
+    bitcoinName: 'БІТКОЇН',
+    marketMovement: 'РУХ РИНКУ',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'КРИПТОРИНОК У РЕАЛЬНОМУ ЧАСІ',
+    poweredBy: 'ЗА ПІДТРИМКИ COINPILOT',
+    line: 'Лінія',
+    candles: 'Свічки',
+    fullscreen: 'На весь екран',
+    exit: 'Вийти',
+    openFullscreenAria: 'Відкрити графік на весь екран',
+    exitFullscreenAria: 'Вийти з повноекранного режиму',
+    openFullscreenTitle: 'Відкрити графік на весь екран',
+    exitFullscreenTitle: 'Вийти з повноекранного режиму (Esc)',
+    minute1: '1 хвилина',
+    minute5: '5 хвилин',
+    minute15: '15 хвилин',
+    minute30: '30 хвилин',
+    hour1: '1 година',
+    hour4: '4 години',
+    day1: '1 день',
+    week1: '1 тиждень',
+    month1: '1 місяць',
+    hours24: '24 години',
+    days7: '7 днів',
+    days30: '30 днів',
+    days90: '90 днів'
   },
   es: {
-    heroTitleStart: 'Domina el', heroTitleEnd: 'mercado cripto.',
+    heroTitleStart: 'Domina el',
+    heroTitleEnd: 'mercado cripto.',
     heroDescription: 'Sigue el mercado, descubre oportunidades y toma decisiones más inteligentes sobre criptomonedas.',
-    bitcoinPrice: 'Precio de Bitcoin', change24h: 'Cambio en 24 h', bitcoinName: 'BITCOIN', marketMovement: 'MOVIMIENTO DEL MERCADO', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'MERCADO CRIPTO EN VIVO', poweredBy: 'CON LA TECNOLOGÍA DE COINPILOT',
-    line: 'Línea', candles: 'Velas', fullscreen: 'Pantalla completa', exit: 'Salir',
-    openFullscreenAria: 'Abrir gráfico en pantalla completa', exitFullscreenAria: 'Salir de pantalla completa',
-    openFullscreenTitle: 'Abrir gráfico en pantalla completa', exitFullscreenTitle: 'Salir de pantalla completa (Esc)',
-    minute1: '1 minuto', minute5: '5 minutos', minute15: '15 minutos', minute30: '30 minutos',
-    hour1: '1 hora', hour4: '4 horas', day1: '1 día', week1: '1 semana', month1: '1 mes',
-    hours24: '24 horas', days7: '7 días', days30: '30 días', days90: '90 días'
+    bitcoinPrice: 'Precio de Bitcoin',
+    change24h: 'Cambio en 24 h',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'MOVIMIENTO DEL MERCADO',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'MERCADO CRIPTO EN VIVO',
+    poweredBy: 'CON LA TECNOLOGÍA DE COINPILOT',
+    line: 'Línea',
+    candles: 'Velas',
+    fullscreen: 'Pantalla completa',
+    exit: 'Salir',
+    openFullscreenAria: 'Abrir gráfico en pantalla completa',
+    exitFullscreenAria: 'Salir de pantalla completa',
+    openFullscreenTitle: 'Abrir gráfico en pantalla completa',
+    exitFullscreenTitle: 'Salir de pantalla completa (Esc)',
+    minute1: '1 minuto',
+    minute5: '5 minutos',
+    minute15: '15 minutos',
+    minute30: '30 minutos',
+    hour1: '1 hora',
+    hour4: '4 horas',
+    day1: '1 día',
+    week1: '1 semana',
+    month1: '1 mes',
+    hours24: '24 horas',
+    days7: '7 días',
+    days30: '30 días',
+    days90: '90 días'
   },
   fr: {
-    heroTitleStart: 'Maîtrisez le', heroTitleEnd: 'marché crypto.',
+    heroTitleStart: 'Maîtrisez le',
+    heroTitleEnd: 'marché crypto.',
     heroDescription: 'Suivez le marché, repérez les opportunités et prenez de meilleures décisions en matière de cryptomonnaies.',
-    bitcoinPrice: 'Cours du Bitcoin', change24h: 'Variation sur 24 h', bitcoinName: 'BITCOIN', marketMovement: 'MOUVEMENT DU MARCHÉ', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'MARCHÉ CRYPTO EN DIRECT', poweredBy: 'PROPULSÉ PAR COINPILOT',
-    line: 'Ligne', candles: 'Chandeliers', fullscreen: 'Plein écran', exit: 'Quitter',
-    openFullscreenAria: 'Ouvrir le graphique en plein écran', exitFullscreenAria: 'Quitter le plein écran',
-    openFullscreenTitle: 'Ouvrir le graphique en plein écran', exitFullscreenTitle: 'Quitter le plein écran (Esc)',
-    minute1: '1 minute', minute5: '5 minutes', minute15: '15 minutes', minute30: '30 minutes',
-    hour1: '1 heure', hour4: '4 heures', day1: '1 jour', week1: '1 semaine', month1: '1 mois',
-    hours24: '24 heures', days7: '7 jours', days30: '30 jours', days90: '90 jours'
+    bitcoinPrice: 'Cours du Bitcoin',
+    change24h: 'Variation sur 24 h',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'MOUVEMENT DU MARCHÉ',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'MARCHÉ CRYPTO EN DIRECT',
+    poweredBy: 'PROPULSÉ PAR COINPILOT',
+    line: 'Ligne',
+    candles: 'Chandeliers',
+    fullscreen: 'Plein écran',
+    exit: 'Quitter',
+    openFullscreenAria: 'Ouvrir le graphique en plein écran',
+    exitFullscreenAria: 'Quitter le plein écran',
+    openFullscreenTitle: 'Ouvrir le graphique en plein écran',
+    exitFullscreenTitle: 'Quitter le plein écran (Esc)',
+    minute1: '1 minute',
+    minute5: '5 minutes',
+    minute15: '15 minutes',
+    minute30: '30 minutes',
+    hour1: '1 heure',
+    hour4: '4 heures',
+    day1: '1 jour',
+    week1: '1 semaine',
+    month1: '1 mois',
+    hours24: '24 heures',
+    days7: '7 jours',
+    days30: '30 jours',
+    days90: '90 jours'
   },
   pt: {
-    heroTitleStart: 'Domina o', heroTitleEnd: 'mercado cripto.',
+    heroTitleStart: 'Domina o',
+    heroTitleEnd: 'mercado cripto.',
     heroDescription: 'Acompanha o mercado, descobre oportunidades e toma decisões mais informadas sobre criptomoedas.',
-    bitcoinPrice: 'Preço do Bitcoin', change24h: 'Variação em 24 h', bitcoinName: 'BITCOIN', marketMovement: 'MOVIMENTO DO MERCADO', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'MERCADO CRIPTO EM DIRETO', poweredBy: 'COM TECNOLOGIA COINPILOT',
-    line: 'Linha', candles: 'Velas', fullscreen: 'Ecrã inteiro', exit: 'Sair',
-    openFullscreenAria: 'Abrir gráfico em ecrã inteiro', exitFullscreenAria: 'Sair do ecrã inteiro',
-    openFullscreenTitle: 'Abrir gráfico em ecrã inteiro', exitFullscreenTitle: 'Sair do ecrã inteiro (Esc)',
-    minute1: '1 minuto', minute5: '5 minutos', minute15: '15 minutos', minute30: '30 minutos',
-    hour1: '1 hora', hour4: '4 horas', day1: '1 dia', week1: '1 semana', month1: '1 mês',
-    hours24: '24 horas', days7: '7 dias', days30: '30 dias', days90: '90 dias'
+    bitcoinPrice: 'Preço do Bitcoin',
+    change24h: 'Variação em 24 h',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'MOVIMENTO DO MERCADO',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'MERCADO CRIPTO EM DIRETO',
+    poweredBy: 'COM TECNOLOGIA COINPILOT',
+    line: 'Linha',
+    candles: 'Velas',
+    fullscreen: 'Ecrã inteiro',
+    exit: 'Sair',
+    openFullscreenAria: 'Abrir gráfico em ecrã inteiro',
+    exitFullscreenAria: 'Sair do ecrã inteiro',
+    openFullscreenTitle: 'Abrir gráfico em ecrã inteiro',
+    exitFullscreenTitle: 'Sair do ecrã inteiro (Esc)',
+    minute1: '1 minuto',
+    minute5: '5 minutos',
+    minute15: '15 minutos',
+    minute30: '30 minutos',
+    hour1: '1 hora',
+    hour4: '4 horas',
+    day1: '1 dia',
+    week1: '1 semana',
+    month1: '1 mês',
+    hours24: '24 horas',
+    days7: '7 dias',
+    days30: '30 dias',
+    days90: '90 dias'
   },
   tr: {
-    heroTitleStart: 'Kripto piyasasına', heroTitleEnd: 'hâkim ol.',
+    heroTitleStart: 'Kripto piyasasına',
+    heroTitleEnd: 'hâkim ol.',
     heroDescription: 'Piyasayı takip et, fırsatları keşfet ve kripto hakkında daha bilinçli kararlar al.',
-    bitcoinPrice: 'Bitcoin fiyatı', change24h: '24 saatlik değişim', bitcoinName: 'BITCOIN', marketMovement: 'PİYASA HAREKETİ', bitcoinPair: 'BITCOIN · BTC',
-    liveCryptoMarket: 'CANLI KRİPTO PİYASASI', poweredBy: 'COINPILOT TARAFINDAN SUNULUR',
-    line: 'Çizgi', candles: 'Mumlar', fullscreen: 'Tam ekran', exit: 'Çık',
-    openFullscreenAria: 'Grafiği tam ekranda aç', exitFullscreenAria: 'Tam ekrandan çık',
-    openFullscreenTitle: 'Grafiği tam ekranda aç', exitFullscreenTitle: 'Tam ekrandan çık (Esc)',
-    minute1: '1 dakika', minute5: '5 dakika', minute15: '15 dakika', minute30: '30 dakika',
-    hour1: '1 saat', hour4: '4 saat', day1: '1 gün', week1: '1 hafta', month1: '1 ay',
-    hours24: '24 saat', days7: '7 gün', days30: '30 gün', days90: '90 gün'
+    bitcoinPrice: 'Bitcoin fiyatı',
+    change24h: '24 saatlik değişim',
+    bitcoinName: 'BITCOIN',
+    marketMovement: 'PİYASA HAREKETİ',
+    bitcoinPair: 'BITCOIN · BTC',
+    liveCryptoMarket: 'CANLI KRİPTO PİYASASI',
+    poweredBy: 'COINPILOT TARAFINDAN SUNULUR',
+    line: 'Çizgi',
+    candles: 'Mumlar',
+    fullscreen: 'Tam ekran',
+    exit: 'Çık',
+    openFullscreenAria: 'Grafiği tam ekranda aç',
+    exitFullscreenAria: 'Tam ekrandan çık',
+    openFullscreenTitle: 'Grafiği tam ekranda aç',
+    exitFullscreenTitle: 'Tam ekrandan çık (Esc)',
+    minute1: '1 dakika',
+    minute5: '5 dakika',
+    minute15: '15 dakika',
+    minute30: '30 dakika',
+    hour1: '1 saat',
+    hour4: '4 saat',
+    day1: '1 gün',
+    week1: '1 hafta',
+    month1: '1 ay',
+    hours24: '24 saat',
+    days7: '7 gün',
+    days30: '30 gün',
+    days90: '90 gün'
   }
 }
 
 function App({ user, onLoginClick, onLogout }) {
   const [coins, setCoins] = useState([])
+  const [isPremium, setIsPremium] = useState(false)
+  const [subscriptionChecking, setSubscriptionChecking] = useState(true)
 
   const [currency, setCurrency] = useState(() => {
     const savedCurrency = localStorage.getItem('coinpilot-currency')
@@ -181,7 +352,64 @@ function App({ user, onLoginClick, onLogout }) {
   const t = (key) => translate(language, key)
   const marketUi = MARKET_UI_TRANSLATIONS[language] || MARKET_UI_TRANSLATIONS.en
 
-  // Полноэкранный режим графика и выход клавишей Escape
+  // Проверка Premium-подписки через Supabase.
+  // Если пользователь не вошёл или подписка не активна,
+  // приложение оставляет доступ Free.
+  useEffect(() => {
+    let cancelled = false
+
+    const checkSubscription = async () => {
+      if (!user?.id) {
+        setIsPremium(false)
+        setSubscriptionChecking(false)
+        return
+      }
+
+      setSubscriptionChecking(true)
+
+      try {
+        const { data, error } = await supabase
+          .from('subscriptions')
+          .select('plan, status')
+          .eq('user_id', user.id)
+          .maybeSingle()
+
+        if (error) throw error
+
+        if (!cancelled) {
+          setIsPremium(
+            data?.plan === 'premium' &&
+            data?.status === 'active'
+          )
+        }
+      } catch (err) {
+        console.error('Premium subscription check:', err)
+
+        if (!cancelled) {
+          setIsPremium(false)
+        }
+      } finally {
+        if (!cancelled) {
+          setSubscriptionChecking(false)
+        }
+      }
+    }
+
+    checkSubscription()
+
+    const handleFocus = () => {
+      checkSubscription()
+    }
+
+    window.addEventListener('focus', handleFocus)
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('focus', handleFocus)
+    }
+  }, [user?.id])
+
+  // Полноэкранный режим графика и выход клавишей Escape.
   useEffect(() => {
     if (!chartFullscreen) return
 
@@ -386,6 +614,200 @@ function App({ user, onLoginClick, onLogout }) {
     return () => clearInterval(interval)
   }, [currency])
 
+  // Live spot prices from Binance WebSocket.
+  // Updates market prices approximately once per second.
+  // CoinGecko remains the fallback for unavailable trading pairs.
+  useEffect(() => {
+    if (coins.length === 0) return
+
+    let socket = null
+    let reconnectTimer = null
+    let stopped = false
+    let reconnectAttempts = 0
+
+    const latestTickerPrices = new Map()
+    const symbolCounts = new Map()
+
+    coins.forEach((coin) => {
+      const symbol = String(coin.symbol || '').toUpperCase()
+
+      if (symbol) {
+        symbolCounts.set(
+          symbol,
+          (symbolCounts.get(symbol) || 0) + 1
+        )
+      }
+    })
+
+    const symbolToCoinId = new Map()
+
+    coins.forEach((coin) => {
+      const symbol = String(coin.symbol || '').toUpperCase()
+
+      if (symbol && symbolCounts.get(symbol) === 1) {
+        symbolToCoinId.set(`${symbol}USDT`, coin.id)
+      }
+    })
+
+    const bitcoinSnapshot = coins.find(
+      (coin) => coin.id === 'bitcoin'
+    )
+
+    const scheduleReconnect = () => {
+      if (stopped || reconnectTimer) return
+
+      reconnectAttempts += 1
+
+      const delay = Math.min(
+        30000,
+        1000 * (2 ** Math.min(reconnectAttempts - 1, 5))
+      )
+
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = null
+        connect()
+      }, delay)
+    }
+
+    const connect = () => {
+      if (stopped) return
+
+      try {
+        const currentSocket = new WebSocket(
+          'wss://data-stream.binance.vision/ws/!miniTicker@arr'
+        )
+
+        socket = currentSocket
+
+        currentSocket.onopen = () => {
+          if (stopped) {
+            currentSocket.close()
+            return
+          }
+
+          reconnectAttempts = 0
+        }
+
+        currentSocket.onmessage = (event) => {
+          if (stopped || socket !== currentSocket) return
+
+          try {
+            const tickers = JSON.parse(event.data)
+
+            if (!Array.isArray(tickers)) return
+
+            tickers.forEach((ticker) => {
+              const price = Number(ticker?.c)
+
+              if (
+                ticker?.s &&
+                Number.isFinite(price) &&
+                price > 0
+              ) {
+                latestTickerPrices.set(ticker.s, price)
+              }
+            })
+
+            const btcUsdt = latestTickerPrices.get('BTCUSDT')
+
+            const exchangeCurrencyRate =
+              currency.toLowerCase() === 'usd'
+                ? 1
+                : latestTickerPrices.get(
+                    `${currency.toUpperCase()}USDT`
+                  )
+
+            const fallbackCurrencyRate =
+              btcUsdt && bitcoinSnapshot?.current_price > 0
+                ? btcUsdt / bitcoinSnapshot.current_price
+                : null
+
+            const usdtPerCurrencyUnit =
+              exchangeCurrencyRate || fallbackCurrencyRate
+
+            if (
+              !usdtPerCurrencyUnit ||
+              !Number.isFinite(usdtPerCurrencyUnit) ||
+              usdtPerCurrencyUnit <= 0
+            ) {
+              return
+            }
+
+            const livePrices = new Map()
+
+            latestTickerPrices.forEach((usdtPrice, pair) => {
+              const coinId = symbolToCoinId.get(pair)
+
+              if (
+                coinId &&
+                Number.isFinite(usdtPrice) &&
+                usdtPrice > 0
+              ) {
+                livePrices.set(
+                  coinId,
+                  usdtPrice / usdtPerCurrencyUnit
+                )
+              }
+            })
+
+            if (livePrices.size > 0) {
+              setCoins((currentCoins) =>
+                currentCoins.map((coin) => {
+                  const livePrice = livePrices.get(coin.id)
+
+                  if (livePrice == null) return coin
+
+                  return {
+                    ...coin,
+                    current_price: livePrice
+                  }
+                })
+              )
+            }
+          } catch (err) {
+            console.error('Live market price update:', err)
+          }
+        }
+
+        currentSocket.onerror = () => {
+          currentSocket.close()
+        }
+
+        currentSocket.onclose = () => {
+          if (socket === currentSocket) {
+            socket = null
+          }
+
+          if (!stopped) {
+            scheduleReconnect()
+          }
+        }
+      } catch (err) {
+        console.error('Binance WebSocket:', err)
+        scheduleReconnect()
+      }
+    }
+
+    connect()
+
+    return () => {
+      stopped = true
+
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer)
+        reconnectTimer = null
+      }
+
+      if (socket) {
+        socket.onclose = null
+        socket.onerror = null
+        socket.onmessage = null
+        socket.close()
+        socket = null
+      }
+    }
+  }, [coins.length, currency])
+
   const filteredCoins = coins.filter((coin) => {
     const query = search.toLowerCase()
 
@@ -470,19 +892,34 @@ function App({ user, onLoginClick, onLogout }) {
   return (
     <div className="app">
       <aside className={mobileMenuOpen ? 'sidebar sidebar-open' : 'sidebar'}>
-        <button className="brand" onClick={() => navigateTo('market')} aria-label="CoinPilot home">
+        <button
+          className="brand"
+          onClick={() => navigateTo('market')}
+          aria-label="CoinPilot home"
+        >
           <span className="brand-mark">₿</span>
-          <span className="brand-name">Coin<span>Pilot</span><small>CRYPTO INTELLIGENCE</small></span>
+          <span className="brand-name">
+            Coin<span>Pilot</span>
+            <small>CRYPTO INTELLIGENCE</small>
+          </span>
         </button>
 
         <div className="sidebar-caption">WORKSPACE</div>
+
         <nav className="main-nav" aria-label="Main navigation">
           {navigationItems.map(([page, label]) => {
             const icons = {
-              market: '◈', portfolio: '▦', watchlist: '☆', alerts: '◉',
-              news: '▤', intelligence: '✧', academy: '⌘',
-              subscription: '♛', settings: '⚙'
+              market: '◈',
+              portfolio: '▦',
+              watchlist: '☆',
+              alerts: '◉',
+              news: '▤',
+              intelligence: '✧',
+              academy: '⌘',
+              subscription: '♛',
+              settings: '⚙'
             }
+
             return (
               <a
                 key={page}
@@ -493,17 +930,25 @@ function App({ user, onLoginClick, onLogout }) {
                   navigateTo(page)
                 }}
               >
-                <span className="nav-icon" aria-hidden="true">{icons[page]}</span>
+                <span className="nav-icon" aria-hidden="true">
+                  {icons[page]}
+                </span>
                 <span>{t(label)}</span>
-                {page === 'subscription' && <span className="nav-premium">PRO</span>}
+                {page === 'subscription' && (
+                  <span className="nav-premium">PRO</span>
+                )}
               </a>
             )
           })}
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-status"><span className="status-dot" /> LIVE MARKET DATA</div>
-          <div className="sidebar-version">COINPILOT TERMINAL · 2026</div>
+          <div className="sidebar-status">
+            <span className="status-dot" /> LIVE MARKET DATA
+          </div>
+          <div className="sidebar-version">
+            COINPILOT TERMINAL · 2026
+          </div>
         </div>
       </aside>
 
@@ -517,10 +962,22 @@ function App({ user, onLoginClick, onLogout }) {
           >
             {mobileMenuOpen ? '✕' : '☰'}
           </button>
+
           <div className="topbar-context">
-            <span className="topbar-eyebrow">COINPILOT / {activePage.toUpperCase()}</span>
-            <strong>{activePage === 'market' ? t('marketTitle') : t(navigationItems.find(([page]) => page === activePage)?.[1] || 'market')}</strong>
+            <span className="topbar-eyebrow">
+              COINPILOT / {activePage.toUpperCase()}
+            </span>
+            <strong>
+              {activePage === 'market'
+                ? t('marketTitle')
+                : t(
+                    navigationItems.find(
+                      ([page]) => page === activePage
+                    )?.[1] || 'market'
+                  )}
+            </strong>
           </div>
+
           <div className="topbar-actions">
             <div className="market-live">
               <span className="status-dot" /> MARKET LIVE
@@ -577,403 +1034,538 @@ function App({ user, onLoginClick, onLogout }) {
             )}
           </div>
         </header>
+
         <div className="workspace-content">
+          {activePage === 'market' ? (
+            <main className="market-page" id="market">
+              <BitcoinHero
+                bitcoin={bitcoin}
+                money={money}
+                labels={marketUi}
+                locale={locale}
+              />
 
-      {activePage === 'market' ? (
-        <main className="market-page" id="market">
-          <BitcoinHero bitcoin={bitcoin} money={money} labels={marketUi} locale={locale} />
-
-          {globalData && (
-            <div className="global-stats">
-              <div className="global-stat-card">
-                <span>{t('globalMarketCap')}</span>
-                <strong>
-                  {compactMoney(globalData.total_market_cap?.[currency])}
-                </strong>
-              </div>
-
-              <div className="global-stat-card">
-                <span>{t('globalVolume')}</span>
-                <strong>
-                  {compactMoney(globalData.total_volume?.[currency])}
-                </strong>
-              </div>
-
-              <div className="global-stat-card">
-                <span>{t('btcDominance')}</span>
-                <strong>
-                  {globalData.market_cap_percentage?.btc == null ? '—' : new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(globalData.market_cap_percentage.btc) + '%'}
-                </strong>
-              </div>
-            </div>
-          )}
-
-          <div className="market-summary">
-            <div>
-              <span>{t('coinsLoaded')}</span>
-              <strong>{coins.length || '—'}</strong>
-            </div>
-
-            <div>
-              <span>{t('dataSource')}</span>
-              <strong>CoinGecko</strong>
-            </div>
-
-            <div>
-              <span>{t('lastUpdate')}</span>
-              <strong>
-                {lastUpdated
-                  ? lastUpdated.toLocaleTimeString(locale)
-                  : '—'}
-              </strong>
-            </div>
-          </div>
-
-          <div
-            className={
-              chartFullscreen
-                ? 'chart-section chart-section-fullscreen'
-                : 'chart-section'
-            }
-          >
-            {selectedChartCoin && (
-              <div className="coin-overview">
-                <div>
-                  <span className="overview-label">
-                    {t('selectedCoin')}
-                  </span>
-
-                  <h2>
-                    {selectedChartCoin.name} (
-                    {selectedChartCoin.symbol.toUpperCase()})
-                  </h2>
-                </div>
-
-                <div>
-                  <span className="overview-label">
-                    {t('currentPrice')}
-                  </span>
-
-                  <strong className="overview-price">
-                    {money(selectedChartCoin.current_price)}
-                  </strong>
-                </div>
-
-                <div>
-                  <span className="overview-label">
-                    {t('periodChange')}
-                  </span>
-
-                  <strong
-                    className={
-                      chartChange == null
-                        ? ''
-                        : chartChange >= 0
-                          ? 'positive'
-                          : 'negative'
-                    }
-                  >
-                    {chartChange == null
-                      ? '—'
-                      : new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(chartChange) + '%'}
-                  </strong>
-                </div>
-              </div>
-            )}
-
-            <div className="chart-heading">
-              <h2>{t('chartTitle')}</h2>
-
-              <div className="chart-controls">
-                <select
-                  value={chartCoin}
-                  onChange={(event) => setChartCoin(event.target.value)}
-                  aria-label="Select cryptocurrency for chart"
-                  disabled={coins.length === 0}
-                >
-                  {coins.map((coin) => (
-                    <option key={coin.id} value={coin.id}>
-                      {coin.name} ({coin.symbol.toUpperCase()})
-                    </option>
-                  ))}
-                </select>
-
-                <div className="chart-mode-switch">
-                  <button
-                    type="button"
-                    className={
-                      chartType === 'line'
-                        ? 'chart-mode-button active'
-                        : 'chart-mode-button'
-                    }
-                    onClick={() => setChartType('line')}
-                  >
-                    {marketUi.line}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={
-                      chartType === 'candles'
-                        ? 'chart-mode-button active'
-                        : 'chart-mode-button'
-                    }
-                    onClick={() => setChartType('candles')}
-                  >
-                    {marketUi.candles}
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className="chart-fullscreen-button"
-                  onClick={() => setChartFullscreen((current) => !current)}
-                  aria-label={
-                    chartFullscreen
-                      ? marketUi.exitFullscreenAria
-                      : marketUi.openFullscreenAria
-                  }
-                  title={
-                    chartFullscreen
-                      ? marketUi.exitFullscreenTitle
-                      : marketUi.openFullscreenTitle
-                  }
-                >
-                  {chartFullscreen ? `✕ ${marketUi.exit}` : `⛶ ${marketUi.fullscreen}`}
-                </button>
-
-                {chartType === 'line' ? (
-                  <select
-                    value={chartDays}
-                    onChange={(event) => setChartDays(event.target.value)}
-                  >
-                    <option value="1">{marketUi.hours24}</option>
-                    <option value="7">{marketUi.days7}</option>
-                    <option value="30">{marketUi.days30}</option>
-                    <option value="90">{marketUi.days90}</option>
-                  </select>
-                ) : (
-                  <select
-                    value={chartInterval}
-                    onChange={(event) => setChartInterval(event.target.value)}
-                  >
-                    <option value="1m">{marketUi.minute1}</option>
-                    <option value="5m">{marketUi.minute5}</option>
-                    <option value="15m">{marketUi.minute15}</option>
-                    <option value="30m">{marketUi.minute30}</option>
-                    <option value="1h">{marketUi.hour1}</option>
-                    <option value="4h">{marketUi.hour4}</option>
-                    <option value="1d">{marketUi.day1}</option>
-                    <option value="1w">{marketUi.week1}</option>
-                    <option value="1M">{marketUi.month1}</option>
-                  </select>
-                )}
-              </div>
-            </div>
-
-            {chartType === 'line' ? (
-              <>
-                {chartLoading && <p>{t('loading')}</p>}
-
-                {chartError && (
-                  <p className="error-message">{chartError}</p>
-                )}
-
-                {!chartLoading && !chartError && chartData.length > 0 && (
-                  <div
-                    className="chart-plot-area"
-                    style={{
-                      height: chartFullscreen
-                        ? 'calc(100dvh - 300px)'
-                        : '320px'
-                    }}
-                  >
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={chartData}>
-                        <CartesianGrid
-                          stroke="#263a2e"
-                          strokeDasharray="3 3"
-                        />
-
-                        <XAxis dataKey="time" hide />
-
-                        <YAxis
-                          stroke="#9ca3af"
-                          domain={['auto', 'auto']}
-                          tickFormatter={(value) => money(value)}
-                        />
-
-                        <Tooltip
-                          formatter={(value) => money(value)}
-                          contentStyle={{
-                            background: '#111a15',
-                            border: '1px solid #263a2e',
-                            borderRadius: '8px'
-                          }}
-                        />
-
-                        <Line
-                          type="monotone"
-                          dataKey="price"
-                          stroke="#22c55e"
-                          strokeWidth={2}
-                          dot={false}
-                        />
-                      </LineChart>
-                    </ResponsiveContainer>
+              {globalData && (
+                <div className="global-stats">
+                  <div className="global-stat-card">
+                    <span>{t('globalMarketCap')}</span>
+                    <strong>
+                      {compactMoney(globalData.total_market_cap?.[currency])}
+                    </strong>
                   </div>
-                )}
-              </>
-            ) : (
-              <CandlestickChart
-                coin={chartCoin}
-                symbol={selectedChartCoin?.symbol}
-                currency={currency}
-                interval={chartInterval}
-              />
-            )}
-          </div>
 
-          <div className="market-table">
-            <div className="table-heading">
-              <h2>{t('allCoins')}</h2>
+                  <div className="global-stat-card">
+                    <span>{t('globalVolume')}</span>
+                    <strong>
+                      {compactMoney(globalData.total_volume?.[currency])}
+                    </strong>
+                  </div>
 
-              <input
-                type="text"
-                placeholder={t('search')}
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-              />
+                  <div className="global-stat-card">
+                    <span>{t('btcDominance')}</span>
+                    <strong>
+                      {globalData.market_cap_percentage?.btc == null
+                        ? '—'
+                        : new Intl.NumberFormat(locale, {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                          }).format(globalData.market_cap_percentage.btc) + '%'}
+                    </strong>
+                  </div>
+                </div>
+              )}
 
-              <select
-                value={sortBy}
-                onChange={(event) => setSortBy(event.target.value)}
+              <div className="market-summary">
+                <div>
+                  <span>{t('coinsLoaded')}</span>
+                  <strong>{coins.length || '—'}</strong>
+                </div>
+
+                <div>
+                  <span>{t('dataSource')}</span>
+                  <strong>CoinGecko</strong>
+                </div>
+
+                <div>
+                  <span>{t('lastUpdate')}</span>
+                  <strong>
+                    {lastUpdated
+                      ? lastUpdated.toLocaleTimeString(locale)
+                      : '—'}
+                  </strong>
+                </div>
+              </div>
+
+              <div
+                className={
+                  chartFullscreen
+                    ? 'chart-section chart-section-fullscreen'
+                    : 'chart-section'
+                }
               >
-                <option value="market_cap_desc">{t('marketCap')}</option>
-                <option value="price">{t('price')}</option>
-                <option value="volume">{t('volume24h')}</option>
-                <option value="change">{t('topGainers')}</option>
-                <option value="change_asc">{t('topLosers')}</option>
-              </select>
-            </div>
+                {selectedChartCoin && (
+                  <div className="coin-overview">
+                    <div>
+                      <span className="overview-label">
+                        {t('selectedCoin')}
+                      </span>
+                      <h2>
+                        {selectedChartCoin.name} (
+                        {selectedChartCoin.symbol.toUpperCase()})
+                      </h2>
+                    </div>
 
-            {loading && (
-              <p className="status-message">
-                {t('loading')}
-              </p>
-            )}
+                    <div>
+                      <span className="overview-label">
+                        {t('currentPrice')}
+                      </span>
+                      <strong className="overview-price">
+                        {money(selectedChartCoin.current_price)}
+                      </strong>
+                    </div>
 
-            {error && (
-              <p className="error-message">{error}</p>
-            )}
-
-            {!loading && !error && (
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>{t('allCoins')}</th>
-                      <th>{t('price')}</th>
-                      <th>{t('change24h')}</th>
-                      <th>{t('marketCap')}</th>
-                      <th>{t('volume24h')}</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {sortedCoins.map((coin) => (
-                      <tr key={coin.id}>
-                        <td>{coin.market_cap_rank}</td>
-
-                        <td>
-                          <div className="coin-name">
-                            <img src={coin.image} alt={coin.name} />
-
-                            <div>
-                              <strong>{coin.name}</strong>
-                              <span>{coin.symbol.toUpperCase()}</span>
-                            </div>
-                          </div>
-                        </td>
-
-                        <td>{money(coin.current_price)}</td>
-
-                        <td
-                          className={
-                            coin.price_change_percentage_24h >= 0
+                    <div>
+                      <span className="overview-label">
+                        {t('periodChange')}
+                      </span>
+                      <strong
+                        className={
+                          chartChange == null
+                            ? ''
+                            : chartChange >= 0
                               ? 'positive'
                               : 'negative'
-                          }
+                        }
+                      >
+                        {chartChange == null
+                          ? '—'
+                          : new Intl.NumberFormat(locale, {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2
+                            }).format(chartChange) + '%'}
+                      </strong>
+                    </div>
+                  </div>
+                )}
+
+                <div className="chart-heading">
+                  <h2>{t('chartTitle')}</h2>
+
+                  <div className="chart-controls">
+                    <select
+                      value={chartCoin}
+                      onChange={(event) => setChartCoin(event.target.value)}
+                      aria-label="Select cryptocurrency for chart"
+                      disabled={coins.length === 0}
+                    >
+                      {coins.map((coin) => (
+                        <option key={coin.id} value={coin.id}>
+                          {coin.name} ({coin.symbol.toUpperCase()})
+                        </option>
+                      ))}
+                    </select>
+
+                    <div className="chart-mode-switch">
+                      <button
+                        type="button"
+                        className={
+                          chartType === 'line'
+                            ? 'chart-mode-button active'
+                            : 'chart-mode-button'
+                        }
+                        onClick={() => setChartType('line')}
+                      >
+                        {marketUi.line}
+                      </button>
+
+                      <button
+                        type="button"
+                        className={
+                          chartType === 'candles'
+                            ? 'chart-mode-button active'
+                            : 'chart-mode-button'
+                        }
+                        onClick={() => setChartType('candles')}
+                        title={
+                          isPremium && !subscriptionChecking
+                            ? marketUi.candles
+                            : language === 'ru'
+                              ? 'Свечной график доступен в Premium'
+                              : language === 'de'
+                                ? 'Kerzendiagramm ist in Premium verfügbar'
+                                : 'Candlestick chart is available in Premium'
+                        }
+                      >
+                        {marketUi.candles}
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="chart-fullscreen-button"
+                      onClick={() =>
+                        setChartFullscreen((current) => !current)
+                      }
+                      aria-label={
+                        chartFullscreen
+                          ? marketUi.exitFullscreenAria
+                          : marketUi.openFullscreenAria
+                      }
+                      title={
+                        chartFullscreen
+                          ? marketUi.exitFullscreenTitle
+                          : marketUi.openFullscreenTitle
+                      }
+                    >
+                      {chartFullscreen
+                        ? `✕ ${marketUi.exit}`
+                        : `⛶ ${marketUi.fullscreen}`}
+                    </button>
+
+                    {chartType === 'line' ? (
+                      <select
+                        value={chartDays}
+                        onChange={(event) => setChartDays(event.target.value)}
+                      >
+                        <option value="1">{marketUi.hours24}</option>
+                        <option value="7">{marketUi.days7}</option>
+                        <option value="30">{marketUi.days30}</option>
+                        <option value="90">{marketUi.days90}</option>
+                      </select>
+                    ) : (
+                      <select
+                        value={chartInterval}
+                        disabled={!isPremium || subscriptionChecking}
+                        onChange={(event) =>
+                          setChartInterval(event.target.value)
+                        }
+                      >
+                        <option value="1m">{marketUi.minute1}</option>
+                        <option value="5m">{marketUi.minute5}</option>
+                        <option value="15m">{marketUi.minute15}</option>
+                        <option value="30m">{marketUi.minute30}</option>
+                        <option value="1h">{marketUi.hour1}</option>
+                        <option value="4h">{marketUi.hour4}</option>
+                        <option value="1d">{marketUi.day1}</option>
+                        <option value="1w">{marketUi.week1}</option>
+                        <option value="1M">{marketUi.month1}</option>
+                      </select>
+                    )}
+                  </div>
+                </div>
+
+                {chartType === 'line' ? (
+                  <>
+                    {chartLoading && <p>{t('loading')}</p>}
+
+                    {chartError && (
+                      <p className="error-message">{chartError}</p>
+                    )}
+
+                    {!chartLoading &&
+                      !chartError &&
+                      chartData.length > 0 && (
+                        <div
+                          className="chart-plot-area"
+                          style={{
+                            height: chartFullscreen
+                              ? 'calc(100dvh - 300px)'
+                              : '320px'
+                          }}
                         >
-                          {coin.price_change_percentage_24h == null
-                            ? '—'
-                            : new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(coin.price_change_percentage_24h) + '%'}
-                        </td>
+                          <ResponsiveContainer width="100%" height="100%">
+                            <LineChart data={chartData}>
+                              <CartesianGrid
+                                stroke="#263a2e"
+                                strokeDasharray="3 3"
+                              />
 
-                        <td>{compactMoney(coin.market_cap)}</td>
-                        <td>{compactMoney(coin.total_volume)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                              <XAxis dataKey="time" hide />
 
-                {filteredCoins.length === 0 && (
-                  <p className="status-message">
-                    {t('noCoins')}
-                  </p>
+                              <YAxis
+                                stroke="#9ca3af"
+                                domain={['auto', 'auto']}
+                                tickFormatter={(value) => money(value)}
+                              />
+
+                              <Tooltip
+                                formatter={(value) => money(value)}
+                                contentStyle={{
+                                  background: '#111a15',
+                                  border: '1px solid #263a2e',
+                                  borderRadius: '8px'
+                                }}
+                              />
+
+                              <Line
+                                type="monotone"
+                                dataKey="price"
+                                stroke="#22c55e"
+                                strokeWidth={2}
+                                dot={false}
+                              />
+                            </LineChart>
+                          </ResponsiveContainer>
+                        </div>
+                      )}
+                  </>
+                ) : isPremium && !subscriptionChecking ? (
+                  <CandlestickChart
+                    coin={chartCoin}
+                    symbol={selectedChartCoin?.symbol}
+                    currency={currency}
+                    interval={chartInterval}
+                  />
+                ) : (
+                  <div
+                    className="premium-chart-gate"
+                    style={{
+                      minHeight: '320px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '14px',
+                      padding: '28px',
+                      textAlign: 'center',
+                      background: 'rgba(0, 245, 138, 0.035)',
+                      border: '1px solid rgba(0, 245, 138, 0.18)',
+                      borderRadius: '14px'
+                    }}
+                  >
+                    <div style={{ fontSize: '32px' }}>🔒</div>
+
+                    <h3 style={{ margin: 0 }}>
+                      {subscriptionChecking
+                        ? language === 'ru'
+                          ? 'Проверяем подписку…'
+                          : language === 'de'
+                            ? 'Abonnement wird überprüft…'
+                            : 'Checking subscription…'
+                        : language === 'ru'
+                          ? 'Свечной график — Premium'
+                          : language === 'de'
+                            ? 'Kerzendiagramm — Premium'
+                            : language === 'uk'
+                              ? 'Свічковий графік — Premium'
+                              : language === 'es'
+                                ? 'Gráfico de velas — Premium'
+                                : language === 'fr'
+                                  ? 'Graphique en chandeliers — Premium'
+                                  : language === 'pt'
+                                    ? 'Gráfico de velas — Premium'
+                                    : language === 'tr'
+                                      ? 'Mum grafiği — Premium'
+                                      : 'Candlestick chart — Premium'}
+                    </h3>
+
+                    <p
+                      style={{
+                        maxWidth: '560px',
+                        margin: 0,
+                        color: '#aab8af'
+                      }}
+                    >
+                      {language === 'ru'
+                        ? 'Откройте свечные графики, интервалы от 1 минуты до 1 месяца и расширенные технические индикаторы с Premium.'
+                        : language === 'de'
+                          ? 'Nutzen Sie Kerzencharts, Intervalle von 1 Minute bis 1 Monat und erweiterte technische Indikatoren mit Premium.'
+                          : language === 'uk'
+                            ? 'Отримайте свічкові графіки, інтервали від 1 хвилини до 1 місяця та розширені технічні індикатори з Premium.'
+                            : language === 'es'
+                              ? 'Desbloquea gráficos de velas, intervalos de 1 minuto a 1 mes e indicadores técnicos avanzados con Premium.'
+                              : language === 'fr'
+                                ? 'Débloquez les graphiques en chandeliers, les intervalles de 1 minute à 1 mois et les indicateurs techniques avancés avec Premium.'
+                                : language === 'pt'
+                                  ? 'Desbloqueie gráficos de velas, intervalos de 1 minuto a 1 mês e indicadores técnicos avançados com Premium.'
+                                  : language === 'tr'
+                                    ? 'Premium ile mum grafiklerinin, 1 dakikadan 1 aya kadar zaman aralıklarının ve gelişmiş teknik göstergelerin kilidini açın.'
+                                    : 'Unlock candlesticks, intervals from 1 minute to 1 month and advanced technical indicators with Premium.'}
+                    </p>
+
+                    {!subscriptionChecking && (
+                      <button
+                        type="button"
+                        className="login-button"
+                        onClick={() => navigateTo('subscription')}
+                      >
+                        {language === 'ru'
+                          ? 'Открыть Premium'
+                          : language === 'de'
+                            ? 'Premium freischalten'
+                            : language === 'uk'
+                              ? 'Відкрити Premium'
+                              : language === 'es'
+                                ? 'Activar Premium'
+                                : language === 'fr'
+                                  ? 'Débloquer Premium'
+                                  : language === 'pt'
+                                    ? 'Ativar Premium'
+                                    : language === 'tr'
+                                      ? "Premium'a geç"
+                                      : 'Unlock Premium'}
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        </main>
-      ) : activePage === 'portfolio' ? (
-        <Portfolio
-          user={user}
-          coins={coins}
-          currency={currency}
-          language={language}
-        />
-      ) : activePage === 'watchlist' ? (
-        <Watchlist
-          user={user}
-          coins={coins}
-          currency={currency}
-          language={language}
-        />
-      ) : activePage === 'alerts' ? (
-        <Alerts
-          coins={coins}
-          currency={currency}
-          language={language}
-        />
-      ) : activePage === 'news' ? (
-        <News language={language} />
-      ) : activePage === 'intelligence' ? (
-        <Intelligence
-          coins={coins}
-          currency={currency}
-          language={language}
-        />
-      ) : activePage === 'academy' ? (
-        <Academy language={language} />
-      ) : activePage === 'settings' ? (
-        <Settings
-          user={user}
-          onLogout={onLogout}
-          language={language}
-        />
-      ) : (
-        <Subscription
-          user={user}
-          onLoginClick={onLoginClick}
-          language={language}
-        />
-      )}
 
-      <footer>
-        © 2026 CoinPilot. {t('footer')}
-      </footer>
+              <div className="market-table">
+                {chartType === 'candles' &&
+                  selectedChartCoin &&
+                  isPremium &&
+                  !subscriptionChecking && (
+                    <MarketIndicators
+                      coin={selectedChartCoin}
+                      currency={currency}
+                      language={language}
+                    />
+                  )}
+
+                <div className="table-heading">
+                  <h2>{t('allCoins')}</h2>
+
+                  <input
+                    type="text"
+                    placeholder={t('search')}
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                  />
+
+                  <select
+                    value={sortBy}
+                    onChange={(event) => setSortBy(event.target.value)}
+                  >
+                    <option value="market_cap_desc">{t('marketCap')}</option>
+                    <option value="price">{t('price')}</option>
+                    <option value="volume">{t('volume24h')}</option>
+                    <option value="change">{t('topGainers')}</option>
+                    <option value="change_asc">{t('topLosers')}</option>
+                  </select>
+                </div>
+
+                {loading && (
+                  <p className="status-message">{t('loading')}</p>
+                )}
+
+                {error && (
+                  <p className="error-message">{error}</p>
+                )}
+
+                {!loading && !error && (
+                  <div className="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>{t('allCoins')}</th>
+                          <th>{t('price')}</th>
+                          <th>{t('change24h')}</th>
+                          <th>{t('marketCap')}</th>
+                          <th>{t('volume24h')}</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {sortedCoins.map((coin) => (
+                          <tr key={coin.id}>
+                            <td>{coin.market_cap_rank}</td>
+
+                            <td>
+                              <div className="coin-name">
+                                <img src={coin.image} alt={coin.name} />
+
+                                <div>
+                                  <strong>{coin.name}</strong>
+                                  <span>{coin.symbol.toUpperCase()}</span>
+                                </div>
+                              </div>
+                            </td>
+
+                            <td>{money(coin.current_price)}</td>
+
+                            <td
+                              className={
+                                coin.price_change_percentage_24h >= 0
+                                  ? 'positive'
+                                  : 'negative'
+                              }
+                            >
+                              {coin.price_change_percentage_24h == null
+                                ? '—'
+                                : new Intl.NumberFormat(locale, {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                  }).format(
+                                    coin.price_change_percentage_24h
+                                  ) + '%'}
+                            </td>
+
+                            <td>{compactMoney(coin.market_cap)}</td>
+                            <td>{compactMoney(coin.total_volume)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+
+                    {filteredCoins.length === 0 && (
+                      <p className="status-message">{t('noCoins')}</p>
+                    )}
+                  </div>
+                )}
+              </div>
+            </main>
+          ) : activePage === 'portfolio' ? (
+            <Portfolio
+              user={user}
+              coins={coins}
+              currency={currency}
+              language={language}
+            />
+          ) : activePage === 'watchlist' ? (
+            <Watchlist
+              user={user}
+              coins={coins}
+              currency={currency}
+              language={language}
+            />
+          ) : activePage === 'alerts' ? (
+            <Alerts
+              user={user}
+              coins={coins}
+              currency={currency}
+              language={language}
+            />
+          ) : activePage === 'news' ? (
+            <News language={language} />
+          ) : activePage === 'intelligence' ? (
+            <Intelligence
+              coins={coins}
+              currency={currency}
+              language={language}
+              isPremium={isPremium}
+              subscriptionChecking={subscriptionChecking}
+              onNavigate={navigateTo}
+            />
+          ) : activePage === 'academy' ? (
+            <Academy language={language} />
+          ) : activePage === 'settings' ? (
+            <Settings
+              user={user}
+              onLogout={onLogout}
+              language={language}
+            />
+          ) : (
+            <Subscription
+              user={user}
+              onLoginClick={onLoginClick}
+              language={language}
+            />
+          )}
+
+          <footer>
+            © 2026 CoinPilot. {t('footer')}
+          </footer>
         </div>
       </div>
     </div>

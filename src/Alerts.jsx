@@ -1,5 +1,5 @@
-
 import { useEffect, useRef, useState } from 'react'
+import { supabase } from './lib/supabase'
 import './Alerts.css'
 
 const alertTranslations = {
@@ -8,7 +8,7 @@ const alertTranslations = {
     title: 'Ценовые уведомления',
     subtitle: 'Создавай условия для отслеживания цены криптовалют.',
     newAlert: 'Новое уведомление',
-    enabled: 'Уведомления браузера включены.',
+    enabled: 'Push-уведомления браузера подключены.',
     denied: 'Уведомления заблокированы в настройках браузера.',
     unsupported: 'Этот браузер не поддерживает уведомления.',
     enable: 'Включить уведомления браузера',
@@ -32,16 +32,20 @@ const alertTranslations = {
     remove: 'Удалить',
     chooseCoin: 'Выбери криптовалюту.',
     invalidPrice: 'Введи корректную целевую цену.',
-    disclaimer: 'Уведомления проверяются по последним загруженным данным CoinGecko. Проверка происходит при обновлении данных рынка. Это не торговый сигнал и не гарантия цены.',
+    disclaimer: 'Уведомления проверяются сервером по последним данным CoinGecko. Это не торговый сигнал и не гарантия цены.',
     notificationBody: 'Цена достигла',
-    count: 'уведомлений'
+    count: 'уведомлений',
+    pushError: 'Не удалось подключить Push-уведомления.',
+    saveError: 'Не удалось сохранить уведомление.',
+    loadError: 'Не удалось загрузить уведомления.',
+    removeError: 'Не удалось удалить уведомление.'
   },
   en: {
     label: 'COINPILOT TOOLS',
     title: 'Price alerts',
     subtitle: 'Create conditions to track cryptocurrency prices.',
     newAlert: 'New alert',
-    enabled: 'Browser notifications are enabled.',
+    enabled: 'Browser push notifications are connected.',
     denied: 'Notifications are blocked in your browser settings.',
     unsupported: 'This browser does not support notifications.',
     enable: 'Enable browser notifications',
@@ -65,16 +69,20 @@ const alertTranslations = {
     remove: 'Remove',
     chooseCoin: 'Choose a cryptocurrency.',
     invalidPrice: 'Enter a valid target price.',
-    disclaimer: 'Alerts are checked against the latest CoinGecko data. Checks happen when market data is refreshed. This is not a trading signal or a price guarantee.',
+    disclaimer: 'Alerts are checked by the server using the latest CoinGecko data. This is not a trading signal or a price guarantee.',
     notificationBody: 'Price reached',
-    count: 'alerts'
+    count: 'alerts',
+    pushError: 'Could not connect push notifications.',
+    saveError: 'Could not save the alert.',
+    loadError: 'Could not load alerts.',
+    removeError: 'Could not remove the alert.'
   },
   de: {
     label: 'COINPILOT TOOLS',
     title: 'Preisalarme',
     subtitle: 'Erstelle Bedingungen zur Überwachung von Kryptowährungspreisen.',
     newAlert: 'Neuer Alarm',
-    enabled: 'Browser-Benachrichtigungen sind aktiviert.',
+    enabled: 'Browser-Push-Benachrichtigungen sind verbunden.',
     denied: 'Benachrichtigungen sind in den Browsereinstellungen blockiert.',
     unsupported: 'Dieser Browser unterstützt keine Benachrichtigungen.',
     enable: 'Browser-Benachrichtigungen aktivieren',
@@ -98,16 +106,20 @@ const alertTranslations = {
     remove: 'Entfernen',
     chooseCoin: 'Wähle eine Kryptowährung.',
     invalidPrice: 'Gib einen gültigen Zielpreis ein.',
-    disclaimer: 'Alarme werden anhand der zuletzt geladenen CoinGecko-Daten geprüft. Die Prüfung erfolgt bei einer Aktualisierung der Marktdaten. Dies ist kein Handelssignal und keine Preisgarantie.',
+    disclaimer: 'Alarme werden vom Server anhand der neuesten CoinGecko-Daten geprüft. Dies ist kein Handelssignal und keine Preisgarantie.',
     notificationBody: 'Preis erreicht',
-    count: 'Alarme'
+    count: 'Alarme',
+    pushError: 'Push-Benachrichtigungen konnten nicht verbunden werden.',
+    saveError: 'Alarm konnte nicht gespeichert werden.',
+    loadError: 'Alarme konnten nicht geladen werden.',
+    removeError: 'Alarm konnte nicht gelöscht werden.'
   },
   uk: {
     label: 'ІНСТРУМЕНТИ COINPILOT',
     title: 'Цінові сповіщення',
     subtitle: 'Створюй умови для відстеження цін криптовалют.',
     newAlert: 'Нове сповіщення',
-    enabled: 'Сповіщення браузера увімкнені.',
+    enabled: 'Push-сповіщення браузера підключені.',
     denied: 'Сповіщення заблоковані в налаштуваннях браузера.',
     unsupported: 'Цей браузер не підтримує сповіщення.',
     enable: 'Увімкнути сповіщення браузера',
@@ -131,16 +143,20 @@ const alertTranslations = {
     remove: 'Видалити',
     chooseCoin: 'Обери криптовалюту.',
     invalidPrice: 'Введи коректну цільову ціну.',
-    disclaimer: 'Сповіщення перевіряються за останніми завантаженими даними CoinGecko. Перевірка відбувається під час оновлення ринкових даних. Це не торговий сигнал і не гарантія ціни.',
+    disclaimer: 'Сповіщення перевіряються сервером за останніми даними CoinGecko. Це не торговий сигнал і не гарантія ціни.',
     notificationBody: 'Ціна досягла',
-    count: 'сповіщень'
+    count: 'сповіщень',
+    pushError: 'Не вдалося підключити Push-сповіщення.',
+    saveError: 'Не вдалося зберегти сповіщення.',
+    loadError: 'Не вдалося завантажити сповіщення.',
+    removeError: 'Не вдалося видалити сповіщення.'
   },
   es: {
     label: 'HERRAMIENTAS COINPILOT',
     title: 'Alertas de precio',
     subtitle: 'Crea condiciones para seguir los precios de las criptomonedas.',
     newAlert: 'Nueva alerta',
-    enabled: 'Las notificaciones del navegador están activadas.',
+    enabled: 'Las notificaciones push están conectadas.',
     denied: 'Las notificaciones están bloqueadas en el navegador.',
     unsupported: 'Este navegador no admite notificaciones.',
     enable: 'Activar notificaciones del navegador',
@@ -164,16 +180,20 @@ const alertTranslations = {
     remove: 'Eliminar',
     chooseCoin: 'Elige una criptomoneda.',
     invalidPrice: 'Introduce un precio objetivo válido.',
-    disclaimer: 'Las alertas se comprueban con los últimos datos cargados de CoinGecko. La comprobación se realiza cuando se actualizan los datos del mercado. No es una señal de trading ni una garantía de precio.',
+    disclaimer: 'El servidor comprueba las alertas con los últimos datos de CoinGecko. No es una señal de trading ni una garantía de precio.',
     notificationBody: 'El precio ha alcanzado',
-    count: 'alertas'
+    count: 'alertas',
+    pushError: 'No se pudieron conectar las notificaciones push.',
+    saveError: 'No se pudo guardar la alerta.',
+    loadError: 'No se pudieron cargar las alertas.',
+    removeError: 'No se pudo eliminar la alerta.'
   },
   fr: {
     label: 'OUTILS COINPILOT',
     title: 'Alertes de prix',
     subtitle: 'Crée des conditions pour suivre les prix des cryptomonnaies.',
     newAlert: 'Nouvelle alerte',
-    enabled: 'Les notifications du navigateur sont activées.',
+    enabled: 'Les notifications push sont connectées.',
     denied: 'Les notifications sont bloquées dans les paramètres du navigateur.',
     unsupported: 'Ce navigateur ne prend pas en charge les notifications.',
     enable: 'Activer les notifications du navigateur',
@@ -197,16 +217,20 @@ const alertTranslations = {
     remove: 'Supprimer',
     chooseCoin: 'Choisis une cryptomonnaie.',
     invalidPrice: 'Saisis un prix cible valide.',
-    disclaimer: 'Les alertes sont vérifiées à partir des dernières données CoinGecko chargées. La vérification a lieu lors de l’actualisation des données du marché. Il ne s’agit pas d’un signal de trading ni d’une garantie de prix.',
+    disclaimer: 'Le serveur vérifie les alertes avec les dernières données CoinGecko. Il ne s’agit pas d’un signal de trading ni d’une garantie de prix.',
     notificationBody: 'Le prix a atteint',
-    count: 'alertes'
+    count: 'alertes',
+    pushError: 'Impossible de connecter les notifications push.',
+    saveError: 'Impossible d’enregistrer l’alerte.',
+    loadError: 'Impossible de charger les alertes.',
+    removeError: 'Impossible de supprimer l’alerte.'
   },
   pt: {
     label: 'FERRAMENTAS COINPILOT',
     title: 'Alertas de preço',
     subtitle: 'Cria condições para acompanhar os preços das criptomoedas.',
     newAlert: 'Novo alerta',
-    enabled: 'As notificações do navegador estão ativadas.',
+    enabled: 'As notificações push estão conectadas.',
     denied: 'As notificações estão bloqueadas nas definições do navegador.',
     unsupported: 'Este navegador não suporta notificações.',
     enable: 'Ativar notificações do navegador',
@@ -230,16 +254,20 @@ const alertTranslations = {
     remove: 'Remover',
     chooseCoin: 'Escolhe uma criptomoeda.',
     invalidPrice: 'Introduz um preço-alvo válido.',
-    disclaimer: 'Os alertas são verificados com os dados mais recentes carregados do CoinGecko. A verificação ocorre quando os dados do mercado são atualizados. Isto não é um sinal de negociação nem uma garantia de preço.',
+    disclaimer: 'O servidor verifica os alertas com os dados mais recentes do CoinGecko. Isto não é um sinal de negociação nem uma garantia de preço.',
     notificationBody: 'O preço atingiu',
-    count: 'alertas'
+    count: 'alertas',
+    pushError: 'Não foi possível conectar as notificações push.',
+    saveError: 'Não foi possível guardar o alerta.',
+    loadError: 'Não foi possível carregar os alertas.',
+    removeError: 'Não foi possível remover o alerta.'
   },
   tr: {
     label: 'COINPILOT ARAÇLARI',
     title: 'Fiyat Uyarıları',
     subtitle: 'Kripto para fiyatlarını takip etmek için koşullar oluştur.',
     newAlert: 'Yeni uyarı',
-    enabled: 'Tarayıcı bildirimleri etkin.',
+    enabled: 'Push bildirimleri bağlandı.',
     denied: 'Bildirimler tarayıcı ayarlarında engellenmiş.',
     unsupported: 'Bu tarayıcı bildirimleri desteklemiyor.',
     enable: 'Tarayıcı bildirimlerini etkinleştir',
@@ -263,9 +291,13 @@ const alertTranslations = {
     remove: 'Kaldır',
     chooseCoin: 'Bir kripto para seç.',
     invalidPrice: 'Geçerli bir hedef fiyat gir.',
-    disclaimer: 'Uyarılar, yüklenen en son CoinGecko verileriyle kontrol edilir. Kontrol, piyasa verileri güncellendiğinde gerçekleşir. Bu bir işlem sinyali veya fiyat garantisi değildir.',
+    disclaimer: 'Uyarılar sunucu tarafından en son CoinGecko verileriyle kontrol edilir. Bu bir işlem sinyali veya fiyat garantisi değildir.',
     notificationBody: 'Fiyat ulaştı',
-    count: 'uyarı'
+    count: 'uyarı',
+    pushError: 'Push bildirimleri bağlanamadı.',
+    saveError: 'Uyarı kaydedilemedi.',
+    loadError: 'Uyarılar yüklenemedi.',
+    removeError: 'Uyarı silinemedi.'
   }
 }
 
@@ -280,7 +312,35 @@ const locales = {
   tr: 'tr-TR'
 }
 
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4)
+
+  const base64 = (base64String + padding)
+    .replace(/-/g, '+')
+    .replace(/_/g, '/')
+
+  const rawData = window.atob(base64)
+
+  return Uint8Array.from(
+    [...rawData].map((char) => char.charCodeAt(0))
+  )
+}
+
+function mapDatabaseAlert(row) {
+  return {
+    id: row.id,
+    coinId: row.coin_id,
+    coinName: row.coin_name,
+    symbol: row.symbol,
+    targetPrice: Number(row.target_price),
+    condition: row.condition,
+    createdAt: row.created_at,
+    notified: row.notified
+  }
+}
+
 export default function Alerts({
+  user,
   coins = [],
   currency = 'eur',
   language = 'ru'
@@ -295,16 +355,23 @@ export default function Alerts({
     }
   })
 
+  const [alertsLoaded, setAlertsLoaded] = useState(false)
   const [coinId, setCoinId] = useState('bitcoin')
   const [targetPrice, setTargetPrice] = useState('')
   const [condition, setCondition] = useState('above')
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
+  const [pushConnected, setPushConnected] = useState(false)
+  const [pushLoading, setPushLoading] = useState(false)
 
   const [permission, setPermission] = useState(() => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
+    if (
+      typeof window !== 'undefined' &&
+      'Notification' in window
+    ) {
       return Notification.permission
     }
+
     return 'unsupported'
   })
 
@@ -313,9 +380,94 @@ export default function Alerts({
   const t = alertTranslations[language] || alertTranslations.en
   const locale = locales[language] || 'en-US'
 
+  // Загружаем уведомления пользователя из Supabase.
   useEffect(() => {
-    localStorage.setItem('coinpilot-alerts', JSON.stringify(alerts))
-  }, [alerts])
+    let cancelled = false
+
+    async function loadAlerts() {
+      if (!user?.id) {
+        setAlertsLoaded(true)
+        return
+      }
+
+      setAlertsLoaded(false)
+
+      const { data, error: loadError } = await supabase
+        .from('price_alerts')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+
+      if (cancelled) return
+
+      if (loadError) {
+        console.error('CoinPilot alerts load error:', loadError)
+        setError(t.loadError)
+        setAlertsLoaded(true)
+        return
+      }
+
+      setAlerts((data || []).map(mapDatabaseAlert))
+      setAlertsLoaded(true)
+    }
+
+    loadAlerts()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
+
+  // Для режима без авторизации сохраняем старые локальные уведомления.
+  useEffect(() => {
+    if (user?.id || !alertsLoaded) return
+
+    localStorage.setItem(
+      'coinpilot-alerts',
+      JSON.stringify(alerts)
+    )
+  }, [alerts, user?.id, alertsLoaded])
+
+  // Проверяем существующую Push-подписку браузера.
+  useEffect(() => {
+    let cancelled = false
+
+    async function checkSubscription() {
+      if (
+        !user?.id ||
+        !('serviceWorker' in navigator) ||
+        !('PushManager' in window)
+      ) {
+        setPushConnected(false)
+        return
+      }
+
+      try {
+        const registration =
+          await navigator.serviceWorker.getRegistration('/')
+
+        if (!registration) return
+
+        const subscription =
+          await registration.pushManager.getSubscription()
+
+        if (!cancelled) {
+          setPushConnected(Boolean(subscription))
+        }
+      } catch (subscriptionError) {
+        console.error(
+          'CoinPilot push subscription check:',
+          subscriptionError
+        )
+      }
+    }
+
+    checkSubscription()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
 
   const selectedCoin = coins.find((coin) => coin.id === coinId)
 
@@ -340,15 +492,93 @@ export default function Alerts({
       return
     }
 
+    setError('')
+
     try {
       const result = await Notification.requestPermission()
       setPermission(result)
-    } catch {
-      setPermission('denied')
+
+      if (result !== 'granted') return
+
+      // Без авторизации можно включить только локальные уведомления.
+      if (!user?.id) return
+
+      if (
+        !('serviceWorker' in navigator) ||
+        !('PushManager' in window)
+      ) {
+        throw new Error('Push API is not supported')
+      }
+
+      setPushLoading(true)
+
+      const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY
+
+      if (!vapidKey) {
+        throw new Error('VITE_VAPID_PUBLIC_KEY is missing')
+      }
+
+      // Регистрируем существующий Service Worker.
+      const registration =
+        await navigator.serviceWorker.register('/sw.js')
+
+      await navigator.serviceWorker.ready
+
+      // Получаем или создаём Push-подписку.
+      let subscription =
+        await registration.pushManager.getSubscription()
+
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(vapidKey)
+        })
+      }
+
+      const subscriptionJSON = subscription.toJSON()
+      const endpoint = subscription.endpoint
+
+      // Ищем существующую запись, чтобы не создавать дубликаты.
+      const { data: existing, error: lookupError } = await supabase
+        .from('push_subscriptions')
+        .select('id')
+        .eq('endpoint', endpoint)
+        .maybeSingle()
+
+      if (lookupError) throw lookupError
+
+      let saveResult
+
+      if (existing?.id) {
+        saveResult = await supabase
+          .from('push_subscriptions')
+          .update({
+            user_id: user.id,
+            subscription: subscriptionJSON
+          })
+          .eq('id', existing.id)
+      } else {
+        saveResult = await supabase
+          .from('push_subscriptions')
+          .insert({
+            user_id: user.id,
+            endpoint,
+            subscription: subscriptionJSON
+          })
+      }
+
+      if (saveResult.error) throw saveResult.error
+
+      setPushConnected(true)
+    } catch (pushError) {
+      console.error('CoinPilot push setup error:', pushError)
+      setError(t.pushError)
+    } finally {
+      setPushLoading(false)
     }
   }
 
-  function addAlert(event) {
+  async function addAlert(event) {
     event.preventDefault()
     setError('')
 
@@ -375,19 +605,72 @@ export default function Alerts({
       notified: false
     }
 
-    setAlerts((current) => [...current, newAlert])
+    if (user?.id) {
+      const { data, error: insertError } = await supabase
+        .from('price_alerts')
+        .insert({
+          user_id: user.id,
+          coin_id: selectedCoin.id,
+          coin_name: selectedCoin.name,
+          symbol: selectedCoin.symbol,
+          target_price: price,
+          condition,
+          notified: false,
+          currency: currency.toLowerCase()
+        })
+        .select()
+        .single()
+
+      if (insertError) {
+        console.error('CoinPilot alert insert error:', insertError)
+        setError(t.saveError)
+        return
+      }
+
+      setAlerts((current) => [
+        mapDatabaseAlert(data),
+        ...current
+      ])
+    } else {
+      setAlerts((current) => [...current, newAlert])
+    }
+
     setTargetPrice('')
   }
 
-  function removeAlert(id) {
+  async function removeAlert(id) {
+    setError('')
     notifiedIds.current.delete(id)
+
+    if (user?.id) {
+      const { error: deleteError } = await supabase
+        .from('price_alerts')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+      if (deleteError) {
+        console.error('CoinPilot alert delete error:', deleteError)
+        setError(t.removeError)
+        return
+      }
+    }
+
     setAlerts((current) =>
       current.filter((alert) => alert.id !== id)
     )
   }
 
+  // Локальные уведомления используются только без авторизации.
+  // Для авторизованного пользователя проверку выполняет сервер.
   useEffect(() => {
-    if (!coins.length || typeof window === 'undefined') return
+    if (
+      user?.id ||
+      !coins.length ||
+      typeof window === 'undefined'
+    ) {
+      return
+    }
 
     const reachedAlerts = alerts.filter((alert) => {
       if (alert.notified || notifiedIds.current.has(alert.id)) {
@@ -426,7 +709,7 @@ export default function Alerts({
           : alert
       )
     )
-  }, [coins, alerts, currency, language])
+  }, [coins, alerts, currency, language, user?.id])
 
   const query = search.trim().toLowerCase()
 
@@ -435,10 +718,7 @@ export default function Alerts({
       const name = (coin.name || '').toLowerCase()
       const symbol = (coin.symbol || '').toLowerCase()
 
-      return (
-        name.includes(query) ||
-        symbol.includes(query)
-      )
+      return name.includes(query) || symbol.includes(query)
     })
     .slice(0, 100)
 
@@ -455,7 +735,17 @@ export default function Alerts({
 
         <div className="notification-permission">
           {permission === 'granted' ? (
-            <p className="positive">{t.enabled}</p>
+            pushConnected || !user?.id ? (
+              <p className="positive">{t.enabled}</p>
+            ) : (
+              <button
+                type="button"
+                onClick={enableNotifications}
+                disabled={pushLoading}
+              >
+                {pushLoading ? 'Connecting...' : t.enable}
+              </button>
+            )
           ) : permission === 'denied' ? (
             <p className="negative">{t.denied}</p>
           ) : permission === 'unsupported' ? (
@@ -464,8 +754,9 @@ export default function Alerts({
             <button
               type="button"
               onClick={enableNotifications}
+              disabled={pushLoading}
             >
-              {t.enable}
+              {pushLoading ? 'Connecting...' : t.enable}
             </button>
           )}
         </div>
@@ -541,7 +832,9 @@ export default function Alerts({
           <span>{alerts.length}</span>
         </div>
 
-        {alerts.length === 0 ? (
+        {!alertsLoaded ? (
+          <p className="status-message">Loading...</p>
+        ) : alerts.length === 0 ? (
           <p className="status-message">{t.empty}</p>
         ) : (
           alerts.map((alert) => {
