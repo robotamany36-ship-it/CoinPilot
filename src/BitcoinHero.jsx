@@ -75,7 +75,7 @@ const heroTranslations = {
 }
 
 function BitcoinHero({ bitcoin, money, locale = 'en' }) {
-  const t = heroTranslations[locale] || heroTranslations.en
+  const t = heroTranslations[locale.split('-')[0]] || heroTranslations.en
 
   return (
     <section className="bitcoin-hero">
@@ -452,6 +452,7 @@ function BitcoinHero({ bitcoin, money, locale = 'en' }) {
 }
 
 export default BitcoinHero
+
 
 
 
