@@ -445,6 +445,21 @@ const translations = {
 }
 
 const portalTranslations = {
+  pl: {
+    manage: 'Zarządzaj subskrypcją',
+    loading: 'Otwieranie portalu płatności...',
+    error: 'Nie udało się otworzyć zarządzania subskrypcją. Spróbuj ponownie.'
+  },
+  cs: {
+    manage: 'Spravovat předplatné',
+    loading: 'Otevírání platebního portálu...',
+    error: 'Správa předplatného se nepodařila otevřít. Zkuste to znovu.'
+  },
+  ro: {
+    manage: 'Gestionează abonamentul',
+    loading: 'Se deschide portalul de plăți...',
+    error: 'Gestionarea abonamentului nu a putut fi deschisă. Încearcă din nou.'
+  },
   ru: {
     manage: 'Управлять подпиской',
     loading: 'Открываем платёжный портал...',
