@@ -15,7 +15,7 @@ export default async (request) => {
     return json({ error: 'Method not allowed' }, 405, { Allow: 'GET' })
   }
 
-  const apiKey = process.env.COINGECKO_API_KEY
+  const apiKey = Netlify.env.get('COINGECKO_API_KEY')
   if (!apiKey) {
     return json({ error: 'CoinGecko server API key is not configured' }, 503)
   }
