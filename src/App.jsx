@@ -466,14 +466,9 @@ function App({ user, onLoginClick, onLogout }) {
     setError('')
 
     try {
-      const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
-
-      if (!apiKey) {
-        throw new Error(t('apiKeyError'))
-      }
-
       const requests = [1, 2].map((page) => {
         const params = new URLSearchParams({
+          resource: 'markets',
           vs_currency: currency,
           order: 'market_cap_desc',
           per_page: '250',
@@ -482,14 +477,7 @@ function App({ user, onLoginClick, onLogout }) {
           price_change_percentage: '24h'
         })
 
-        return fetch(
-          `https://api.coingecko.com/api/v3/coins/markets?${params}`,
-          {
-            headers: {
-              'x-cg-demo-api-key': apiKey
-            }
-          }
-        )
+        return fetch(`/.netlify/functions/coingecko?${params}`)
       })
 
       const responses = await Promise.all(requests)
@@ -526,15 +514,8 @@ function App({ user, onLoginClick, onLogout }) {
 
   const loadGlobalData = useCallback(async () => {
     try {
-      const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
-
       const response = await fetch(
-        'https://api.coingecko.com/api/v3/global',
-        {
-          headers: {
-            'x-cg-demo-api-key': apiKey
-          }
-        }
+        '/.netlify/functions/coingecko?resource=global'
       )
 
       if (!response.ok) {
@@ -553,20 +534,15 @@ function App({ user, onLoginClick, onLogout }) {
     setChartError('')
 
     try {
-      const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
-
       const params = new URLSearchParams({
+        resource: 'market_chart',
+        coin_id: chartCoin,
         vs_currency: currency,
         days: chartDays
       })
 
       const response = await fetch(
-        `https://api.coingecko.com/api/v3/coins/${chartCoin}/market_chart?${params}`,
-        {
-          headers: {
-            'x-cg-demo-api-key': apiKey
-          }
-        }
+        `/.netlify/functions/coingecko?${params}`
       )
 
       if (!response.ok) {
