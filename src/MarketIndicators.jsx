@@ -781,22 +781,16 @@ export default function MarketIndicators({
       setData(null)
 
       try {
-        const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
-
         const params = new URLSearchParams({
+          resource: 'market_chart',
+          coin_id: coin.id,
           vs_currency: currency.toLowerCase(),
-          days: '365',
-          interval: 'daily'
+          days: '365'
         })
 
         const response = await fetch(
-          `https://api.coingecko.com/api/v3/coins/${coin.id}/market_chart?${params}`,
-          {
-            headers: apiKey
-              ? { 'x-cg-demo-api-key': apiKey }
-              : {},
-            signal: controller.signal
-          }
+          `/.netlify/functions/coingecko?${params}`,
+          { signal: controller.signal }
         )
 
         if (!response.ok) {
