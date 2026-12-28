@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from 'react'
 import { supabase } from './lib/supabase'
 import './Academy.css'
@@ -413,7 +413,7 @@ export default function Academy({ language = 'ru' }) {
   const [category, setCategory] = useState('all')
   const [selectedLesson, setSelectedLesson] = useState(null)
   const [completed, setCompleted] = useState(readLocalProgress)
-  const [syncStatus, setSyncStatus] = useState('loading')
+  const [, setSyncStatus] = useState('loading')
 
   const userRef = useRef(null)
   const loadedUserRef = useRef(null)

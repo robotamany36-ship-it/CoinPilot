@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from 'react'
 import {
   createChart,
@@ -534,7 +534,6 @@ export default function CandlestickChart({
   // Load history when the selected coin or interval changes.
   useEffect(() => {
     let cancelled = false
-    let activeSocket = null
     let reconnectAttempts = 0
 
     const closeSocket = () => {
@@ -549,7 +548,6 @@ export default function CandlestickChart({
         socketRef.current = null
       }
 
-      activeSocket = null
     }
 
     const startBybitStream = result => {
@@ -568,7 +566,6 @@ export default function CandlestickChart({
           'wss://stream.bybit.com/v5/public/spot'
         )
 
-        activeSocket = socket
         socketRef.current = socket
 
         socket.onopen = () => {
@@ -667,7 +664,6 @@ export default function CandlestickChart({
         if (cancelled) return
 
         const socket = new WebSocket(url)
-        activeSocket = socket
         socketRef.current = socket
 
         socket.onopen = () => {

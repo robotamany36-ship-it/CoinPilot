@@ -40,3 +40,12 @@ supabase/functions_old/**
 
 supabase/crypto-news_old
 supabase/functions_old
+
+# Local Netlify folder
+.netlify
+
+# Local backups and project archives
+*.backup*
+*.zip
+# Temporary before-change backups
+*.before-*

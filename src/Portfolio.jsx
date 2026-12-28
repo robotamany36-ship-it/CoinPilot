@@ -415,7 +415,7 @@ export default function Portfolio({
   language = 'ru'
 }) {
   const base = portfolioTranslations[language] || portfolioTranslations.en
-  const t = (key) => base[key] || translate(language, key)
+  const t = useCallback((key) => base[key] || translate(language, key), [base, language])
   const locale = localeMap[language] || 'en-US'
   const displayCurrency = String(currency || 'eur').toLowerCase()
 
@@ -519,10 +519,10 @@ export default function Portfolio({
     } finally {
       setLoading(false)
     }
-  }, [user?.id])
+  }, [user, t])
 
   useEffect(() => {
-    loadTransactions(true)
+    Promise.resolve().then(() => loadTransactions(true))
   }, [loadTransactions])
 
   const accounting = useMemo(() => {

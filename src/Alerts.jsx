@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from './lib/supabase'
 import './Alerts.css'
 
@@ -416,7 +416,7 @@ export default function Alerts({
     return () => {
       cancelled = true
     }
-  }, [user?.id])
+  }, [user?.id, t.loadError])
 
   // Для режима без авторизации сохраняем старые локальные уведомления.
   useEffect(() => {
@@ -471,7 +471,7 @@ export default function Alerts({
 
   const selectedCoin = coins.find((coin) => coin.id === coinId)
 
-  const money = (value) => {
+  const money = useCallback((value) => {
     if (value == null || !Number.isFinite(Number(value))) {
       return '—'
     }
@@ -481,7 +481,7 @@ export default function Alerts({
       currency: currency.toUpperCase(),
       maximumSignificantDigits: 7
     }).format(value)
-  }
+  }, [locale, currency])
 
   async function enableNotifications() {
     if (
@@ -595,7 +595,7 @@ export default function Alerts({
     }
 
     const newAlert = {
-      id: `${Date.now()}-${Math.random()}`,
+      id: crypto.randomUUID(),
       coinId: selectedCoin.id,
       coinName: selectedCoin.name,
       symbol: selectedCoin.symbol,
@@ -709,7 +709,7 @@ export default function Alerts({
           : alert
       )
     )
-  }, [coins, alerts, currency, language, user?.id])
+  }, [coins, alerts, currency, language, user?.id, t.notificationBody, money])
 
   const query = search.trim().toLowerCase()
 

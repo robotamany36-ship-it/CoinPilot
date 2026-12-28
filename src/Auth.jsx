@@ -1,5 +1,5 @@
-
-import { useEffect, useState } from 'react'
+﻿
+import { useState } from 'react'
 import { supabase } from './lib/supabase'
 import './Auth.css'
 
@@ -16,15 +16,11 @@ export default function Auth({
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(
+    recoveryMode ? 'Введите новый пароль для своего аккаунта.' : ''
+  )
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (recoveryMode) {
-      setMode('newPassword')
-      setMessage('Введите новый пароль для своего аккаунта.')
-    }
-  }, [recoveryMode])
 
   const changeMode = (nextMode) => {
     setMode(nextMode)

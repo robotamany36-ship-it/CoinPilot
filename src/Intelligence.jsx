@@ -713,6 +713,94 @@ const decodeTranslationObject = source => Object.fromEntries(
   ])
 )
 
+const CoinList = ({
+  title,
+  items,
+  type,
+  t,
+  money,
+  price,
+  percent,
+  changeClass
+}) => (
+  <section className="intel-card">
+    <h2>{title}</h2>
+
+    {items.length === 0 ? (
+      <p className="intel-muted">{t.noData}</p>
+    ) : (
+      <div className="intel-list">
+        {items.map(coin => (
+          <div className="intel-coin" key={coin.id}>
+            <div className="intel-coin-name">
+              {coin.image && (
+                <img
+                  src={coin.image}
+                  alt=""
+                  loading="lazy"
+                />
+              )}
+
+              <div>
+                <strong>{decodeHtmlEntities(coin.name)}</strong>
+                <span>{decodeHtmlEntities(coin.symbol).toUpperCase()}</span>
+              </div>
+            </div>
+
+            <div className="intel-coin-value">
+              {type === 'volume' ? (
+                <strong>{money(coin.total_volume)}</strong>
+              ) : (
+                <>
+                  <strong>{price(coin.current_price)}</strong>
+                  <span className={changeClass(
+                    coin.price_change_percentage_24h
+                  )}>
+                    {percent(coin.price_change_percentage_24h)}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+)
+
+const PremiumGate = ({ gate, onNavigate }) => (
+  <section
+    className="intel-card intel-premium-gate"
+    style={{
+      border: '1px solid rgba(0, 245, 138, 0.28)',
+      background: 'linear-gradient(135deg, rgba(0, 245, 138, 0.08), rgba(10, 20, 15, 0.7))',
+      padding: '24px',
+      marginTop: '20px'
+    }}
+  >
+    <span className="intel-eyebrow">COINPILOT PREMIUM</span>
+    <h2>{gate.title}</h2>
+    <p>{gate.description}</p>
+    <p className="intel-insight-secondary">{gate.features}</p>
+
+    <button
+      type="button"
+      onClick={() => onNavigate('subscription')}
+      style={{
+        background: 'rgba(0, 245, 138, 0.12)',
+        border: '1px solid rgba(0, 245, 138, 0.4)',
+        color: '#00f58a',
+        fontWeight: 600,
+        padding: '12px 18px',
+        borderRadius: '8px',
+        cursor: 'pointer',
+        marginTop: '12px'
+      }}
+    >
+      {gate.action} →
+    </button>
+  </section>
+)
 export default function Intelligence({
   coins = [],
   currency = 'eur',
@@ -970,85 +1058,6 @@ export default function Intelligence({
     })
   }
 
-  const CoinList = ({ title, items, type }) => (
-    <section className="intel-card">
-      <h2>{title}</h2>
-
-      {items.length === 0 ? (
-        <p className="intel-muted">{t.noData}</p>
-      ) : (
-        <div className="intel-list">
-          {items.map(coin => (
-            <div className="intel-coin" key={coin.id}>
-              <div className="intel-coin-name">
-                {coin.image && (
-                  <img
-                    src={coin.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                )}
-
-                <div>
-                  <strong>{decodeHtmlEntities(coin.name)}</strong>
-                  <span>{decodeHtmlEntities(coin.symbol).toUpperCase()}</span>
-                </div>
-              </div>
-
-              <div className="intel-coin-value">
-                {type === 'volume' ? (
-                  <strong>{money(coin.total_volume)}</strong>
-                ) : (
-                  <>
-                    <strong>{price(coin.current_price)}</strong>
-                    <span className={changeClass(
-                      coin.price_change_percentage_24h
-                    )}>
-                      {percent(coin.price_change_percentage_24h)}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  )
-
-  const PremiumGate = () => (
-    <section
-      className="intel-card intel-premium-gate"
-      style={{
-        border: '1px solid rgba(0, 245, 138, 0.28)',
-        background: 'linear-gradient(135deg, rgba(0, 245, 138, 0.08), rgba(10, 20, 15, 0.7))',
-        padding: '24px',
-        marginTop: '20px'
-      }}
-    >
-      <span className="intel-eyebrow">COINPILOT PREMIUM</span>
-      <h2>{gate.title}</h2>
-      <p>{gate.description}</p>
-      <p className="intel-insight-secondary">{gate.features}</p>
-
-      <button
-        type="button"
-        onClick={() => onNavigate('subscription')}
-        style={{
-          background: 'rgba(0, 245, 138, 0.12)',
-          border: '1px solid rgba(0, 245, 138, 0.4)',
-          color: '#00f58a',
-          fontWeight: 600,
-          padding: '12px 18px',
-          borderRadius: '8px',
-          cursor: 'pointer',
-          marginTop: '12px'
-        }}
-      >
-        {gate.action} →
-      </button>
-    </section>
-  )
 
   return (
     <main className="intelligence-page">
@@ -1161,7 +1170,7 @@ export default function Intelligence({
               )}
             </section>
           ) : !subscriptionChecking ? (
-            <PremiumGate />
+            <PremiumGate gate={gate} onNavigate={onNavigate} />
           ) : (
             <section className="intel-card">
               <p className="intel-muted">{gate.checking}</p>
@@ -1242,8 +1251,8 @@ export default function Intelligence({
           {isPremium && (
             <>
               <div className="intel-columns">
-                <CoinList title={t.gainers} items={gainers} />
-                <CoinList title={t.losers} items={losers} />
+                <CoinList title={t.gainers} items={gainers} t={t} money={money} price={price} percent={percent} changeClass={changeClass} />
+                <CoinList title={t.losers} items={losers} t={t} money={money} price={price} percent={percent} changeClass={changeClass} />
               </div>
 
               <CoinList

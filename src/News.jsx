@@ -488,7 +488,7 @@ export default function News({ language = 'ru' }) {
         activeController.current = null
       }
     }
-  }, [reloadKey, language])
+  }, [reloadKey, language, t.error, t.formatError, t.loadError])
 
   const normalizedSearch = normalizeText(search)
 

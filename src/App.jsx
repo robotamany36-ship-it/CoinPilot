@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ResponsiveContainer,
   LineChart,
@@ -311,6 +311,11 @@ const MARKET_UI_TRANSLATIONS = {
 
 function App({ user, onLoginClick, onLogout }) {
   const [coins, setCoins] = useState([])
+  const coinsRef = useRef(coins)
+
+  useEffect(() => {
+    coinsRef.current = coins
+  }, [coins])
   const [isPremium, setIsPremium] = useState(false)
   const [subscriptionChecking, setSubscriptionChecking] = useState(true)
 
@@ -349,7 +354,7 @@ function App({ user, onLoginClick, onLogout }) {
     return translations[savedLanguage] ? savedLanguage : 'ru'
   })
 
-  const t = (key) => translate(language, key)
+  const t = useCallback((key) => translate(language, key), [language])
   const marketUi = MARKET_UI_TRANSLATIONS[language] || MARKET_UI_TRANSLATIONS.en
 
   // Проверка Premium-подписки через Supabase.
@@ -456,7 +461,7 @@ function App({ user, onLoginClick, onLogout }) {
 
   const locale = localeMap[language] || 'en-US'
 
-  async function loadCoins(showLoading = true) {
+  const loadCoins = useCallback(async (showLoading = true) => {
     if (showLoading) setLoading(true)
     setError('')
 
@@ -517,9 +522,9 @@ function App({ user, onLoginClick, onLogout }) {
     } finally {
       setLoading(false)
     }
-  }
+  }, [currency, t])
 
-  async function loadGlobalData() {
+  const loadGlobalData = useCallback(async () => {
     try {
       const apiKey = import.meta.env.VITE_COINGECKO_API_KEY
 
@@ -541,9 +546,9 @@ function App({ user, onLoginClick, onLogout }) {
     } catch (err) {
       console.error('Global market data:', err.message)
     }
-  }
+  }, [t])
 
-  async function loadChart() {
+  const loadChart = useCallback(async () => {
     setChartLoading(true)
     setChartError('')
 
@@ -586,39 +591,39 @@ function App({ user, onLoginClick, onLogout }) {
     } finally {
       setChartLoading(false)
     }
-  }
+  }, [currency, chartDays, chartCoin, t, locale])
 
   useEffect(() => {
     if (chartType === 'line' && coins.length > 0) {
-      loadChart()
+      Promise.resolve().then(() => loadChart())
     }
-  }, [currency, chartCoin, chartDays, language, chartType, coins.length])
+  }, [chartType, coins.length, loadChart])
 
   useEffect(() => {
-    loadGlobalData()
+    Promise.resolve().then(() => loadGlobalData())
 
     const interval = setInterval(() => {
       loadGlobalData()
     }, 600000)
 
     return () => clearInterval(interval)
-  }, [])
+  }, [loadGlobalData])
 
   useEffect(() => {
-    loadCoins()
+    Promise.resolve().then(() => loadCoins())
 
     const interval = setInterval(() => {
       loadCoins(false)
     }, 600000)
 
     return () => clearInterval(interval)
-  }, [currency])
+  }, [loadCoins])
 
   // Live spot prices from Binance WebSocket.
   // Updates market prices approximately once per second.
   // CoinGecko remains the fallback for unavailable trading pairs.
   useEffect(() => {
-    if (coins.length === 0) return
+    if (coinsRef.current.length === 0) return
 
     let socket = null
     let reconnectTimer = null
@@ -627,8 +632,9 @@ function App({ user, onLoginClick, onLogout }) {
 
     const latestTickerPrices = new Map()
     const symbolCounts = new Map()
+    const currentCoins = coinsRef.current
 
-    coins.forEach((coin) => {
+    currentCoins.forEach((coin) => {
       const symbol = String(coin.symbol || '').toUpperCase()
 
       if (symbol) {
@@ -641,7 +647,7 @@ function App({ user, onLoginClick, onLogout }) {
 
     const symbolToCoinId = new Map()
 
-    coins.forEach((coin) => {
+    currentCoins.forEach((coin) => {
       const symbol = String(coin.symbol || '').toUpperCase()
 
       if (symbol && symbolCounts.get(symbol) === 1) {
@@ -649,7 +655,7 @@ function App({ user, onLoginClick, onLogout }) {
       }
     })
 
-    const bitcoinSnapshot = coins.find(
+    const bitcoinSnapshot = coinsRef.current.find(
       (coin) => coin.id === 'bitcoin'
     )
 
