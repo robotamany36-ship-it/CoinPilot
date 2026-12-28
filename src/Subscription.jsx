@@ -304,6 +304,227 @@ const translations = {
     sessionError: 'Your session has expired. Please sign in again.',
     freeAlert: 'You selected the free CoinPilot plan.'
   },
+  sk: {
+    label: 'COINPILOT MEMBERSHIP',
+    title: 'Vyberte si plán',
+    description: 'Start for free and upgrade to Premium when you need more tools.',
+    popular: 'POPULAR',
+    freeDescription: 'Essential tools to explore the cryptocurrency market.',
+    premiumDescription: 'Advanced tools for in-depth market analysis.',
+    forever: 'forever',
+    month: 'per month',
+    included: 'What is included',
+    freeButton: 'Začať zadarmo',
+    premiumButton: 'Vybrať Premium',
+    premiumActive: 'Premium aktívne',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
+    freeFeatures: [
+      'Cryptocurrency market data',
+      'Up to 500 cryptocurrencies',
+      'Basic charts',
+      'Crypto market news',
+      'CoinPilot Academy',
+      'Personal portfolio'
+    ],
+    premiumFeatures: [
+      'Everything in Free',
+      'Advanced market analytics',
+      'Advanced charts',
+      'Additional portfolio tools',
+      'Extended interface customization',
+      'Priority access to new features'
+    ],
+    unavailable: [
+      'Advanced analytics',
+      'Advanced chart tools',
+      'Extended interface customization'
+    ],
+    noteTitle: 'Transparent terms',
+    note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
+    login: 'Please sign in to your CoinPilot account before choosing a plan.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
+    freeAlert: 'You selected the free CoinPilot plan.'
+  },
+  hu: {
+    label: 'COINPILOT MEMBERSHIP',
+    title: 'Válaszd ki a csomagodat',
+    description: 'Start for free and upgrade to Premium when you need more tools.',
+    popular: 'POPULAR',
+    freeDescription: 'Essential tools to explore the cryptocurrency market.',
+    premiumDescription: 'Advanced tools for in-depth market analysis.',
+    forever: 'forever',
+    month: 'per month',
+    included: 'What is included',
+    freeButton: 'Kezdés ingyen',
+    premiumButton: 'Premium kiválasztása',
+    premiumActive: 'A Premium aktív',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
+    freeFeatures: [
+      'Cryptocurrency market data',
+      'Up to 500 cryptocurrencies',
+      'Basic charts',
+      'Crypto market news',
+      'CoinPilot Academy',
+      'Personal portfolio'
+    ],
+    premiumFeatures: [
+      'Everything in Free',
+      'Advanced market analytics',
+      'Advanced charts',
+      'Additional portfolio tools',
+      'Extended interface customization',
+      'Priority access to new features'
+    ],
+    unavailable: [
+      'Advanced analytics',
+      'Advanced chart tools',
+      'Extended interface customization'
+    ],
+    noteTitle: 'Transparent terms',
+    note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
+    login: 'Please sign in to your CoinPilot account before choosing a plan.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
+    freeAlert: 'You selected the free CoinPilot plan.'
+  },
+  hr: {
+    label: 'COINPILOT MEMBERSHIP',
+    title: 'Odaberite plan',
+    description: 'Start for free and upgrade to Premium when you need more tools.',
+    popular: 'POPULAR',
+    freeDescription: 'Essential tools to explore the cryptocurrency market.',
+    premiumDescription: 'Advanced tools for in-depth market analysis.',
+    forever: 'forever',
+    month: 'per month',
+    included: 'What is included',
+    freeButton: 'Započni besplatno',
+    premiumButton: 'Odaberi Premium',
+    premiumActive: 'Premium je aktivan',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
+    freeFeatures: [
+      'Cryptocurrency market data',
+      'Up to 500 cryptocurrencies',
+      'Basic charts',
+      'Crypto market news',
+      'CoinPilot Academy',
+      'Personal portfolio'
+    ],
+    premiumFeatures: [
+      'Everything in Free',
+      'Advanced market analytics',
+      'Advanced charts',
+      'Additional portfolio tools',
+      'Extended interface customization',
+      'Priority access to new features'
+    ],
+    unavailable: [
+      'Advanced analytics',
+      'Advanced chart tools',
+      'Extended interface customization'
+    ],
+    noteTitle: 'Transparent terms',
+    note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
+    login: 'Please sign in to your CoinPilot account before choosing a plan.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
+    freeAlert: 'You selected the free CoinPilot plan.'
+  },
+  sl: {
+    label: 'COINPILOT MEMBERSHIP',
+    title: 'Izberite paket',
+    description: 'Start for free and upgrade to Premium when you need more tools.',
+    popular: 'POPULAR',
+    freeDescription: 'Essential tools to explore the cryptocurrency market.',
+    premiumDescription: 'Advanced tools for in-depth market analysis.',
+    forever: 'forever',
+    month: 'per month',
+    included: 'What is included',
+    freeButton: 'Začni brezplačno',
+    premiumButton: 'Izberi Premium',
+    premiumActive: 'Premium je aktiven',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
+    freeFeatures: [
+      'Cryptocurrency market data',
+      'Up to 500 cryptocurrencies',
+      'Basic charts',
+      'Crypto market news',
+      'CoinPilot Academy',
+      'Personal portfolio'
+    ],
+    premiumFeatures: [
+      'Everything in Free',
+      'Advanced market analytics',
+      'Advanced charts',
+      'Additional portfolio tools',
+      'Extended interface customization',
+      'Priority access to new features'
+    ],
+    unavailable: [
+      'Advanced analytics',
+      'Advanced chart tools',
+      'Extended interface customization'
+    ],
+    noteTitle: 'Transparent terms',
+    note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
+    login: 'Please sign in to your CoinPilot account before choosing a plan.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
+    freeAlert: 'You selected the free CoinPilot plan.'
+  },
+  bg: {
+    label: 'COINPILOT MEMBERSHIP',
+    title: 'Изберете план',
+    description: 'Start for free and upgrade to Premium when you need more tools.',
+    popular: 'POPULAR',
+    freeDescription: 'Essential tools to explore the cryptocurrency market.',
+    premiumDescription: 'Advanced tools for in-depth market analysis.',
+    forever: 'forever',
+    month: 'per month',
+    included: 'What is included',
+    freeButton: 'Започни безплатно',
+    premiumButton: 'Избери Premium',
+    premiumActive: 'Premium е активен',
+    checking: 'Checking subscription...',
+    loading: 'Redirecting to payment...',
+    freeFeatures: [
+      'Cryptocurrency market data',
+      'Up to 500 cryptocurrencies',
+      'Basic charts',
+      'Crypto market news',
+      'CoinPilot Academy',
+      'Personal portfolio'
+    ],
+    premiumFeatures: [
+      'Everything in Free',
+      'Advanced market analytics',
+      'Advanced charts',
+      'Additional portfolio tools',
+      'Extended interface customization',
+      'Priority access to new features'
+    ],
+    unavailable: [
+      'Advanced analytics',
+      'Advanced chart tools',
+      'Extended interface customization'
+    ],
+    noteTitle: 'Transparent terms',
+    note1: 'CoinPilot provides informational and analytical tools. The platform does not accept deposits, hold user funds or execute trades.',
+    note2: 'Premium costs €9.99 per month. Payments are processed by Stripe. Subscription management and cancellation are available through the billing portal.',
+    login: 'Please sign in to your CoinPilot account before choosing a plan.',
+    checkoutError: 'Unable to open checkout. Please try again.',
+    sessionError: 'Your session has expired. Please sign in again.',
+    freeAlert: 'You selected the free CoinPilot plan.'
+  },
+
 
   de: {
     label: 'COINPILOT MEMBERSHIP',
