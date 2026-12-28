@@ -838,6 +838,32 @@ const portalTranslations = {
     loading: 'Opening billing portal...',
     error: 'Unable to open subscription management. Please try again.'
   },
+  sk: {
+    "manage": "Spravovať predplatné",
+    "loading": "Otvára sa platobný portál...",
+    "error": "Správu predplatného sa nepodarilo otvoriť. Skúste to znova."
+  },
+  hu: {
+    "manage": "Előfizetés kezelése",
+    "loading": "Fizetési portál megnyitása...",
+    "error": "Nem sikerült megnyitni az előfizetés kezelését. Próbáld újra."
+  },
+  hr: {
+    "manage": "Upravljaj pretplatom",
+    "loading": "Otvaranje portala za plaćanje...",
+    "error": "Nije moguće otvoriti upravljanje pretplatom. Pokušajte ponovno."
+  },
+  sl: {
+    "manage": "Upravljanje naročnine",
+    "loading": "Odpiranje plačilnega portala...",
+    "error": "Upravljanja naročnine ni bilo mogoče odpreti. Poskusite znova."
+  },
+  bg: {
+    "manage": "Управление на абонамента",
+    "loading": "Отваряне на портала за плащане...",
+    "error": "Управлението на абонамента не може да бъде отворено. Опитайте отново."
+  },
+
   de: {
     manage: 'Abonnement verwalten',
     loading: 'Zahlungsportal wird geöffnet...',
