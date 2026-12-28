@@ -128,6 +128,138 @@ const translations = {
     freeAlert: 'Вы выбрали бесплатный тариф CoinPilot.'
   },
 
+  it: {
+    "label": "ABBONAMENTO COINPILOT",
+    "title": "Scegli il tuo piano",
+    "description": "Inizia gratis e passa a Premium quando hai bisogno di più strumenti.",
+    "popular": "POPOLARE",
+    "freeDescription": "Strumenti essenziali per esplorare il mercato delle criptovalute.",
+    "premiumDescription": "Strumenti avanzati per un'analisi approfondita del mercato.",
+    "forever": "per sempre",
+    "month": "al mese",
+    "included": "Cosa è incluso",
+    "freeButton": "Inizia gratis",
+    "premiumButton": "Scegli Premium",
+    "premiumActive": "Premium attivo",
+    "checking": "Verifica dell'abbonamento...",
+    "loading": "Reindirizzamento al pagamento...",
+    "freeFeatures": [
+      "Dati del mercato delle criptovalute",
+      "Fino a 500 criptovalute",
+      "Grafici di base",
+      "Notizie sul mercato crypto",
+      "CoinPilot Academy",
+      "Portafoglio personale"
+    ],
+    "premiumFeatures": [
+      "Tutto ciò che è incluso in Free",
+      "Analisi avanzate del mercato",
+      "Grafici avanzati",
+      "Strumenti aggiuntivi per il portafoglio",
+      "Personalizzazione estesa dell'interfaccia",
+      "Accesso prioritario alle nuove funzionalità"
+    ],
+    "unavailable": [
+      "Analisi avanzate",
+      "Strumenti grafici avanzati",
+      "Personalizzazione estesa dell'interfaccia"
+    ],
+    "noteTitle": "Condizioni trasparenti",
+    "note1": "CoinPilot offre strumenti informativi e analitici. La piattaforma non accetta depositi, non custodisce fondi degli utenti e non esegue operazioni di trading.",
+    "note2": "Premium costa 9,99 € al mese. I pagamenti sono elaborati da Stripe. La gestione e la cancellazione dell'abbonamento sono disponibili tramite il portale di fatturazione.",
+    "login": "Accedi al tuo account CoinPilot prima di scegliere un piano.",
+    "checkoutError": "Impossibile aprire il pagamento. Riprova.",
+    "sessionError": "La sessione è scaduta. Accedi di nuovo.",
+    "freeAlert": "Hai scelto il piano gratuito CoinPilot."
+  },
+  nl: {
+    "label": "COINPILOT-LIDMAATSCHAP",
+    "title": "Kies je abonnement",
+    "description": "Begin gratis en stap over op Premium wanneer je meer tools nodig hebt.",
+    "popular": "POPULAIR",
+    "freeDescription": "Essentiële tools om de cryptomarkt te verkennen.",
+    "premiumDescription": "Geavanceerde tools voor diepgaande marktanalyse.",
+    "forever": "voor altijd",
+    "month": "per maand",
+    "included": "Wat is inbegrepen",
+    "freeButton": "Gratis beginnen",
+    "premiumButton": "Kies Premium",
+    "premiumActive": "Premium actief",
+    "checking": "Abonnement controleren...",
+    "loading": "Doorsturen naar betaling...",
+    "freeFeatures": [
+      "Gegevens van de cryptomarkt",
+      "Tot 500 cryptovaluta",
+      "Basisgrafieken",
+      "Cryptomarktnieuws",
+      "CoinPilot Academy",
+      "Persoonlijke portfolio"
+    ],
+    "premiumFeatures": [
+      "Alles uit Free",
+      "Geavanceerde marktanalyse",
+      "Geavanceerde grafieken",
+      "Extra portfoliotools",
+      "Uitgebreide interface-aanpassing",
+      "Prioritaire toegang tot nieuwe functies"
+    ],
+    "unavailable": [
+      "Geavanceerde analyses",
+      "Geavanceerde grafiektools",
+      "Uitgebreide interface-aanpassing"
+    ],
+    "noteTitle": "Transparante voorwaarden",
+    "note1": "CoinPilot biedt informatie- en analysetools. Het platform accepteert geen stortingen, bewaart geen gebruikersgelden en voert geen transacties uit.",
+    "note2": "Premium kost € 9,99 per maand. Betalingen worden verwerkt door Stripe. Je kunt je abonnement beheren en opzeggen via het betaalportaal.",
+    "login": "Meld je aan bij je CoinPilot-account voordat je een abonnement kiest.",
+    "checkoutError": "Betalen openen is niet gelukt. Probeer het opnieuw.",
+    "sessionError": "Je sessie is verlopen. Meld je opnieuw aan.",
+    "freeAlert": "Je hebt het gratis CoinPilot-abonnement gekozen."
+  },
+  el: {
+    "label": "ΣΥΝΔΡΟΜΗ COINPILOT",
+    "title": "Επίλεξε το πρόγραμμα σου",
+    "description": "Ξεκίνα δωρεάν και αναβάθμισε σε Premium όταν χρειάζεσαι περισσότερα εργαλεία.",
+    "popular": "ΔΗΜΟΦΙΛΕΣ",
+    "freeDescription": "Βασικά εργαλεία για να γνωρίσεις την αγορά κρυπτονομισμάτων.",
+    "premiumDescription": "Προηγμένα εργαλεία για εις βάθος ανάλυση της αγοράς.",
+    "forever": "για πάντα",
+    "month": "ανά μήνα",
+    "included": "Τι περιλαμβάνεται",
+    "freeButton": "Δωρεάν έναρξη",
+    "premiumButton": "Επιλογή Premium",
+    "premiumActive": "Το Premium είναι ενεργό",
+    "checking": "Έλεγχος συνδρομής...",
+    "loading": "Μετάβαση στην πληρωμή...",
+    "freeFeatures": [
+      "Δεδομένα αγοράς κρυπτονομισμάτων",
+      "Έως 500 κρυπτονομίσματα",
+      "Βασικά γραφήματα",
+      "Ειδήσεις αγοράς crypto",
+      "Ακαδημία CoinPilot",
+      "Προσωπικό χαρτοφυλάκιο"
+    ],
+    "premiumFeatures": [
+      "Όλα όσα περιλαμβάνει το Free",
+      "Προηγμένη ανάλυση αγοράς",
+      "Προηγμένα γραφήματα",
+      "Πρόσθετα εργαλεία χαρτοφυλακίου",
+      "Εκτεταμένη προσαρμογή διεπαφής",
+      "Προτεραιότητα πρόσβασης σε νέες λειτουργίες"
+    ],
+    "unavailable": [
+      "Προηγμένη ανάλυση",
+      "Προηγμένα εργαλεία γραφημάτων",
+      "Εκτεταμένη προσαρμογή διεπαφής"
+    ],
+    "noteTitle": "Διαφανείς όροι",
+    "note1": "Το CoinPilot παρέχει ενημερωτικά και αναλυτικά εργαλεία. Η πλατφόρμα δεν δέχεται καταθέσεις, δεν φυλάσσει κεφάλαια χρηστών και δεν εκτελεί συναλλαγές.",
+    "note2": "Το Premium κοστίζει 9,99 € τον μήνα. Οι πληρωμές διεκπεραιώνονται από τη Stripe. Η διαχείριση και η ακύρωση της συνδρομής είναι διαθέσιμες μέσω της πύλης πληρωμών.",
+    "login": "Συνδέσου στον λογαριασμό CoinPilot πριν επιλέξεις πρόγραμμα.",
+    "checkoutError": "Δεν ήταν δυνατό το άνοιγμα της πληρωμής. Δοκίμασε ξανά.",
+    "sessionError": "Η συνεδρία σου έληξε. Συνδέσου ξανά.",
+    "freeAlert": "Επέλεξες το δωρεάν πρόγραμμα CoinPilot."
+  },
   en: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Choose your plan',
@@ -464,6 +596,21 @@ const portalTranslations = {
     manage: 'Управлять подпиской',
     loading: 'Открываем платёжный портал...',
     error: 'Не удалось открыть управление подпиской. Попробуйте ещё раз.'
+  },
+  it: {
+    "manage": "Gestisci abbonamento",
+    "loading": "Apertura del portale di pagamento...",
+    "error": "Impossibile aprire la gestione dell'abbonamento. Riprova."
+  },
+  nl: {
+    "manage": "Abonnement beheren",
+    "loading": "Betaalportaal openen...",
+    "error": "Abonnementsbeheer openen is niet gelukt. Probeer het opnieuw."
+  },
+  el: {
+    "manage": "Διαχείριση συνδρομής",
+    "loading": "Άνοιγμα πύλης πληρωμών...",
+    "error": "Δεν ήταν δυνατό το άνοιγμα της διαχείρισης συνδρομής. Δοκίμασε ξανά."
   },
   en: {
     manage: 'Manage subscription',
