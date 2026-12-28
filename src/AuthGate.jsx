@@ -1,10 +1,15 @@
-
 import { useEffect, useState } from 'react'
 import App from './App'
 import Auth from './Auth'
 import { supabase } from './lib/supabase'
+import { translations, translate } from './translations'
 
 export default function AuthGate() {
+  function t(key) {
+    const savedLanguage = localStorage.getItem('coinpilot-language')
+    const language = translations[savedLanguage] ? savedLanguage : 'ru'
+    return translate(language, key)
+  }
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
   const [showAuth, setShowAuth] = useState(false)
@@ -62,7 +67,7 @@ export default function AuthGate() {
     const { error } = await supabase.auth.signOut()
 
     if (error) {
-      alert(`Не удалось выйти: ${error.message}`)
+      alert(`${t('logoutError')} ${error.message}`)
       return
     }
 
@@ -75,7 +80,7 @@ export default function AuthGate() {
     return (
       <div className="app">
         <p style={{ padding: '40px', color: '#ffffff' }}>
-          Загружаем CoinPilot...
+          {t('sessionLoading')}
         </p>
       </div>
     )
@@ -108,6 +113,3 @@ export default function AuthGate() {
     />
   )
 }
-
-
-

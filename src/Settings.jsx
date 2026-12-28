@@ -1,11 +1,10 @@
-
 import { useState } from 'react'
 import { supabase } from './lib/supabase'
 import './Settings.css'
 
 const settingsTranslations = {
   ru: {
-    label: 'YOUR ACCOUNT',
+    label: 'ТВОЙ АККАУНТ',
     title: 'Настройки аккаунта',
     subtitle: 'Управляй своим профилем и безопасностью.',
     profile: 'Профиль',
@@ -91,7 +90,7 @@ const settingsTranslations = {
     passwordMismatch: 'Die Passwörter stimmen nicht überein.',
     passwordChanged: 'Passwort erfolgreich geändert.',
     passwordError: 'Das Passwort konnte nicht geändert werden.',
-    dataProtection: 'Datenschutz',
+    dataProtection: 'Datensicherheit',
     authorization: 'Authentifizierung',
     userData: 'Benutzerdaten',
     rls: 'Durch RLS-Zugriffsregeln geschützt',

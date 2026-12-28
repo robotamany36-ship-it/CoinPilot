@@ -80,7 +80,7 @@ const watchlistTranslations = {
   fr: {
     label: 'TA LISTE PERSONNELLE', title: 'Favoris',
     description: 'Suis les cryptomonnaies qui t’intéressent.',
-    myCoins: 'Mes cryptomonnaies', coins: 'monnaies',
+    myCoins: 'Mes cryptomonnaies', coins: 'cryptomonnaies',
     emptyTitle: 'Ta liste est vide',
     emptyDescription: 'Ajoute des cryptomonnaies ci-dessous pour suivre leurs prix.',
     coin: 'Monnaie', price: 'Prix', change: 'Variation sur 24 h',

@@ -1,4 +1,3 @@
-
 export const translations = {
   en: {
     language: 'English',
@@ -23,6 +22,8 @@ export const translations = {
     volume24h: '24h volume',
     refresh: 'Refresh',
     loading: 'Loading...',
+    sessionLoading: 'Restoring your session...',
+    logoutError: 'Could not log out.',
     coinsLoaded: 'Coins loaded',
     dataSource: 'Data source',
     lastUpdate: 'Last update',
@@ -89,6 +90,8 @@ export const translations = {
     volume24h: 'Handelsvolumen 24 Std.',
     refresh: 'Aktualisieren',
     loading: 'Wird geladen...',
+    sessionLoading: 'Sitzung wird wiederhergestellt...',
+    logoutError: 'Abmelden fehlgeschlagen.',
     coinsLoaded: 'Geladene Coins',
     dataSource: 'Datenquelle',
     lastUpdate: 'Letzte Aktualisierung',
@@ -155,6 +158,8 @@ export const translations = {
     volume24h: 'Объём торгов за 24 часа',
     refresh: 'Обновить',
     loading: 'Загрузка...',
+    sessionLoading: 'Восстанавливаем сессию...',
+    logoutError: 'Не удалось выйти из аккаунта.',
     coinsLoaded: 'Монет загружено',
     dataSource: 'Источник данных',
     lastUpdate: 'Последнее обновление',
@@ -221,6 +226,8 @@ export const translations = {
     volume24h: 'Обсяг торгів за 24 години',
     refresh: 'Оновити',
     loading: 'Завантаження...',
+    sessionLoading: 'Відновлюємо сеанс...',
+    logoutError: 'Не вдалося вийти з облікового запису.',
     coinsLoaded: 'Завантажено монет',
     dataSource: 'Джерело даних',
     lastUpdate: 'Останнє оновлення',
@@ -287,6 +294,8 @@ export const translations = {
     volume24h: 'Volumen en 24 h',
     refresh: 'Actualizar',
     loading: 'Cargando...',
+    sessionLoading: 'Restaurando tu sesión...',
+    logoutError: 'No se pudo cerrar la sesión.',
     coinsLoaded: 'Monedas cargadas',
     dataSource: 'Fuente de datos',
     lastUpdate: 'Última actualización',
@@ -353,6 +362,8 @@ export const translations = {
     volume24h: 'Volume sur 24 h',
     refresh: 'Actualiser',
     loading: 'Chargement...',
+    sessionLoading: 'Restauration de votre session...',
+    logoutError: 'Impossible de se déconnecter.',
     coinsLoaded: 'Monnaies chargées',
     dataSource: 'Source des données',
     lastUpdate: 'Dernière mise à jour',
@@ -419,6 +430,8 @@ export const translations = {
     volume24h: 'Volume em 24 h',
     refresh: 'Atualizar',
     loading: 'Carregando...',
+    sessionLoading: 'A restaurar a tua sessão...',
+    logoutError: 'Não foi possível terminar a sessão.',
     coinsLoaded: 'Moedas carregadas',
     dataSource: 'Fonte de dados',
     lastUpdate: 'Última atualização',
@@ -485,6 +498,8 @@ export const translations = {
     volume24h: '24 saatlik işlem hacmi',
     refresh: 'Yenile',
     loading: 'Yükleniyor...',
+    sessionLoading: 'Oturumunuz geri yükleniyor...',
+    logoutError: 'Oturum kapatılamadı.',
     coinsLoaded: 'Yüklenen coinler',
     dataSource: 'Veri kaynağı',
     lastUpdate: 'Son güncelleme',
@@ -532,4 +547,3 @@ export const translations = {
 export function translate(language, key) {
   return translations[language]?.[key] || translations.en[key] || key
 }
-
