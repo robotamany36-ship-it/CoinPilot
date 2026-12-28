@@ -189,6 +189,306 @@ const translations = {
     ]
   },
 
+  it: {
+    "eyebrow": "CENTRO DI APPRENDIMENTO COINPILOT",
+    "title": "Accademia Crypto",
+    "subtitle": "Scopri le criptovalute, la tecnologia blockchain, la sicurezza e l'analisi di mercato.",
+    "progress": "I tuoi progressi",
+    "completedCount": "Lezioni completate",
+    "all": "Tutte le lezioni",
+    "basics": "Fondamenti",
+    "technology": "Tecnologia",
+    "security": "Sicurezza",
+    "analytics": "Analisi",
+    "back": "← Tutte le lezioni",
+    "library": "Biblioteca delle conoscenze",
+    "choose": "Scegli una lezione e impara al tuo ritmo.",
+    "lessons": "lezioni",
+    "completed": "✓ Completata",
+    "repeat": "Ripassa la lezione",
+    "start": "Inizia a imparare",
+    "markDone": "Segna come completata",
+    "done": "✓ Lezione completata",
+    "disclaimer": "I materiali didattici sono solo a scopo informativo e non costituiscono consulenza finanziaria.",
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzato",
+    "minutes": "minuti",
+    "items": [
+      {
+        "title": "Che cos'è una criptovaluta",
+        "description": "Scopri gli asset digitali e come funzionano.",
+        "content": [
+          "Una criptovaluta è un asset digitale che può essere trasferito tra utenti tramite reti specializzate.",
+          "A differenza del denaro tradizionale, molte criptovalute funzionano senza un emittente centrale.",
+          "I prezzi delle criptovalute possono variare notevolmente. Comprendi i rischi prima di prendere decisioni finanziarie."
+        ]
+      },
+      {
+        "title": "Come funziona Bitcoin",
+        "description": "Scopri la prima e più conosciuta criptovaluta.",
+        "content": [
+          "Bitcoin è una rete di pagamento decentralizzata e un asset digitale.",
+          "Le transazioni vengono registrate in un registro pubblico chiamato blockchain.",
+          "I nuovi blocchi vengono creati utilizzando il meccanismo Proof of Work."
+        ]
+      },
+      {
+        "title": "Che cos'è la blockchain",
+        "description": "Comprendi il funzionamento della tecnologia a registro distribuito.",
+        "content": [
+          "Una blockchain è una sequenza di blocchi di dati collegati tra loro.",
+          "Le copie del registro possono essere conservate da molti partecipanti alla rete.",
+          "I meccanismi crittografici aiutano a verificare l'integrità dei dati."
+        ]
+      },
+      {
+        "title": "Portafogli crypto",
+        "description": "Scopri la differenza tra portafogli caldi e freddi.",
+        "content": [
+          "Un portafoglio crypto gestisce le chiavi che consentono l'accesso agli asset sulla blockchain.",
+          "I portafogli caldi sono connessi a Internet; quelli freddi conservano le chiavi offline.",
+          "Non condividere mai la frase seed o le chiavi private con nessuno."
+        ]
+      },
+      {
+        "title": "Come leggere i grafici",
+        "description": "Scopri prezzi, volumi e movimenti di mercato.",
+        "content": [
+          "Un grafico mostra l'andamento del prezzo di un asset in un periodo selezionato.",
+          "Il volume di scambio aiuta a misurare l'attività del mercato.",
+          "I movimenti passati dei prezzi non garantiscono risultati futuri."
+        ]
+      },
+      {
+        "title": "Come riconoscere le truffe",
+        "description": "Scopri le truffe più comuni nel settore crypto.",
+        "content": [
+          "Diffida delle promesse di rendimenti elevati garantiti.",
+          "Controlla gli indirizzi dei siti web e non inserire mai la frase seed in pagine sconosciute.",
+          "Non fidarti degli sconosciuti che ti fanno pressione per trasferire fondi con urgenza."
+        ]
+      },
+      {
+        "title": "Analisi fondamentale",
+        "description": "Esplora le metriche chiave per valutare i progetti crypto.",
+        "content": [
+          "L'analisi fondamentale considera tecnologia, team, casi d'uso ed economia di un progetto.",
+          "Tra i fattori utili ci sono capitalizzazione di mercato, offerta di token, attività della rete e concorrenti.",
+          "Nessuna singola metrica può garantire il successo di un progetto."
+        ]
+      },
+      {
+        "title": "Smart contract",
+        "description": "Comprendi come vengono eseguiti i programmi sulle blockchain.",
+        "content": [
+          "Uno smart contract è un programma che viene eseguito su una rete blockchain.",
+          "Gli smart contract vengono utilizzati in DeFi, NFT e altre applicazioni.",
+          "Gli errori nel codice degli smart contract possono causare la perdita di fondi."
+        ]
+      }
+    ]
+  },
+  nl: {
+    "eyebrow": "COINPILOT LEERCENTRUM",
+    "title": "Crypto Academy",
+    "subtitle": "Leer over cryptovaluta, blockchaintechnologie, beveiliging en marktanalyse.",
+    "progress": "Jouw voortgang",
+    "completedCount": "Voltooide lessen",
+    "all": "Alle lessen",
+    "basics": "Basis",
+    "technology": "Technologie",
+    "security": "Beveiliging",
+    "analytics": "Analyse",
+    "back": "← Alle lessen",
+    "library": "Kennisbibliotheek",
+    "choose": "Kies een les en leer in je eigen tempo.",
+    "lessons": "lessen",
+    "completed": "✓ Voltooid",
+    "repeat": "Les opnieuw bekijken",
+    "start": "Begin met leren",
+    "markDone": "Markeren als voltooid",
+    "done": "✓ Les voltooid",
+    "disclaimer": "Educatief materiaal is uitsluitend bedoeld ter informatie en vormt geen beleggingsadvies.",
+    "beginner": "Beginner",
+    "intermediate": "Gemiddeld",
+    "advanced": "Gevorderd",
+    "minutes": "minuten",
+    "items": [
+      {
+        "title": "Wat is cryptocurrency",
+        "description": "Ontdek digitale activa en hoe ze werken.",
+        "content": [
+          "Cryptocurrency is een digitaal activum dat via gespecialiseerde netwerken tussen gebruikers kan worden overgedragen.",
+          "In tegenstelling tot traditioneel geld werken veel cryptovaluta zonder centrale uitgever.",
+          "Cryptoprijzen kunnen sterk veranderen. Begrijp de risico's voordat je financiële beslissingen neemt."
+        ]
+      },
+      {
+        "title": "Hoe werkt Bitcoin",
+        "description": "Ontdek de eerste en bekendste cryptovaluta.",
+        "content": [
+          "Bitcoin is een gedecentraliseerd betalingsnetwerk en digitaal activum.",
+          "Transacties worden vastgelegd in een openbaar register dat de blockchain wordt genoemd.",
+          "Nieuwe blokken worden aangemaakt met het Proof of Work-mechanisme."
+        ]
+      },
+      {
+        "title": "Wat is blockchain",
+        "description": "Begrijp hoe gedistribueerde grootboektechnologie werkt.",
+        "content": [
+          "Een blockchain is een reeks gegevensblokken die met elkaar verbonden zijn.",
+          "Kopieën van het register kunnen door veel netwerkdeelnemers worden bewaard.",
+          "Cryptografische mechanismen helpen de integriteit van gegevens te controleren."
+        ]
+      },
+      {
+        "title": "Crypto-wallets",
+        "description": "Leer het verschil tussen hot en cold wallets.",
+        "content": [
+          "Een crypto-wallet beheert de sleutels die toegang geven tot blockchainactiva.",
+          "Hot wallets zijn verbonden met internet; cold wallets bewaren sleutels offline.",
+          "Deel je seed phrase of privésleutels nooit met iemand."
+        ]
+      },
+      {
+        "title": "Grafieken lezen",
+        "description": "Leer over prijzen, volumes en marktbewegingen.",
+        "content": [
+          "Een grafiek toont de prijsbeweging van een activum over een geselecteerde periode.",
+          "Het handelsvolume helpt de marktactiviteit te meten.",
+          "Prijsbewegingen uit het verleden bieden geen garantie voor toekomstige resultaten."
+        ]
+      },
+      {
+        "title": "Oplichting herkennen",
+        "description": "Leer over veelvoorkomende scams in de cryptosector.",
+        "content": [
+          "Wees voorzichtig met beloften van gegarandeerd hoge rendementen.",
+          "Controleer webadressen en voer je seed phrase nooit in op onbekende pagina's.",
+          "Vertrouw geen vreemden die je onder druk zetten om snel geld over te maken."
+        ]
+      },
+      {
+        "title": "Fundamentele analyse",
+        "description": "Ontdek belangrijke statistieken om cryptoprojecten te beoordelen.",
+        "content": [
+          "Fundamentele analyse kijkt naar de technologie, het team, de toepassingen en de economie van een project.",
+          "Nuttige factoren zijn marktkapitalisatie, tokenaanbod, netwerkactiviteit en concurrenten.",
+          "Geen enkele afzonderlijke statistiek kan het succes van een project garanderen."
+        ]
+      },
+      {
+        "title": "Smart contracts",
+        "description": "Begrijp hoe programma's op blockchains worden uitgevoerd.",
+        "content": [
+          "Een smart contract is een programma dat op een blockchainnetwerk draait.",
+          "Smart contracts worden gebruikt in DeFi, NFT's en andere toepassingen.",
+          "Fouten in smart-contractcode kunnen leiden tot verlies van geld."
+        ]
+      }
+    ]
+  },
+  el: {
+    "eyebrow": "ΚΕΝΤΡΟ ΜΑΘΗΣΗΣ COINPILOT",
+    "title": "Ακαδημία Crypto",
+    "subtitle": "Μάθε για τα κρυπτονομίσματα, την τεχνολογία blockchain, την ασφάλεια και την ανάλυση αγοράς.",
+    "progress": "Η πρόοδός σου",
+    "completedCount": "Ολοκληρωμένα μαθήματα",
+    "all": "Όλα τα μαθήματα",
+    "basics": "Βασικά",
+    "technology": "Τεχνολογία",
+    "security": "Ασφάλεια",
+    "analytics": "Αναλύσεις",
+    "back": "← Όλα τα μαθήματα",
+    "library": "Βιβλιοθήκη γνώσεων",
+    "choose": "Επίλεξε ένα μάθημα και μάθε με τον δικό σου ρυθμό.",
+    "lessons": "μαθήματα",
+    "completed": "✓ Ολοκληρώθηκε",
+    "repeat": "Επανάληψη μαθήματος",
+    "start": "Ξεκίνα τη μάθηση",
+    "markDone": "Σήμανση ως ολοκληρωμένο",
+    "done": "✓ Το μάθημα ολοκληρώθηκε",
+    "disclaimer": "Το εκπαιδευτικό υλικό παρέχεται μόνο για ενημερωτικούς σκοπούς και δεν αποτελεί επενδυτική συμβουλή.",
+    "beginner": "Αρχάριος",
+    "intermediate": "Μεσαίο επίπεδο",
+    "advanced": "Προχωρημένο",
+    "minutes": "λεπτά",
+    "items": [
+      {
+        "title": "Τι είναι το κρυπτονόμισμα",
+        "description": "Ανακάλυψε τα ψηφιακά περιουσιακά στοιχεία και πώς λειτουργούν.",
+        "content": [
+          "Το κρυπτονόμισμα είναι ένα ψηφιακό περιουσιακό στοιχείο που μπορεί να μεταφερθεί μεταξύ χρηστών μέσω εξειδικευμένων δικτύων.",
+          "Σε αντίθεση με τα παραδοσιακά χρήματα, πολλά κρυπτονομίσματα λειτουργούν χωρίς κεντρικό εκδότη.",
+          "Οι τιμές των κρυπτονομισμάτων μπορεί να μεταβάλλονται σημαντικά. Κατανόησε τους κινδύνους πριν λάβεις οικονομικές αποφάσεις."
+        ]
+      },
+      {
+        "title": "Πώς λειτουργεί το Bitcoin",
+        "description": "Γνώρισε το πρώτο και πιο γνωστό κρυπτονόμισμα.",
+        "content": [
+          "Το Bitcoin είναι ένα αποκεντρωμένο δίκτυο πληρωμών και ψηφιακό περιουσιακό στοιχείο.",
+          "Οι συναλλαγές καταγράφονται σε ένα δημόσιο αρχείο που ονομάζεται blockchain.",
+          "Τα νέα μπλοκ δημιουργούνται με τον μηχανισμό Proof of Work."
+        ]
+      },
+      {
+        "title": "Τι είναι το blockchain",
+        "description": "Κατανόησε πώς λειτουργεί η τεχνολογία κατανεμημένου καθολικού.",
+        "content": [
+          "Ένα blockchain είναι μια ακολουθία συνδεδεμένων μπλοκ δεδομένων.",
+          "Αντίγραφα του καθολικού μπορούν να αποθηκεύονται από πολλούς συμμετέχοντες στο δίκτυο.",
+          "Οι κρυπτογραφικοί μηχανισμοί βοηθούν στην επαλήθευση της ακεραιότητας των εγγραφών."
+        ]
+      },
+      {
+        "title": "Πορτοφόλια crypto",
+        "description": "Μάθε τη διαφορά ανάμεσα σε hot και cold πορτοφόλια.",
+        "content": [
+          "Ένα πορτοφόλι crypto διαχειρίζεται τα κλειδιά που παρέχουν πρόσβαση σε περιουσιακά στοιχεία blockchain.",
+          "Τα hot πορτοφόλια συνδέονται στο διαδίκτυο· τα cold πορτοφόλια διατηρούν τα κλειδιά εκτός σύνδεσης.",
+          "Μη μοιράζεσαι ποτέ τη φράση seed ή τα ιδιωτικά κλειδιά σου."
+        ]
+      },
+      {
+        "title": "Πώς να διαβάζεις γραφήματα",
+        "description": "Μάθε για τις τιμές, τον όγκο και τις κινήσεις της αγοράς.",
+        "content": [
+          "Ένα γράφημα δείχνει την κίνηση της τιμής ενός περιουσιακού στοιχείου σε επιλεγμένη περίοδο.",
+          "Ο όγκος συναλλαγών βοηθά στη μέτρηση της δραστηριότητας της αγοράς.",
+          "Οι προηγούμενες κινήσεις τιμών δεν εγγυώνται μελλοντικά αποτελέσματα."
+        ]
+      },
+      {
+        "title": "Πώς να αναγνωρίζεις απάτες",
+        "description": "Μάθε για τις συνηθισμένες απάτες στον χώρο των crypto.",
+        "content": [
+          "Να είσαι προσεκτικός με υποσχέσεις για εγγυημένες υψηλές αποδόσεις.",
+          "Έλεγχε τις διευθύνσεις ιστοτόπων και μη βάζεις ποτέ τη φράση seed σε άγνωστες σελίδες.",
+          "Μην εμπιστεύεσαι αγνώστους που σε πιέζουν να μεταφέρεις χρήματα επειγόντως."
+        ]
+      },
+      {
+        "title": "Θεμελιώδης ανάλυση",
+        "description": "Εξερεύνησε βασικούς δείκτες για την αξιολόγηση έργων crypto.",
+        "content": [
+          "Η θεμελιώδης ανάλυση εξετάζει την τεχνολογία, την ομάδα, τις χρήσεις και τα οικονομικά ενός έργου.",
+          "Χρήσιμοι παράγοντες είναι η κεφαλαιοποίηση αγοράς, η προσφορά token, η δραστηριότητα δικτύου και οι ανταγωνιστές.",
+          "Κανένας μεμονωμένος δείκτης δεν μπορεί να εγγυηθεί την επιτυχία ενός έργου."
+        ]
+      },
+      {
+        "title": "Έξυπνα συμβόλαια",
+        "description": "Κατανόησε πώς εκτελούνται προγράμματα σε blockchain.",
+        "content": [
+          "Ένα έξυπνο συμβόλαιο είναι ένα πρόγραμμα που εκτελείται σε δίκτυο blockchain.",
+          "Τα έξυπνα συμβόλαια χρησιμοποιούνται σε DeFi, NFT και άλλες εφαρμογές.",
+          "Τα σφάλματα στον κώδικα έξυπνων συμβολαίων μπορεί να οδηγήσουν σε απώλεια χρημάτων."
+        ]
+      }
+    ]
+  },
   en: {
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Crypto Academy',
