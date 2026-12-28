@@ -20,6 +20,8 @@ jobs:
     name: Validate backup workflow
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
       - name: Check workflow file and required commands
         shell: bash
         run: |
