@@ -526,6 +526,105 @@ const translations = {
     ]
   },
   sk: {
+    eyebrow: "VZDELÁVACIE CENTRUM COINPILOT",
+    title: "Krypto akadémia",
+    subtitle: "Spoznajte kryptomeny, technológiu blockchain, bezpečnosť a analýzu trhu.",
+    progress: "Váš pokrok",
+    completedCount: "Dokončené lekcie",
+    all: "Všetky lekcie",
+    basics: "Základy",
+    technology: "Technológia",
+    security: "Bezpečnosť",
+    analytics: "Analytika",
+    back: "← Všetky lekcie",
+    library: "Knižnica vedomostí",
+    choose: "Vyberte si lekciu a učte sa vlastným tempom.",
+    lessons: "lekcií",
+    completed: "✓ Dokončené",
+    repeat: "Zopakovať lekciu",
+    start: "Začať sa učiť",
+    markDone: "Označiť ako dokončenú",
+    done: "✓ Lekcia dokončená",
+    disclaimer: "Vzdelávacie materiály slúžia iba na informačné účely a nepredstavujú investičné odporúčanie.",
+    beginner: "Začiatočník",
+    intermediate: "Mierne pokročilý",
+    advanced: "Pokročilý",
+    minutes: "minút",
+    items: [
+      {
+        "title": "Čo je kryptomena",
+        "description": "Spoznajte digitálne aktíva a spôsob ich fungovania.",
+        "content": [
+          "Kryptomena je digitálne aktívum, ktoré možno prevádzať medzi používateľmi prostredníctvom špecializovaných sietí.",
+          "Na rozdiel od tradičných peňazí funguje mnoho kryptomien bez jediného centrálneho emitenta.",
+          "Ceny kryptomien sa môžu výrazne meniť. Pred finančnými rozhodnutiami pochopte súvisiace riziká."
+        ]
+      },
+      {
+        "title": "Ako funguje Bitcoin",
+        "description": "Spoznajte prvú a najznámejšiu kryptomenu.",
+        "content": [
+          "Bitcoin je decentralizovaná platobná sieť a digitálne aktívum.",
+          "Transakcie sa zaznamenávajú do verejného registra nazývaného blockchain.",
+          "Nové bloky vznikajú pomocou mechanizmu Proof of Work."
+        ]
+      },
+      {
+        "title": "Čo je blockchain",
+        "description": "Zistite, ako funguje technológia distribuovanej účtovnej knihy.",
+        "content": [
+          "Blockchain je postupnosť navzájom prepojených dátových blokov.",
+          "Kópie registra môžu uchovávať mnohí účastníci siete.",
+          "Kryptografické mechanizmy pomáhajú overovať integritu záznamov."
+        ]
+      },
+      {
+        "title": "Kryptomenové peňaženky",
+        "description": "Spoznajte rozdiel medzi hot a cold peňaženkami.",
+        "content": [
+          "Kryptomenová peňaženka spravuje kľúče, ktoré umožňujú prístup k aktívam na blockchaine.",
+          "Hot peňaženky sú pripojené na internet, cold peňaženky uchovávajú kľúče offline.",
+          "Nikdy nikomu neposkytujte obnovovaciu frázu ani súkromné kľúče."
+        ]
+      },
+      {
+        "title": "Ako čítať grafy",
+        "description": "Spoznajte cenu, objem a pohyby trhu.",
+        "content": [
+          "Graf zobrazuje zmenu ceny aktíva vo vybranom období.",
+          "Objem obchodovania pomáha merať aktivitu trhu.",
+          "Minulé pohyby cien nezaručujú budúce výsledky."
+        ]
+      },
+      {
+        "title": "Ako rozpoznať podvody",
+        "description": "Spoznajte bežné podvody v kryptomenovom odvetví.",
+        "content": [
+          "Buďte opatrní pri sľuboch zaručených vysokých výnosov.",
+          "Kontrolujte adresy webových stránok a nikdy nezadávajte obnovovaciu frázu na neznámych stránkach.",
+          "Nedôverujte cudzím ľuďom, ktorí vás naliehavo nútia previesť prostriedky."
+        ]
+      },
+      {
+        "title": "Fundamentálna analýza",
+        "description": "Spoznajte kľúčové ukazovatele na hodnotenie kryptomenových projektov.",
+        "content": [
+          "Fundamentálna analýza zohľadňuje technológiu projektu, tím, využitie a ekonomiku.",
+          "Medzi užitočné faktory patria trhová kapitalizácia, ponuka tokenov, aktivita siete a konkurencia.",
+          "Žiadny jednotlivý ukazovateľ nedokáže zaručiť úspech projektu."
+        ]
+      },
+      {
+        "title": "Inteligentné kontrakty",
+        "description": "Zistite, ako programy fungujú v blockchaine.",
+        "content": [
+          "Inteligentný kontrakt je program, ktorý funguje v blockchainovej sieti.",
+          "Inteligentné kontrakty sa používajú v DeFi, NFT a ďalších aplikáciách.",
+          "Chyby v kóde inteligentného kontraktu môžu viesť k strate prostriedkov."
+        ]
+      }
+    ]
+  },
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Krypto akadémia',
     subtitle: 'Learn about cryptocurrencies, blockchain technology, security and market analysis.',
@@ -562,6 +661,105 @@ const translations = {
     ]
   },
   hu: {
+    eyebrow: "COINPILOT OKTATÁSI KÖZPONT",
+    title: "Kriptoakadémia",
+    subtitle: "Ismerd meg a kriptovalutákat, a blokklánc-technológiát, a biztonságot és a piacelemzést.",
+    progress: "Haladásod",
+    completedCount: "Befejezett leckék",
+    all: "Összes lecke",
+    basics: "Alapok",
+    technology: "Technológia",
+    security: "Biztonság",
+    analytics: "Elemzés",
+    back: "← Összes lecke",
+    library: "Tudástár",
+    choose: "Válassz egy leckét, és tanulj a saját tempódban.",
+    lessons: "lecke",
+    completed: "✓ Befejezve",
+    repeat: "Lecke ismétlése",
+    start: "Tanulás megkezdése",
+    markDone: "Megjelölés befejezettként",
+    done: "✓ Lecke befejezve",
+    disclaimer: "Az oktatási anyagok kizárólag tájékoztató jellegűek, és nem minősülnek befektetési tanácsadásnak.",
+    beginner: "Kezdő",
+    intermediate: "Középhaladó",
+    advanced: "Haladó",
+    minutes: "perc",
+    items: [
+      {
+        "title": "Mi az a kriptovaluta?",
+        "description": "Ismerd meg a digitális eszközöket és működésüket.",
+        "content": [
+          "A kriptovaluta digitális eszköz, amely speciális hálózatokon keresztül továbbítható a felhasználók között.",
+          "A hagyományos pénzzel ellentétben sok kriptovaluta egyetlen központi kibocsátó nélkül működik.",
+          "A kriptovaluták ára jelentősen változhat. Pénzügyi döntés előtt értsd meg a kockázatokat."
+        ]
+      },
+      {
+        "title": "Hogyan működik a Bitcoin?",
+        "description": "Ismerd meg az első és legismertebb kriptovalutát.",
+        "content": [
+          "A Bitcoin decentralizált fizetési hálózat és digitális eszköz.",
+          "A tranzakciókat egy blokkláncnak nevezett nyilvános főkönyv rögzíti.",
+          "Az új blokkok a Proof of Work mechanizmussal jönnek létre."
+        ]
+      },
+      {
+        "title": "Mi az a blokklánc?",
+        "description": "Értsd meg az elosztott főkönyvi technológia működését.",
+        "content": [
+          "A blokklánc egymáshoz kapcsolódó adatblokkok sorozata.",
+          "A főkönyv másolatait a hálózat számos résztvevője tárolhatja.",
+          "A kriptográfiai mechanizmusok segítenek ellenőrizni a rekordok sértetlenségét."
+        ]
+      },
+      {
+        "title": "Kriptotárcák",
+        "description": "Ismerd meg a hot és cold tárcák közötti különbséget.",
+        "content": [
+          "A kriptotárca kezeli azokat a kulcsokat, amelyek hozzáférést biztosítanak a blokkláncon lévő eszközökhöz.",
+          "A hot tárcák csatlakoznak az internethez, a cold tárcák offline tárolják a kulcsokat.",
+          "Soha ne oszd meg senkivel a helyreállító kifejezést vagy a privát kulcsokat."
+        ]
+      },
+      {
+        "title": "Hogyan olvass grafikonokat?",
+        "description": "Ismerd meg az árfolyamot, a forgalmat és a piaci mozgásokat.",
+        "content": [
+          "A grafikon egy eszköz árának változását mutatja a kiválasztott időszakban.",
+          "A kereskedési volumen segít mérni a piaci aktivitást.",
+          "A korábbi ármozgások nem garantálják a jövőbeli eredményeket."
+        ]
+      },
+      {
+        "title": "Hogyan ismerd fel a csalásokat?",
+        "description": "Ismerd meg a kriptoipar gyakori csalási módszereit.",
+        "content": [
+          "Légy óvatos a garantált, magas hozamot ígérő ajánlatokkal.",
+          "Ellenőrizd a webcímeket, és soha ne add meg a helyreállító kifejezésedet ismeretlen oldalakon.",
+          "Ne bízz azokban az idegenekben, akik sürgős pénzátutalásra próbálnak rávenni."
+        ]
+      },
+      {
+        "title": "Fundamentális elemzés",
+        "description": "Ismerd meg a kriptoprojektek értékelésének fő mutatóit.",
+        "content": [
+          "A fundamentális elemzés figyelembe veszi a projekt technológiáját, csapatát, felhasználási területeit és gazdasági modelljét.",
+          "Hasznos tényező a piaci kapitalizáció, a tokenkínálat, a hálózati aktivitás és a versenytársak.",
+          "Egyetlen mutató sem garantálhatja egy projekt sikerét."
+        ]
+      },
+      {
+        "title": "Okosszerződések",
+        "description": "Értsd meg, hogyan futnak programok a blokkláncokon.",
+        "content": [
+          "Az okosszerződés egy blokklánchálózaton futó program.",
+          "Az okosszerződéseket a DeFi, az NFT-k és más alkalmazások használják.",
+          "Az okosszerződés kódjának hibái pénzeszközök elvesztéséhez vezethetnek."
+        ]
+      }
+    ]
+  },
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Kriptoakadémia',
     subtitle: 'Learn about cryptocurrencies, blockchain technology, security and market analysis.',
@@ -598,6 +796,105 @@ const translations = {
     ]
   },
   hr: {
+    eyebrow: "COINPILOT CENTAR ZA UČENJE",
+    title: "Kripto akademija",
+    subtitle: "Upoznajte kriptovalute, blockchain tehnologiju, sigurnost i analizu tržišta.",
+    progress: "Vaš napredak",
+    completedCount: "Dovršene lekcije",
+    all: "Sve lekcije",
+    basics: "Osnove",
+    technology: "Tehnologija",
+    security: "Sigurnost",
+    analytics: "Analitika",
+    back: "← Sve lekcije",
+    library: "Knjižnica znanja",
+    choose: "Odaberite lekciju i učite vlastitim tempom.",
+    lessons: "lekcija",
+    completed: "✓ Dovršeno",
+    repeat: "Ponovi lekciju",
+    start: "Započni učenje",
+    markDone: "Označi kao dovršeno",
+    done: "✓ Lekcija dovršena",
+    disclaimer: "Obrazovni materijali služe isključivo u informativne svrhe i ne predstavljaju investicijski savjet.",
+    beginner: "Početnik",
+    intermediate: "Srednja razina",
+    advanced: "Napredni",
+    minutes: "minuta",
+    items: [
+      {
+        "title": "Što je kriptovaluta?",
+        "description": "Upoznajte digitalnu imovinu i način na koji funkcionira.",
+        "content": [
+          "Kriptovaluta je digitalna imovina koja se može prenositi među korisnicima putem posebnih mreža.",
+          "Za razliku od tradicionalnog novca, mnoge kriptovalute funkcioniraju bez jednog središnjeg izdavatelja.",
+          "Cijene kriptovaluta mogu se znatno mijenjati. Prije financijskih odluka razumijte povezane rizike."
+        ]
+      },
+      {
+        "title": "Kako funkcionira Bitcoin?",
+        "description": "Upoznajte prvu i najpoznatiju kriptovalutu.",
+        "content": [
+          "Bitcoin je decentralizirana platna mreža i digitalna imovina.",
+          "Transakcije se bilježe u javnom registru koji se naziva blockchain.",
+          "Novi blokovi nastaju pomoću mehanizma Proof of Work."
+        ]
+      },
+      {
+        "title": "Što je blockchain?",
+        "description": "Saznajte kako funkcionira tehnologija distribuirane knjige.",
+        "content": [
+          "Blockchain je niz međusobno povezanih blokova podataka.",
+          "Kopije registra mogu pohranjivati brojni sudionici mreže.",
+          "Kriptografski mehanizmi pomažu provjeriti cjelovitost zapisa."
+        ]
+      },
+      {
+        "title": "Kripto novčanici",
+        "description": "Saznajte razliku između hot i cold novčanika.",
+        "content": [
+          "Kripto novčanik upravlja ključevima koji omogućuju pristup imovini na blockchainu.",
+          "Hot novčanici povezani su s internetom, a cold novčanici čuvaju ključeve izvan mreže.",
+          "Nikada nikome ne otkrivajte frazu za oporavak ni privatne ključeve."
+        ]
+      },
+      {
+        "title": "Kako čitati grafikone",
+        "description": "Upoznajte cijenu, volumen i kretanja tržišta.",
+        "content": [
+          "Grafikon prikazuje promjenu cijene imovine tijekom odabranog razdoblja.",
+          "Opseg trgovanja pomaže mjeriti aktivnost tržišta.",
+          "Povijesna kretanja cijena ne jamče buduće rezultate."
+        ]
+      },
+      {
+        "title": "Kako prepoznati prijevare",
+        "description": "Upoznajte česte prijevare u kriptoindustriji.",
+        "content": [
+          "Budite oprezni s obećanjima zajamčene visoke zarade.",
+          "Provjeravajte web-adrese i nikada ne unosite frazu za oporavak na nepoznatim stranicama.",
+          "Ne vjerujte nepoznatim osobama koje vas požuruju na prijenos sredstava."
+        ]
+      },
+      {
+        "title": "Fundamentalna analiza",
+        "description": "Upoznajte ključne pokazatelje za procjenu kripto projekata.",
+        "content": [
+          "Fundamentalna analiza uzima u obzir tehnologiju projekta, tim, primjenu i ekonomiju.",
+          "Korisni čimbenici uključuju tržišnu kapitalizaciju, ponudu tokena, aktivnost mreže i konkurenciju.",
+          "Nijedan pojedinačni pokazatelj ne može jamčiti uspjeh projekta."
+        ]
+      },
+      {
+        "title": "Pametni ugovori",
+        "description": "Saznajte kako programi rade na blockchain mrežama.",
+        "content": [
+          "Pametni ugovor je program koji se izvršava na blockchain mreži.",
+          "Pametni ugovori koriste se u DeFi-ju, NFT-ovima i drugim aplikacijama.",
+          "Pogreške u kodu pametnog ugovora mogu dovesti do gubitka sredstava."
+        ]
+      }
+    ]
+  },
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Kripto akademija',
     subtitle: 'Learn about cryptocurrencies, blockchain technology, security and market analysis.',
@@ -634,6 +931,105 @@ const translations = {
     ]
   },
   sl: {
+    eyebrow: "COINPILOT IZOBRAŽEVALNI CENTER",
+    title: "Kripto akademija",
+    subtitle: "Spoznajte kriptovalute, tehnologijo blockchain, varnost in analizo trga.",
+    progress: "Vaš napredek",
+    completedCount: "Dokončane lekcije",
+    all: "Vse lekcije",
+    basics: "Osnove",
+    technology: "Tehnologija",
+    security: "Varnost",
+    analytics: "Analitika",
+    back: "← Vse lekcije",
+    library: "Knjižnica znanja",
+    choose: "Izberite lekcijo in se učite v svojem tempu.",
+    lessons: "lekcij",
+    completed: "✓ Dokončano",
+    repeat: "Ponovi lekcijo",
+    start: "Začni učenje",
+    markDone: "Označi kot dokončano",
+    done: "✓ Lekcija dokončana",
+    disclaimer: "Izobraževalna gradiva so namenjena izključno informiranju in ne predstavljajo naložbenega nasveta.",
+    beginner: "Začetnik",
+    intermediate: "Srednje napredni",
+    advanced: "Napredni",
+    minutes: "minut",
+    items: [
+      {
+        "title": "Kaj je kriptovaluta?",
+        "description": "Spoznajte digitalna sredstva in njihovo delovanje.",
+        "content": [
+          "Kriptovaluta je digitalno sredstvo, ki ga je mogoče prenašati med uporabniki prek posebnih omrežij.",
+          "Za razliko od običajnega denarja številne kriptovalute delujejo brez enega osrednjega izdajatelja.",
+          "Cene kriptovalut se lahko precej spreminjajo. Pred finančnimi odločitvami spoznajte povezana tveganja."
+        ]
+      },
+      {
+        "title": "Kako deluje Bitcoin?",
+        "description": "Spoznajte prvo in najbolj znano kriptovaluto.",
+        "content": [
+          "Bitcoin je decentralizirano plačilno omrežje in digitalno sredstvo.",
+          "Transakcije se zapisujejo v javno evidenco, imenovano blockchain.",
+          "Novi bloki nastajajo z mehanizmom Proof of Work."
+        ]
+      },
+      {
+        "title": "Kaj je blockchain?",
+        "description": "Spoznajte delovanje tehnologije porazdeljene knjige.",
+        "content": [
+          "Blockchain je zaporedje med seboj povezanih podatkovnih blokov.",
+          "Kopije evidence lahko hranijo številni udeleženci omrežja.",
+          "Kriptografski mehanizmi pomagajo preverjati celovitost zapisov."
+        ]
+      },
+      {
+        "title": "Kripto denarnice",
+        "description": "Spoznajte razliko med vročimi in hladnimi denarnicami.",
+        "content": [
+          "Kripto denarnica upravlja ključe, ki omogočajo dostop do sredstev v blockchainu.",
+          "Vroče denarnice so povezane z internetom, hladne pa hranijo ključe brez povezave.",
+          "Nikoli nikomur ne razkrijte obnovitvene fraze ali zasebnih ključev."
+        ]
+      },
+      {
+        "title": "Kako brati grafe",
+        "description": "Spoznajte ceno, obseg in gibanje trga.",
+        "content": [
+          "Graf prikazuje spremembo cene sredstva v izbranem obdobju.",
+          "Obseg trgovanja pomaga meriti dejavnost trga.",
+          "Pretekla gibanja cen ne zagotavljajo prihodnjih rezultatov."
+        ]
+      },
+      {
+        "title": "Kako prepoznati prevare",
+        "description": "Spoznajte pogoste prevare v kriptoindustriji.",
+        "content": [
+          "Bodite previdni pri obljubah zagotovljenih visokih donosov.",
+          "Preverjajte spletne naslove in nikoli ne vnašajte obnovitvene fraze na neznanih straneh.",
+          "Ne zaupajte neznancem, ki vas silijo v nujen prenos sredstev."
+        ]
+      },
+      {
+        "title": "Fundamentalna analiza",
+        "description": "Spoznajte ključne kazalnike za ocenjevanje kripto projektov.",
+        "content": [
+          "Fundamentalna analiza upošteva tehnologijo projekta, ekipo, primere uporabe in ekonomiko.",
+          "Koristni dejavniki vključujejo tržno kapitalizacijo, ponudbo žetonov, dejavnost omrežja in konkurenco.",
+          "Noben posamezen kazalnik ne more zagotoviti uspeha projekta."
+        ]
+      },
+      {
+        "title": "Pametne pogodbe",
+        "description": "Spoznajte, kako programi delujejo v omrežjih blockchain.",
+        "content": [
+          "Pametna pogodba je program, ki deluje v omrežju blockchain.",
+          "Pametne pogodbe se uporabljajo v DeFi, NFT in drugih aplikacijah.",
+          "Napake v kodi pametne pogodbe lahko povzročijo izgubo sredstev."
+        ]
+      }
+    ]
+  },
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Kripto akademija',
     subtitle: 'Learn about cryptocurrencies, blockchain technology, security and market analysis.',
@@ -670,6 +1066,105 @@ const translations = {
     ]
   },
   bg: {
+    eyebrow: "ОБРАЗОВАТЕЛЕН ЦЕНТЪР COINPILOT",
+    title: "Крипто академия",
+    subtitle: "Научете за криптовалутите, блокчейн технологията, сигурността и пазарния анализ.",
+    progress: "Вашият напредък",
+    completedCount: "Завършени уроци",
+    all: "Всички уроци",
+    basics: "Основи",
+    technology: "Технология",
+    security: "Сигурност",
+    analytics: "Анализи",
+    back: "← Всички уроци",
+    library: "Библиотека със знания",
+    choose: "Изберете урок и учете със собствено темпо.",
+    lessons: "урока",
+    completed: "✓ Завършено",
+    repeat: "Повторете урока",
+    start: "Започнете обучението",
+    markDone: "Отбележете като завършен",
+    done: "✓ Урокът е завършен",
+    disclaimer: "Образователните материали са само с информационна цел и не представляват инвестиционен съвет.",
+    beginner: "Начинаещ",
+    intermediate: "Средно напреднал",
+    advanced: "Напреднал",
+    minutes: "минути",
+    items: [
+      {
+        "title": "Какво е криптовалута?",
+        "description": "Запознайте се с дигиталните активи и начина им на работа.",
+        "content": [
+          "Криптовалутата е дигитален актив, който може да се прехвърля между потребители чрез специализирани мрежи.",
+          "За разлика от традиционните пари много криптовалути работят без единен централен емитент.",
+          "Цените на криптовалутите могат да се променят значително. Разберете рисковете преди финансови решения."
+        ]
+      },
+      {
+        "title": "Как работи Bitcoin?",
+        "description": "Запознайте се с първата и най-известна криптовалута.",
+        "content": [
+          "Bitcoin е децентрализирана платежна мрежа и дигитален актив.",
+          "Транзакциите се записват в публичен регистър, наречен блокчейн.",
+          "Новите блокове се създават чрез механизма Proof of Work."
+        ]
+      },
+      {
+        "title": "Какво е блокчейн?",
+        "description": "Разберете как работи технологията на разпределения регистър.",
+        "content": [
+          "Блокчейнът е последователност от свързани помежду си блокове с данни.",
+          "Копия от регистъра могат да се съхраняват от много участници в мрежата.",
+          "Криптографските механизми помагат да се проверява целостта на записите."
+        ]
+      },
+      {
+        "title": "Крипто портфейли",
+        "description": "Научете разликата между hot и cold портфейлите.",
+        "content": [
+          "Крипто портфейлът управлява ключовете, които осигуряват достъп до активите в блокчейна.",
+          "Hot портфейлите са свързани с интернет, а cold портфейлите съхраняват ключовете офлайн.",
+          "Никога не споделяйте с никого фразата за възстановяване или частните ключове."
+        ]
+      },
+      {
+        "title": "Как да четем графики",
+        "description": "Научете за цената, обема и движенията на пазара.",
+        "content": [
+          "Графиката показва движението на цената на даден актив за избран период.",
+          "Обемът на търговията помага да се измери пазарната активност.",
+          "Миналите движения на цените не гарантират бъдещи резултати."
+        ]
+      },
+      {
+        "title": "Как да разпознаваме измами",
+        "description": "Научете за често срещаните измами в криптоиндустрията.",
+        "content": [
+          "Бъдете внимателни към обещания за гарантирана висока доходност.",
+          "Проверявайте адресите на уебсайтовете и никога не въвеждайте фразата си за възстановяване в непознати страници.",
+          "Не се доверявайте на непознати, които ви притискат да прехвърлите средства спешно."
+        ]
+      },
+      {
+        "title": "Фундаментален анализ",
+        "description": "Научете основните показатели за оценка на криптопроекти.",
+        "content": [
+          "Фундаменталният анализ разглежда технологията, екипа, приложенията и икономиката на проекта.",
+          "Полезни фактори са пазарната капитализация, предлагането на токени, активността на мрежата и конкуренцията.",
+          "Нито един отделен показател не може да гарантира успеха на даден проект."
+        ]
+      },
+      {
+        "title": "Интелигентни договори",
+        "description": "Разберете как програмите работят в блокчейн мрежите.",
+        "content": [
+          "Интелигентният договор е програма, която работи в блокчейн мрежа.",
+          "Интелигентните договори се използват в DeFi, NFT и други приложения.",
+          "Грешки в кода на интелигентен договор могат да доведат до загуба на средства."
+        ]
+      }
+    ]
+  },
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Крипто академия',
     subtitle: 'Learn about cryptocurrencies, blockchain technology, security and market analysis.',
