@@ -48,7 +48,7 @@ const negativeWords = ['crash', 'drop', 'fall', 'loss', 'decline', 'hack', 'expl
 
 function hasTerm(text, term) {
   if (term.length <= 4 && /^[a-z0-9]+$/i.test(term)) {
-    return new RegExp(`\\\\b${term}\\\\b`, 'i').test(text)
+    return new RegExp(`\\b${term}\\b`, 'i').test(text)
   }
   return text.includes(term)
 }
