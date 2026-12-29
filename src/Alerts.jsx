@@ -1429,7 +1429,7 @@ export default function Alerts({
                 onClick={enableNotifications}
                 disabled={pushLoading}
               >
-                {pushLoading ? 'Connecting...' : t.enable}
+                {pushLoading ? t.loading : t.enable}
               </button>
             )
           ) : permission === 'denied' ? (
@@ -1442,7 +1442,7 @@ export default function Alerts({
               onClick={enableNotifications}
               disabled={pushLoading}
             >
-              {pushLoading ? 'Connecting...' : t.enable}
+              {pushLoading ? t.loading : t.enable}
             </button>
           )}
         </div>
@@ -1519,7 +1519,7 @@ export default function Alerts({
         </div>
 
         {!alertsLoaded ? (
-          <p className="status-message">Loading...</p>
+          <p className="status-message">{t.loading}</p>
         ) : alerts.length === 0 ? (
           <p className="status-message">{t.empty}</p>
         ) : (
