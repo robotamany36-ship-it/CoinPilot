@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './GlobalMarkets.css'
 
-export const GLOBAL_GLOBAL_MARKETS = [
+export const GLOBAL_MARKETS = [
   { id: 'gold', name: 'Gold', symbol: 'OANDA:XAUUSD', category: 'metals', unit: 'USD / oz' },
   { id: 'silver', name: 'Silver', symbol: 'OANDA:XAGUSD', category: 'metals', unit: 'USD / oz' },
   { id: 'platinum', name: 'Platinum', symbol: 'OANDA:XPTUSD', category: 'metals', unit: 'USD / oz' },
