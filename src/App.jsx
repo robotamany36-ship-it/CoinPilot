@@ -1662,6 +1662,7 @@ function App({ user, onLoginClick, onLogout }) {
                     symbol={selectedChartCoin?.symbol}
                     currency={currency}
                     interval={chartInterval}
+                    language={language}
                   />
                 ) : (
                   <div
