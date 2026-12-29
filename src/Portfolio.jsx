@@ -1162,7 +1162,7 @@ function formatMoney(value, currency, locale) {
       maximumFractionDigits: 2
     }).format(Number(value) || 0)
   } catch {
-    return `${(Number(value) || 0).toFixed(2)} ${String(currency).toUpperCase()}`
+    return `${(Number(value) || 0).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${String(currency).toUpperCase()}`
   }
 }
 
