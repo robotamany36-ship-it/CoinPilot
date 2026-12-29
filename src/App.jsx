@@ -2747,6 +2747,7 @@ function App({ user, onLoginClick, onLogout }) {
               coins={coins}
               currency={currency}
               language={language}
+              onNavigate={navigateTo}
             />
           ) : activePage === 'alerts' ? (
             <Alerts
