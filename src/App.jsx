@@ -53,7 +53,7 @@ const FEATURE_NAV_LABELS = {
   fi: { heatmap: 'Lämpökartta', fearGreed: 'Pelko ja ahneus', aiAnalyst: 'Tekoälyanalyytikko' },
   et: { heatmap: 'Soojuskaart', fearGreed: 'Hirm ja ahnus', aiAnalyst: 'AI-analüütik' },
   lv: { heatmap: 'Siltumkarte', fearGreed: 'Bailes un alkatība', aiAnalyst: 'AI analītiķis' },
-  lt: { heatmap: 'Šilumos žemėlapis', fearGreed: 'Baimė ir godumas' }
+  lt: { heatmap: 'Šilumos žemėlapis', fearGreed: 'Baimė ir godumas', aiAnalyst: 'AI analitikas' }
 }
 
 const SUPPORTED_CURRENCIES = [
