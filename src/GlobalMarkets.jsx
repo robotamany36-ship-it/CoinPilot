@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './GlobalMarkets.css'
 
-const MARKETS = [
+export const GLOBAL_GLOBAL_MARKETS = [
   { id: 'gold', name: 'Gold', symbol: 'OANDA:XAUUSD', category: 'metals', unit: 'USD / oz' },
   { id: 'silver', name: 'Silver', symbol: 'OANDA:XAGUSD', category: 'metals', unit: 'USD / oz' },
   { id: 'platinum', name: 'Platinum', symbol: 'OANDA:XPTUSD', category: 'metals', unit: 'USD / oz' },
@@ -87,13 +87,19 @@ function TradingViewWidget({ symbol, language, category }) {
 export default function GlobalMarkets({ language = 'en' }) {
   const copy = COPY[language] || COPY.en
   const [category, setCategory] = useState('all')
-  const [selectedId, setSelectedId] = useState('gold')
+  const [selectedId, setSelectedId] = useState(() => {
+    try { return localStorage.getItem('coinpilot-global-market-selected') || 'gold' } catch { return 'gold' }
+  })
   const [search, setSearch] = useState('')
-  const selected = MARKETS.find((item) => item.id === selectedId) || MARKETS[0]
-  const visibleMarkets = useMemo(() => MARKETS.filter((item) => (
+  const selected = GLOBAL_MARKETS.find((item) => item.id === selectedId) || GLOBAL_MARKETS[0]
+  const visibleMarkets = useMemo(() => GLOBAL_MARKETS.filter((item) => (
     (category === 'all' || item.category === category) &&
     (item.name.toLowerCase().includes(search.toLowerCase()) || item.symbol.toLowerCase().includes(search.toLowerCase()))
   )), [category, search])
+
+  useEffect(() => {
+    try { localStorage.setItem('coinpilot-global-market-selected', selectedId) } catch { /* storage may be unavailable */ }
+  }, [selectedId])
 
   useEffect(() => {
     if (visibleMarkets.length && !visibleMarkets.some((item) => item.id === selectedId)) {
@@ -105,7 +111,7 @@ export default function GlobalMarkets({ language = 'en' }) {
     <main className="global-markets-page">
       <section className="gm-heading">
         <div>
-          <div className="gm-eyebrow">COINPILOT / GLOBAL MARKETS</div>
+          <div className="gm-eyebrow">COINPILOT / GLOBAL GLOBAL_MARKETS</div>
           <h1>{copy.title}</h1>
           <p>{copy.subtitle}</p>
         </div>
