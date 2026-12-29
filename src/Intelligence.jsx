@@ -2453,8 +2453,19 @@ export default function Intelligence({
   const percent = value => {
     const number = Number(value)
     if (!Number.isFinite(number)) return '—'
-    return `${number > 0 ? '+' : ''}${number.toFixed(2)}%`
+    return new Intl.NumberFormat(locale, {
+      style: 'percent',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      signDisplay: 'exceptZero'
+    }).format(number / 100)
   }
+
+  const plainPercent = (ratio, digits = 1) => new Intl.NumberFormat(locale, {
+    style: 'percent',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  }).format(ratio)
 
   const changeClass = value =>
     Number(value) > 0
@@ -2615,13 +2626,13 @@ export default function Intelligence({
             {isPremium && (
               <div className="intel-insight-secondary">
                 <p>
-                  {a.coverage}: {(dataCoverage * 100).toFixed(1)}% · {coinsWithChange.length} / {validCoins.length}
+                  {a.coverage}: {plainPercent(dataCoverage)} · {coinsWithChange.length} / {validCoins.length}
                 </p>
                 <p>
-                  {a.momentum}: {movementStrength} · {averageAbsoluteChange.toFixed(2)}%
+                  {a.momentum}: {movementStrength} · {plainPercent(averageAbsoluteChange / 100, 2)}
                 </p>
                 <p>
-                  {a.concentration}: {(topFiveVolumeShare * 100).toFixed(1)}% · {money(topFiveVolume)}
+                  {a.concentration}: {plainPercent(topFiveVolumeShare)} · {money(topFiveVolume)}
                 </p>
               </div>
             )}
