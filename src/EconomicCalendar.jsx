@@ -50,7 +50,7 @@ export default function EconomicCalendar({ language = 'en' }) {
     script.type = 'text/javascript'
     script.text = JSON.stringify({
       colorTheme: 'dark',
-      isTransparent: true,
+      isTransparent: false,
       locale: LOCALES[language] || 'en',
       countryFilter: 'us,ca,eu,ch,gb,au,cn,nz,jp',
       width: '100%',
