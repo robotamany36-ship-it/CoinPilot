@@ -1242,6 +1242,13 @@ export default function Portfolio({
     setCoinSearchOpen(false)
   }
 
+  const formatPercent = value => new Intl.NumberFormat(locale, {
+    style: 'percent',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    signDisplay: 'exceptZero'
+  }).format(value)
+
   const money = (value) => formatMoney(value, displayCurrency, locale)
 
   const transactionMoney = (value, transaction) => {
@@ -1584,7 +1591,7 @@ export default function Portfolio({
           </strong>
           <small>
             {totalCost > 0 && displayRate
-              ? `${((totalProfit / totalCost) * 100).toFixed(2)}%`
+              ? formatPercent(totalProfit / totalCost)
               : '—'}
           </small>
         </div>
@@ -1780,7 +1787,7 @@ export default function Portfolio({
                         <br />
                         <small>
                           {displayRate
-                            ? `${itemProfitPercent.toFixed(2)}%`
+                            ? formatPercent(itemProfitPercent / 100)
                             : '—'}
                         </small>
                       </td>
