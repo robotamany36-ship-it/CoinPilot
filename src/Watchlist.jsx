@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import './Watchlist.css'
+import GlobalWatchlist from './GlobalWatchlist'
 
 const watchlistTranslations = {
   pl: {
@@ -833,6 +834,7 @@ export default function Watchlist({
           )}
         </div>
       </section>
+      <GlobalWatchlist user={user} language={language} onOpenMarket={(marketId) => { localStorage.setItem('coinpilot-global-market-selected', marketId); onNavigate?.('global-markets') }} />
     </main>
   )
 }
