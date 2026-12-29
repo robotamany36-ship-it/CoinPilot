@@ -167,7 +167,7 @@ const translations = {
     biasBear: 'Преобладает нисходящее направление',
     biasBull: 'Преобладает восходящее направление',
     biasMixed: 'Направление пока не определено',
-    valuesTitle: '{text.valuesTitle}',
+    valuesTitle: 'ЗНАЧЕНИЯ ИНДИКАТОРОВ',
     note: 'Анализ основан на дневных исторических данных. Сила тренда оценивается по расхождению EMA, наклону SMA 200 и согласованности индикаторов. Не является торговой рекомендацией.'
   },
 
@@ -1215,7 +1215,7 @@ export default function MarketIndicators({
             fontWeight: 700,
             marginBottom: 10
           }}>
-            ЗНАЧЕНИЯ ИНДИКАТОРОВ
+            {text.valuesTitle}
           </div>
 
           <div style={{
