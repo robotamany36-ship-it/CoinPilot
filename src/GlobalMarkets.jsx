@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './GlobalMarkets.css'
 import EconomicCalendar from './EconomicCalendar'
+import GlobalAlerts from './GlobalAlerts'
 
 const MARKETS = [
   { id: 'gold', name: 'Gold', symbol: 'OANDA:XAUUSD', category: 'metals', unit: 'USD / oz' },
@@ -153,6 +154,8 @@ export default function GlobalMarkets({ language = 'en' }) {
       </section>
 
       <EconomicCalendar language={language} />
+
+      <GlobalAlerts language={language} />
 
       <p className="gm-disclaimer">{copy.disclaimer}</p>
     </main>
