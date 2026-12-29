@@ -62,7 +62,7 @@ export default function AIAnalyst({ coins = [], currency = 'eur', language = 'en
     catch { return String(value) }
   }
   const fmtVolume = volumeShare === null ? '—' : percent(volumeShare * 100, locale)
-  const renderCoin = (coin) => <button type="button" className="ai-analyst-coin" key={coin.id} onClick={() => onSelectCoin(coin.id)}><span className="ai-analyst-coin-name">{coin.image ? <img src={coin.image} alt="" loading="lazy" /> : null}<span><strong>{coin.name}</strong><small>{String(coin.symbol||'').toUpperCase()}</small></span></span><strong className={number(coin.price_change_percentage_24h)>=0?'ai-positive':'ai-negative'}>{percent(number(coin.price_change_percentage_24h),locale)}</strong><small>{fmtPrice(coin.current_price)}</small></button>
+  const renderCoin = (coin) => <button type="button" className="ai-analyst-coin" key={coin.id} aria-label={openChart + ": " + coin.name} onClick={() => onSelectCoin(coin.id)}><span className="ai-analyst-coin-name">{coin.image ? <img src={coin.image} alt="" loading="lazy" /> : null}<span><strong>{coin.name}</strong><small>{String(coin.symbol||'').toUpperCase()}</small></span></span><strong className={number(coin.price_change_percentage_24h)>=0?'ai-positive':'ai-negative'}>{percent(number(coin.price_change_percentage_24h),locale)}</strong><small>{fmtPrice(coin.current_price)}</small></button>
   return (
     <main className="ai-analyst-page">
       <header className="ai-analyst-heading"><div><span className="ai-analyst-eyebrow">COINPILOT · {method.toUpperCase()}</span><h1>{title}</h1><p>{subtitle}</p></div><div className="ai-analyst-bias"><span>{biasLabel}</span><strong>{bias}</strong></div></header>
