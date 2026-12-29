@@ -50,6 +50,7 @@ function TradingViewWidget({ symbol, language, category }) {
     const container = containerRef.current
     if (!container) return
     container.innerHTML = ''
+    container.classList.add('tradingview-widget-container')
     const wrapper = document.createElement('div')
     wrapper.className = 'tradingview-widget-container__widget'
     wrapper.style.height = '100%'
@@ -80,7 +81,7 @@ function TradingViewWidget({ symbol, language, category }) {
     return () => { container.innerHTML = '' }
   }, [symbol, language])
 
-  return <div className="gm-chart-frame" ref={containerRef} aria-label={category} />
+  return <div className="gm-chart-frame tradingview-widget-container" ref={containerRef} aria-label={category} />
 }
 
 export default function GlobalMarkets({ language = 'en' }) {
@@ -93,6 +94,12 @@ export default function GlobalMarkets({ language = 'en' }) {
     (category === 'all' || item.category === category) &&
     (item.name.toLowerCase().includes(search.toLowerCase()) || item.symbol.toLowerCase().includes(search.toLowerCase()))
   )), [category, search])
+
+  useEffect(() => {
+    if (visibleMarkets.length && !visibleMarkets.some((item) => item.id === selectedId)) {
+      setSelectedId(visibleMarkets[0].id)
+    }
+  }, [visibleMarkets, selectedId])
 
   return (
     <main className="global-markets-page">
