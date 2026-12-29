@@ -834,6 +834,41 @@ const translations = {
   },
 
 
+  sv: {
+    manage: "Hantera prenumeration",
+    loading: "Öppnar betalningsportalen...",
+    error: "Det gick inte att öppna prenumerationshanteringen. Försök igen."
+  },
+  da: {
+    manage: "Administrer abonnement",
+    loading: "Åbner betalingsportalen...",
+    error: "Abonnementet kunne ikke åbnes. Prøv igen."
+  },
+  no: {
+    manage: "Administrer abonnement",
+    loading: "Åpner betalingsportalen...",
+    error: "Kunne ikke åpne abonnementsadministrasjonen. Prøv igjen."
+  },
+  fi: {
+    manage: "Hallitse tilausta",
+    loading: "Avataan maksuportaalia...",
+    error: "Tilauksen hallintaa ei voitu avata. Yritä uudelleen."
+  },
+  et: {
+    manage: "Halda tellimust",
+    loading: "Makseportaali avamine...",
+    error: "Tellimuse haldamist ei õnnestunud avada. Proovi uuesti."
+  },
+  lv: {
+    manage: "Pārvaldīt abonementu",
+    loading: "Atver maksājumu portālu...",
+    error: "Neizdevās atvērt abonementa pārvaldību. Mēģiniet vēlreiz."
+  },
+  lt: {
+    manage: "Tvarkyti prenumeratą",
+    loading: "Atidaromas mokėjimų portalas...",
+    error: "Nepavyko atidaryti prenumeratos valdymo. Bandykite dar kartą."
+  },
   de: {
     label: 'COINPILOT MEMBERSHIP',
     title: 'Wähle deinen Tarif',
