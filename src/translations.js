@@ -64,7 +64,17 @@ export const translations = {
     apiKeyError: 'API key not found. Check your .env file.',
     marketError: 'CoinGecko did not respond. Check your API key or try again later.',
     globalError: 'Could not load market statistics.',
-    chartError: 'Could not load price history.'
+    chartError: 'Could not load price history.',
+    chartLoading: 'Loading market data...',
+    chartUnavailable: 'Market data unavailable',
+    chartLive: '● Live market data',
+    chartHistorical: 'Historical data',
+    chartHistoricalMarket: 'Historical market data',
+    chartConverted: 'Historical prices converted from USDT to {currency}.',
+    chartCandles: 'Historical candles and volume from {provider} · {pair} · {count} candles',
+    chartDataLabel: 'Market data:',
+    chartMultipleSources: 'Multiple sources',
+    chartBy: 'Charting by'
   },
   sk: {
     "language": "Slovenčina",
@@ -131,7 +141,17 @@ export const translations = {
     "apiKeyError": "Nenašiel sa kľúč API. Skontrolujte súbor .env.",
     "marketError": "CoinGecko neodpovedá. Skontrolujte kľúč API alebo to skúste neskôr.",
     "globalError": "Nepodarilo sa načítať štatistiky trhu.",
-    "chartError": "Nepodarilo sa načítať históriu cien."
+    "chartError": "Nepodarilo sa načítať históriu cien.",
+    chartLoading: 'Načítavajú sa trhové údaje...',
+    chartUnavailable: 'Trhové údaje nie sú dostupné',
+    chartLive: '● Živé trhové údaje',
+    chartHistorical: 'Historické údaje',
+    chartHistoricalMarket: 'Historické trhové údaje',
+    chartConverted: 'Historické ceny prevedené z USDT na {currency}.',
+    chartCandles: 'Historické sviečky a objem od {provider} · {pair} · {count} sviečok',
+    chartDataLabel: 'Trhové údaje:',
+    chartMultipleSources: 'Viaceré zdroje',
+    chartBy: 'Graf vytvoril'
   },
   hu: {
     "language": "Magyar",
@@ -198,7 +218,17 @@ export const translations = {
     "apiKeyError": "Az API-kulcs nem található. Ellenőrizd a .env fájlt.",
     "marketError": "A CoinGecko nem válaszolt. Ellenőrizd az API-kulcsot, vagy próbáld később.",
     "globalError": "Nem sikerült betölteni a piaci statisztikákat.",
-    "chartError": "Nem sikerült betölteni az árfolyam-előzményeket."
+    "chartError": "Nem sikerült betölteni az árfolyam-előzményeket.",
+    chartLoading: 'Piaci adatok betöltése...',
+    chartUnavailable: 'A piaci adatok nem érhetők el',
+    chartLive: '● Élő piaci adatok',
+    chartHistorical: 'Korábbi adatok',
+    chartHistoricalMarket: 'Korábbi piaci adatok',
+    chartConverted: 'A korábbi árak USDT-ről {currency} pénznemre váltva.',
+    chartCandles: 'Korábbi gyertyák és forgalom: {provider} · {pair} · {count} gyertya',
+    chartDataLabel: 'Piaci adatok:',
+    chartMultipleSources: 'Több forrás',
+    chartBy: 'Grafikon:'
   },
   hr: {
     "language": "Hrvatski",
@@ -265,7 +295,17 @@ export const translations = {
     "apiKeyError": "API ključ nije pronađen. Provjerite datoteku .env.",
     "marketError": "CoinGecko ne odgovara. Provjerite API ključ ili pokušajte kasnije.",
     "globalError": "Nije moguće učitati tržišne statistike.",
-    "chartError": "Nije moguće učitati povijest cijena."
+    "chartError": "Nije moguće učitati povijest cijena.",
+    chartLoading: 'Učitavanje tržišnih podataka...',
+    chartUnavailable: 'Tržišni podaci nisu dostupni',
+    chartLive: '● Podaci tržišta uživo',
+    chartHistorical: 'Povijesni podaci',
+    chartHistoricalMarket: 'Povijesni tržišni podaci',
+    chartConverted: 'Povijesne cijene preračunate iz USDT u {currency}.',
+    chartCandles: 'Povijesne svijeće i volumen: {provider} · {pair} · {count} svijeća',
+    chartDataLabel: 'Tržišni podaci:',
+    chartMultipleSources: 'Više izvora',
+    chartBy: 'Grafikon:'
   },
   sl: {
     "language": "Slovenščina",
@@ -332,7 +372,17 @@ export const translations = {
     "apiKeyError": "Ključ API ni najden. Preverite datoteko .env.",
     "marketError": "CoinGecko se ne odziva. Preverite ključ API ali poskusite pozneje.",
     "globalError": "Tržnih statistik ni bilo mogoče naložiti.",
-    "chartError": "Zgodovine cen ni bilo mogoče naložiti."
+    "chartError": "Zgodovine cen ni bilo mogoče naložiti.",
+    chartLoading: 'Nalaganje tržnih podatkov...',
+    chartUnavailable: 'Tržni podatki niso na voljo',
+    chartLive: '● Podatki trga v živo',
+    chartHistorical: 'Zgodovinski podatki',
+    chartHistoricalMarket: 'Zgodovinski tržni podatki',
+    chartConverted: 'Zgodovinske cene, pretvorjene iz USDT v {currency}.',
+    chartCandles: 'Zgodovinske sveče in obseg: {provider} · {pair} · {count} sveč',
+    chartDataLabel: 'Tržni podatki:',
+    chartMultipleSources: 'Več virov',
+    chartBy: 'Grafikon:'
   },
   bg: {
     "language": "Български",
@@ -399,7 +449,17 @@ export const translations = {
     "apiKeyError": "API ключът не е намерен. Проверете файла .env.",
     "marketError": "CoinGecko не отговори. Проверете API ключа или опитайте по-късно.",
     "globalError": "Статистиката на пазара не може да бъде заредена.",
-    "chartError": "Историята на цените не може да бъде заредена."
+    "chartError": "Историята на цените не може да бъде заредена.",
+    chartLoading: 'Зареждане на пазарните данни...',
+    chartUnavailable: 'Пазарните данни не са налични',
+    chartLive: '● Данни от пазара на живо',
+    chartHistorical: 'Исторически данни',
+    chartHistoricalMarket: 'Исторически пазарни данни',
+    chartConverted: 'Историческите цени са конвертирани от USDT в {currency}.',
+    chartCandles: 'Исторически свещи и обем от {provider} · {pair} · {count} свещи',
+    chartDataLabel: 'Пазарни данни:',
+    chartMultipleSources: 'Няколко източника',
+    chartBy: 'Графика:'
   },
 
 
@@ -468,7 +528,17 @@ export const translations = {
     apiKeyError: "Nie znaleziono klucza API. Sprawdź plik .env.",
     marketError: "CoinGecko nie odpowiedział. Sprawdź klucz API lub spróbuj później.",
     globalError: "Nie udało się załadować statystyk rynku.",
-    chartError: "Nie udało się załadować historii cen."
+    chartError: "Nie udało się załadować historii cen.",
+    chartLoading: 'Ładowanie danych rynkowych...',
+    chartUnavailable: 'Dane rynkowe są niedostępne',
+    chartLive: '● Dane rynkowe na żywo',
+    chartHistorical: 'Dane historyczne',
+    chartHistoricalMarket: 'Historyczne dane rynkowe',
+    chartConverted: 'Ceny historyczne przeliczone z USDT na {currency}.',
+    chartCandles: 'Historyczne świece i wolumen: {provider} · {pair} · {count} świec',
+    chartDataLabel: 'Dane rynkowe:',
+    chartMultipleSources: 'Wiele źródeł',
+    chartBy: 'Wykres:'
   },
   cs: {
     language: "Čeština",
@@ -535,7 +605,17 @@ export const translations = {
     apiKeyError: "Klíč API nebyl nalezen. Zkontrolujte soubor .env.",
     marketError: "CoinGecko neodpověděl. Zkontrolujte klíč API nebo to zkuste později.",
     globalError: "Nepodařilo se načíst statistiky trhu.",
-    chartError: "Nepodařilo se načíst historii cen."
+    chartError: "Nepodařilo se načíst historii cen.",
+    chartLoading: 'Načítání tržních dat...',
+    chartUnavailable: 'Tržní data nejsou dostupná',
+    chartLive: '● Živá tržní data',
+    chartHistorical: 'Historická data',
+    chartHistoricalMarket: 'Historická tržní data',
+    chartConverted: 'Historické ceny převedené z USDT na {currency}.',
+    chartCandles: 'Historické svíčky a objem: {provider} · {pair} · {count} svíček',
+    chartDataLabel: 'Tržní data:',
+    chartMultipleSources: 'Více zdrojů',
+    chartBy: 'Graf:'
   },
   ro: {
     language: "Română",
@@ -602,7 +682,17 @@ export const translations = {
     apiKeyError: "Cheia API nu a fost găsită. Verifică fișierul .env.",
     marketError: "CoinGecko nu a răspuns. Verifică cheia API sau încearcă mai târziu.",
     globalError: "Nu s-au putut încărca statisticile pieței.",
-    chartError: "Nu s-a putut încărca istoricul prețurilor."
+    chartError: "Nu s-a putut încărca istoricul prețurilor.",
+    chartLoading: 'Se încarcă datele pieței...',
+    chartUnavailable: 'Datele pieței nu sunt disponibile',
+    chartLive: '● Date de piață în timp real',
+    chartHistorical: 'Date istorice',
+    chartHistoricalMarket: 'Date istorice ale pieței',
+    chartConverted: 'Prețurile istorice au fost convertite din USDT în {currency}.',
+    chartCandles: 'Lumânări și volum istoric de la {provider} · {pair} · {count} lumânări',
+    chartDataLabel: 'Date de piață:',
+    chartMultipleSources: 'Surse multiple',
+    chartBy: 'Grafic:'
   },
 
   it: {
@@ -670,7 +760,17 @@ export const translations = {
     "apiKeyError": "Chiave API non trovata. Controlla il file .env.",
     "marketError": "CoinGecko non ha risposto. Controlla la chiave API o riprova più tardi.",
     "globalError": "Impossibile caricare le statistiche di mercato.",
-    "chartError": "Impossibile caricare lo storico dei prezzi."
+    "chartError": "Impossibile caricare lo storico dei prezzi.",
+    chartLoading: 'Caricamento dei dati di mercato...',
+    chartUnavailable: 'Dati di mercato non disponibili',
+    chartLive: '● Dati di mercato in tempo reale',
+    chartHistorical: 'Dati storici',
+    chartHistoricalMarket: 'Dati storici di mercato',
+    chartConverted: 'Prezzi storici convertiti da USDT a {currency}.',
+    chartCandles: 'Candele e volume storici da {provider} · {pair} · {count} candele',
+    chartDataLabel: 'Dati di mercato:',
+    chartMultipleSources: 'Fonti multiple',
+    chartBy: 'Grafico:'
   },
   nl: {
     "language": "Nederlands",
@@ -737,7 +837,17 @@ export const translations = {
     "apiKeyError": "API-sleutel niet gevonden. Controleer je .env-bestand.",
     "marketError": "CoinGecko reageerde niet. Controleer je API-sleutel of probeer het later opnieuw.",
     "globalError": "Marktstatistieken laden is niet gelukt.",
-    "chartError": "Prijsgeschiedenis laden is niet gelukt."
+    "chartError": "Prijsgeschiedenis laden is niet gelukt.",
+    chartLoading: 'Marktgegevens laden...',
+    chartUnavailable: 'Marktgegevens niet beschikbaar',
+    chartLive: '● Live marktgegevens',
+    chartHistorical: 'Historische gegevens',
+    chartHistoricalMarket: 'Historische marktgegevens',
+    chartConverted: 'Historische prijzen omgerekend van USDT naar {currency}.',
+    chartCandles: 'Historische candles en volume van {provider} · {pair} · {count} candles',
+    chartDataLabel: 'Marktgegevens:',
+    chartMultipleSources: 'Meerdere bronnen',
+    chartBy: 'Grafiek:'
   },
   el: {
     "language": "Ελληνικά",
@@ -804,7 +914,17 @@ export const translations = {
     "apiKeyError": "Δεν βρέθηκε κλειδί API. Έλεγξε το αρχείο .env.",
     "marketError": "Το CoinGecko δεν ανταποκρίθηκε. Έλεγξε το κλειδί API ή δοκίμασε αργότερα.",
     "globalError": "Δεν ήταν δυνατή η φόρτωση των στατιστικών αγοράς.",
-    "chartError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών."
+    "chartError": "Δεν ήταν δυνατή η φόρτωση του ιστορικού τιμών.",
+    chartLoading: 'Φόρτωση δεδομένων αγοράς...',
+    chartUnavailable: 'Τα δεδομένα αγοράς δεν είναι διαθέσιμα',
+    chartLive: '● Ζωντανά δεδομένα αγοράς',
+    chartHistorical: 'Ιστορικά δεδομένα',
+    chartHistoricalMarket: 'Ιστορικά δεδομένα αγοράς',
+    chartConverted: 'Οι ιστορικές τιμές μετατράπηκαν από USDT σε {currency}.',
+    chartCandles: 'Ιστορικά κεριά και όγκος από {provider} · {pair} · {count} κεριά',
+    chartDataLabel: 'Δεδομένα αγοράς:',
+    chartMultipleSources: 'Πολλαπλές πηγές',
+    chartBy: 'Γράφημα:'
   },
   de: {
     language: 'Deutsch',
@@ -871,7 +991,17 @@ export const translations = {
     apiKeyError: 'API-Schlüssel nicht gefunden. Prüfe deine .env-Datei.',
     marketError: 'CoinGecko antwortet nicht. Prüfe deinen API-Schlüssel oder versuche es später erneut.',
     globalError: 'Marktstatistiken konnten nicht geladen werden.',
-    chartError: 'Preisverlauf konnte nicht geladen werden.'
+    chartError: 'Preisverlauf konnte nicht geladen werden.',
+    chartLoading: 'Marktdaten werden geladen...',
+    chartUnavailable: 'Marktdaten nicht verfügbar',
+    chartLive: '● Live-Marktdaten',
+    chartHistorical: 'Historische Daten',
+    chartHistoricalMarket: 'Historische Marktdaten',
+    chartConverted: 'Historische Preise von USDT in {currency} umgerechnet.',
+    chartCandles: 'Historische Kerzen und Volumen von {provider} · {pair} · {count} Kerzen',
+    chartDataLabel: 'Marktdaten:',
+    chartMultipleSources: 'Mehrere Quellen',
+    chartBy: 'Chart von'
   },
 
   ru: {
@@ -939,7 +1069,17 @@ export const translations = {
     apiKeyError: 'API-ключ не найден. Проверь файл .env.',
     marketError: 'CoinGecko не ответил. Проверь API-ключ или попробуй позже.',
     globalError: 'Не удалось загрузить статистику рынка.',
-    chartError: 'Не удалось загрузить историю цены.'
+    chartError: 'Не удалось загрузить историю цены.',
+    chartLoading: 'Загрузка рыночных данных...',
+    chartUnavailable: 'Рыночные данные недоступны',
+    chartLive: '● Данные рынка в реальном времени',
+    chartHistorical: 'Исторические данные',
+    chartHistoricalMarket: 'Исторические данные рынка',
+    chartConverted: 'Исторические цены пересчитаны из USDT в {currency}.',
+    chartCandles: 'Исторические свечи и объём: {provider} · {pair} · {count} свечей',
+    chartDataLabel: 'Рыночные данные:',
+    chartMultipleSources: 'Несколько источников',
+    chartBy: 'График:'
   },
 
   uk: {
@@ -1007,7 +1147,17 @@ export const translations = {
     apiKeyError: 'API-ключ не знайдено. Перевір файл .env.',
     marketError: 'CoinGecko не відповів. Перевір API-ключ або спробуй пізніше.',
     globalError: 'Не вдалося завантажити статистику ринку.',
-    chartError: 'Не вдалося завантажити історію ціни.'
+    chartError: 'Не вдалося завантажити історію ціни.',
+    chartLoading: 'Завантаження ринкових даних...',
+    chartUnavailable: 'Ринкові дані недоступні',
+    chartLive: '● Дані ринку в реальному часі',
+    chartHistorical: 'Історичні дані',
+    chartHistoricalMarket: 'Історичні дані ринку',
+    chartConverted: 'Історичні ціни перераховано з USDT у {currency}.',
+    chartCandles: 'Історичні свічки та обсяг: {provider} · {pair} · {count} свічок',
+    chartDataLabel: 'Ринкові дані:',
+    chartMultipleSources: 'Кілька джерел',
+    chartBy: 'Графік:'
   },
 
   es: {
@@ -1075,7 +1225,17 @@ export const translations = {
     apiKeyError: 'No se encontró la clave API. Comprueba el archivo .env.',
     marketError: 'CoinGecko no responde. Comprueba tu clave API o inténtalo más tarde.',
     globalError: 'No se pudieron cargar las estadísticas del mercado.',
-    chartError: 'No se pudo cargar el historial de precios.'
+    chartError: 'No se pudo cargar el historial de precios.',
+    chartLoading: 'Cargando datos del mercado...',
+    chartUnavailable: 'Datos del mercado no disponibles',
+    chartLive: '● Datos del mercado en vivo',
+    chartHistorical: 'Datos históricos',
+    chartHistoricalMarket: 'Datos históricos del mercado',
+    chartConverted: 'Precios históricos convertidos de USDT a {currency}.',
+    chartCandles: 'Velas y volumen históricos de {provider} · {pair} · {count} velas',
+    chartDataLabel: 'Datos del mercado:',
+    chartMultipleSources: 'Varias fuentes',
+    chartBy: 'Gráfico:'
   },
 
   fr: {
@@ -1143,7 +1303,17 @@ export const translations = {
     apiKeyError: 'Clé API introuvable. Vérifiez votre fichier .env.',
     marketError: 'CoinGecko ne répond pas. Vérifiez votre clé API ou réessayez plus tard.',
     globalError: 'Impossible de charger les statistiques du marché.',
-    chartError: 'Impossible de charger l’historique des prix.'
+    chartError: 'Impossible de charger l’historique des prix.',
+    chartLoading: 'Chargement des données du marché...',
+    chartUnavailable: 'Données du marché indisponibles',
+    chartLive: '● Données du marché en direct',
+    chartHistorical: 'Données historiques',
+    chartHistoricalMarket: 'Données historiques du marché',
+    chartConverted: 'Prix historiques convertis de l’USDT vers {currency}.',
+    chartCandles: 'Bougies et volume historiques de {provider} · {pair} · {count} bougies',
+    chartDataLabel: 'Données du marché :',
+    chartMultipleSources: 'Sources multiples',
+    chartBy: 'Graphique :'
   },
 
   pt: {
@@ -1211,7 +1381,17 @@ export const translations = {
     apiKeyError: 'Chave API não encontrada. Verifique o arquivo .env.',
     marketError: 'CoinGecko não respondeu. Verifique sua chave API ou tente novamente mais tarde.',
     globalError: 'Não foi possível carregar as estatísticas do mercado.',
-    chartError: 'Não foi possível carregar o histórico de preços.'
+    chartError: 'Não foi possível carregar o histórico de preços.',
+    chartLoading: 'A carregar os dados do mercado...',
+    chartUnavailable: 'Dados do mercado indisponíveis',
+    chartLive: '● Dados do mercado em tempo real',
+    chartHistorical: 'Dados históricos',
+    chartHistoricalMarket: 'Dados históricos do mercado',
+    chartConverted: 'Preços históricos convertidos de USDT para {currency}.',
+    chartCandles: 'Velas e volume históricos de {provider} · {pair} · {count} velas',
+    chartDataLabel: 'Dados do mercado:',
+    chartMultipleSources: 'Várias fontes',
+    chartBy: 'Gráfico:'
   },
 
   tr: {
@@ -1279,7 +1459,17 @@ export const translations = {
     apiKeyError: 'API anahtarı bulunamadı. .env dosyasını kontrol edin.',
     marketError: 'CoinGecko yanıt vermedi. API anahtarınızı kontrol edin veya daha sonra tekrar deneyin.',
     globalError: 'Piyasa istatistikleri yüklenemedi.',
-    chartError: 'Fiyat geçmişi yüklenemedi.'
+    chartError: 'Fiyat geçmişi yüklenemedi.',
+    chartLoading: 'Piyasa verileri yükleniyor...',
+    chartUnavailable: 'Piyasa verileri kullanılamıyor',
+    chartLive: '● Canlı piyasa verileri',
+    chartHistorical: 'Geçmiş veriler',
+    chartHistoricalMarket: 'Geçmiş piyasa verileri',
+    chartConverted: 'Geçmiş fiyatlar USDT\'den {currency} para birimine dönüştürüldü.',
+    chartCandles: '{provider} · {pair} · {count} mumdan geçmiş mum ve hacim verileri',
+    chartDataLabel: 'Piyasa verileri:',
+    chartMultipleSources: 'Birden fazla kaynak',
+    chartBy: 'Grafik:'
   }
 }
 
