@@ -34,11 +34,11 @@ export default function PortfolioAnalytics({holdings=[],transactions=[],displayR
  const t=labels[language]||labels.en
  const locale=localeMap[language]||'en-US'
  const money=(v)=>new Intl.NumberFormat(locale,{style:'currency',currency:String(currency||'eur').toUpperCase(),maximumFractionDigits:2}).format(Number(v)||0)
- const rows=holdings.map(h=>{const cost=(Number(h.costEur)||0)*(Number(displayRate)||0);const value=Number(h.currentValue)||0;const pnl=value-cost;return {...h,cost,value,pnl,pct:cost>0?pnl/cost*100:0}}).sort((a,b)=>b.value-a.value)
+ const rows=holdings.map(h=>{const hasPrice=Number(h.currentPrice)>0;const rate=Number(displayRate);const cost=Number.isFinite(rate)&&rate>0?(Number(h.costEur)||0)*rate:null;const value=Number(h.currentValue)||0;const pnl=cost!==null&&hasPrice?value-cost:null;return {...h,hasPrice,cost,value,pnl,pct:cost!==null&&cost>0&&pnl!==null?pnl/cost*100:null}}).sort((a,b)=>b.value-a.value)
  const total=rows.reduce((s,r)=>s+r.value,0)
  let cursor=0
  const gradient=rows.length?rows.map((r,i)=>{const start=cursor;cursor+=total>0?r.value/total*100:0;return `${palette[i%palette.length]} ${start}% ${cursor}%`}).join(', '):'#1a2920 0% 100%'
- const ranked=[...rows].filter(r=>r.cost>0&&Number.isFinite(r.pct)).sort((a,b)=>b.pct-a.pct)
+ const ranked=[...rows].filter(r=>r.cost!==null&&r.cost>0&&r.pnl!==null&&Number.isFinite(r.pct)).sort((a,b)=>b.pct-a.pct)
  const count=transactions.length
  if(!rows.length)return <section className="portfolio-analytics"><div className="pa-heading"><div><span>COINPILOT · ANALYTICS</span><h2>{t.title}</h2><p>{t.subtitle}</p></div></div><p className="pa-empty">{t.empty}</p></section>
  return <section className="portfolio-analytics">
@@ -47,7 +47,7 @@ export default function PortfolioAnalytics({holdings=[],transactions=[],displayR
    <article className="pa-card pa-allocation"><h3>{t.allocation}</h3><div className="pa-allocation-body"><div className="pa-donut" style={{background:`conic-gradient(${gradient})`}}><div><strong>{money(total)}</strong><small>{t.value}</small></div></div><div className="pa-legend">{rows.map((r,i)=><div key={r.symbol}><i style={{background:palette[i%palette.length]}}/><span>{r.symbol}</span><b>{total>0?(r.value/total*100).toLocaleString(locale,{maximumFractionDigits:1}):'0'}%</b></div>)}</div></div></article>
    <article className="pa-card pa-highlights"><h3>{t.performance}</h3>{ranked.length?ranked.slice(0,5).map((r,i)=><div className="pa-perf-row" key={r.symbol}><div><strong>{r.symbol}</strong><small>{r.name}</small></div><div className="pa-perf-values"><b className={r.pnl>=0?'positive':'negative'}>{r.pnl>=0?'+':''}{money(r.pnl)}</b><span className={r.pct>=0?'positive':'negative'}>{r.pct>=0?'+':''}{r.pct.toLocaleString(locale,{maximumFractionDigits:2})}%</span></div></div>):<p className="pa-muted">{t.noPrice}</p>}</article>
   </div>
-  <div className="pa-card pa-table"><h3>{t.performance}</h3><div className="pa-table-scroll"><table><thead><tr><th>{t.holdings}</th><th>{t.value}</th><th>{t.cost}</th><th>{t.profit}</th><th>{t.return}</th></tr></thead><tbody>{rows.map(r=><tr key={r.symbol}><td><strong>{r.symbol}</strong></td><td>{money(r.value)}</td><td>{money(r.cost)}</td><td className={r.pnl>=0?'positive':'negative'}>{r.pnl>=0?'+':''}{money(r.pnl)}</td><td className={r.pct>=0?'positive':'negative'}>{r.pct>=0?'+':''}{r.pct.toLocaleString(locale,{maximumFractionDigits:2})}%</td></tr>)}</tbody></table></div></div>
+  <div className="pa-card pa-table"><h3>{t.performance}</h3><div className="pa-table-scroll"><table><thead><tr><th>{t.holdings}</th><th>{t.value}</th><th>{t.cost}</th><th>{t.profit}</th><th>{t.return}</th></tr></thead><tbody>{rows.map(r=><tr key={r.symbol}><td><strong>{r.symbol}</strong></td><td>{r.hasPrice?money(r.value):'—'}</td><td>{r.cost===null?'—':money(r.cost)}</td><td className={r.pnl===null?'':r.pnl>=0?'positive':'negative'}>{r.pnl===null?'—':`${r.pnl>=0?'+':''}${money(r.pnl)}`}</td><td className={r.pct===null?'':r.pct>=0?'positive':'negative'}>{r.pct===null?'—':`${r.pct>=0?'+':''}${r.pct.toLocaleString(locale,{maximumFractionDigits:2})}%`}</td></tr>)}</tbody></table></div></div>
   <p className="pa-note">{t.note}</p>
  </section>
 }
