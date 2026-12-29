@@ -1222,6 +1222,18 @@ export default function MarketIndicators({
     return () => controller.abort()
   }, [coin?.id, currency])
 
+  const number = (value, digits = 2) => Number(value).toLocaleString(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  })
+
+  const percent = (value, digits = 2) => new Intl.NumberFormat(locale, {
+    style: 'percent',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    signDisplay: 'exceptZero'
+  }).format(Number(value) / 100)
+
   const money = value => {
     if (value == null || !Number.isFinite(value)) return '—'
 
@@ -1257,7 +1269,7 @@ export default function MarketIndicators({
     },
     {
       name: text.rsi,
-      value: data.rsi.toFixed(2),
+      value: number(data.rsi, 2),
       color: data.rsi >= 70
         ? '#ff5268'
         : data.rsi <= 30
@@ -1271,15 +1283,15 @@ export default function MarketIndicators({
     },
     {
       name: text.macd,
-      value: data.macd.toFixed(6),
+      value: number(data.macd, 6),
       color: data.macd >= 0 ? '#00f58a' : '#ff5268',
       status: data.histogram >= 0 ? text.bullish : text.bearish
     },
     {
       name: text.signal,
-      value: data.signal.toFixed(6),
+      value: number(data.signal, 6),
       color: '#42a5f5',
-      status: `${text.histogram}: ${data.histogram.toFixed(6)}`
+      status: `${text.histogram}: ${number(data.histogram, 6)}`
     }
   ] : []
 
@@ -1465,7 +1477,7 @@ export default function MarketIndicators({
                     fontWeight: 700,
                     marginTop: 5
                   }}>
-                    {marketSignal.trendSpreadPct.toFixed(2)}%
+                    {percent(marketSignal.trendSpreadPct)}
                   </div>
                 </div>
 
@@ -1489,8 +1501,7 @@ export default function MarketIndicators({
                     fontWeight: 700,
                     marginTop: 5
                   }}>
-                    {marketSignal.sma200SlopePct > 0 ? '+' : ''}
-                    {marketSignal.sma200SlopePct.toFixed(2)}%
+                    {percent(marketSignal.sma200SlopePct)}
                   </div>
                 </div>
               </div>
