@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import {
   ResponsiveContainer,
   LineChart,
@@ -10,16 +10,16 @@ import {
 } from 'recharts'
 
 import './App.css'
-import Portfolio from './Portfolio'
-import Watchlist from './Watchlist'
-import Alerts from './Alerts'
-import News from './News'
-import Intelligence from './Intelligence.jsx'
-import Academy from './Academy'
-import Subscription from './Subscription'
-import Settings from './Settings'
-import CandlestickChart from './CandlestickChart'
-import MarketIndicators from './MarketIndicators'
+const Portfolio = lazy(() => import('./Portfolio'))
+const Watchlist = lazy(() => import('./Watchlist'))
+const Alerts = lazy(() => import('./Alerts'))
+const News = lazy(() => import('./News'))
+const Intelligence = lazy(() => import('./Intelligence.jsx'))
+const Academy = lazy(() => import('./Academy'))
+const Subscription = lazy(() => import('./Subscription'))
+const Settings = lazy(() => import('./Settings'))
+const CandlestickChart = lazy(() => import('./CandlestickChart'))
+const MarketIndicators = lazy(() => import('./MarketIndicators'))
 import BitcoinHero from './BitcoinHero'
 import CryptoHeatmap from './CryptoHeatmap'
 import FearGreed from './FearGreed'
@@ -2306,6 +2306,7 @@ function App({ user, onLoginClick, onLogout }) {
         </header>
 
         <div className="workspace-content">
+          <Suspense fallback={<p className="status-message">{t('loading')}</p>}>
           {activePage === 'market' ? (
             <main className="market-page" id="market">
               <BitcoinHero
@@ -2805,6 +2806,7 @@ function App({ user, onLoginClick, onLogout }) {
               language={language}
             />
           )}
+          </Suspense>
 
           <footer>
             © 2026 CoinPilot. {t('footer')}
