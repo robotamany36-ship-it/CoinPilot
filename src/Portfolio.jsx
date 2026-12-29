@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { translate } from './translations'
+import PortfolioAnalytics from './PortfolioAnalytics'
 import './Portfolio.css'
 
 const portfolioTranslations = {
@@ -1614,6 +1615,14 @@ export default function Portfolio({
           </strong>
         </div>
       </div>
+
+      <PortfolioAnalytics
+        holdings={holdings}
+        transactions={transactions}
+        displayRate={displayRate}
+        currency={displayCurrency}
+        language={language}
+      />
 
       <div className="portfolio-form-section">
         <h2>{t('add')}</h2>
