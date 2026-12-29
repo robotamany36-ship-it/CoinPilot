@@ -35,7 +35,7 @@ const compact = (value, locale) => {
   return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(value)
 }
 
-export default function CryptoHeatmap({ coins = [], language = 'en', currency = 'usd', onSelectCoin }) {
+export default function CryptoHeatmap({ coins = [], language = 'en', onSelectCoin }) {
   const [filter, setFilter] = useState('all')
   const labels = copy[language] || copy.en
   const locale = ({ en:'en-US', de:'de-DE', ru:'ru-RU', uk:'uk-UA', es:'es-ES', fr:'fr-FR', pt:'pt-PT', tr:'tr-TR', pl:'pl-PL', cs:'cs-CZ', ro:'ro-RO', it:'it-IT', nl:'nl-NL', el:'el-GR', sk:'sk-SK', hu:'hu-HU', hr:'hr-HR', sl:'sl-SI', bg:'bg-BG', sv:'sv-SE', da:'da-DK', no:'nb-NO', fi:'fi-FI', et:'et-EE', lv:'lv-LV', lt:'lt-LT' })[language] || 'en-US'
