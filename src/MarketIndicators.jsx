@@ -1140,6 +1140,36 @@ export default function MarketIndicators({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const localeMap = {
+  en: 'en-US',
+  de: 'de-DE',
+  ru: 'ru-RU',
+  uk: 'uk-UA',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  pt: 'pt-PT',
+  tr: 'tr-TR',
+  pl: 'pl-PL',
+  cs: 'cs-CZ',
+  ro: 'ro-RO',
+  it: 'it-IT',
+  nl: 'nl-NL',
+  el: 'el-GR',
+  sk: 'sk-SK',
+  hu: 'hu-HU',
+  hr: 'hr-HR',
+  sl: 'sl-SI',
+  bg: 'bg-BG',
+  sv: 'sv-SE',
+  da: 'da-DK',
+  no: 'nb-NO',
+  fi: 'fi-FI',
+  et: 'et-EE',
+  lv: 'lv-LV',
+  lt: 'lt-LT'
+}
+  const locale = localeMap[language] || 'en-US'
+
   const text = translations[language] || translations.en
 
   useEffect(() => {
@@ -1196,13 +1226,13 @@ export default function MarketIndicators({
     if (value == null || !Number.isFinite(value)) return '—'
 
     try {
-      return new Intl.NumberFormat(undefined, {
+      return new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: currency.toUpperCase(),
         maximumSignificantDigits: 7
       }).format(value)
     } catch {
-      return value.toLocaleString()
+      return value.toLocaleString(locale)
     }
   }
 
