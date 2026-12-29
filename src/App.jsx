@@ -24,6 +24,7 @@ import BitcoinHero from './BitcoinHero'
 import CryptoHeatmap from './CryptoHeatmap'
 import FearGreed from './FearGreed'
 import AIAnalyst from './AIAnalyst'
+import GlobalMarkets from './GlobalMarkets'
 import { translations, translate } from './translations'
 import { supabase } from './lib/supabase'
 
@@ -54,6 +55,17 @@ const FEATURE_NAV_LABELS = {
   et: { heatmap: 'Soojuskaart', fearGreed: 'Hirm ja ahnus', aiAnalyst: 'AI-analüütik' },
   lv: { heatmap: 'Siltumkarte', fearGreed: 'Bailes un alkatība', aiAnalyst: 'AI analītiķis' },
   lt: { heatmap: 'Šilumos žemėlapis', fearGreed: 'Baimė ir godumas', aiAnalyst: 'AI analitikas' }
+}
+
+
+const GLOBAL_MARKETS_LABELS = {
+  en: 'Global Markets', de: 'Globale Märkte', ru: 'Мировые рынки', uk: 'Світові ринки',
+  es: 'Mercados globales', fr: 'Marchés mondiaux', pt: 'Mercados globais', tr: 'Küresel Piyasalar',
+  pl: 'Rynki globalne', cs: 'Globální trhy', ro: 'Piețe globale', it: 'Mercati globali',
+  nl: 'Wereldwijde markten', el: 'Παγκόσμιες αγορές', sk: 'Globálne trhy', hu: 'Globális piacok',
+  hr: 'Globalna tržišta', sl: 'Globalni trgi', bg: 'Глобални пазари', sv: 'Globala marknader',
+  da: 'Globale markeder', no: 'Globale markeder', fi: 'Globaalit markkinat', et: 'Maailmaturud',
+  lv: 'Globālie tirgi', lt: 'Pasaulinės rinkos'
 }
 
 const SUPPORTED_CURRENCIES = [
@@ -2135,6 +2147,7 @@ function App({ user, onLoginClick, onLogout }) {
     ['heatmap', 'heatmap'],
     ['fear-greed', 'fearGreed'],
     ['ai-analyst', 'aiAnalyst'],
+    ['global-markets', 'globalMarkets'],
     ['academy', 'academy'],
     ['subscription', 'premium'],
     ['settings', 'settings']
@@ -2169,6 +2182,7 @@ function App({ user, onLoginClick, onLogout }) {
               heatmap: '▦',
               'fear-greed': '◉',
               'ai-analyst': '✧',
+              'global-markets': '◎',
               academy: '⌘',
               subscription: '♛',
               settings: '⚙'
@@ -2187,7 +2201,7 @@ function App({ user, onLoginClick, onLogout }) {
                 <span className="nav-icon" aria-hidden="true">
                   {icons[page]}
                 </span>
-                <span>{page === 'heatmap' ? featureNav.heatmap : page === 'fear-greed' ? featureNav.fearGreed : page === 'ai-analyst' ? featureNav.aiAnalyst : t(label)}</span>
+                <span>{page === 'heatmap' ? featureNav.heatmap : page === 'fear-greed' ? featureNav.fearGreed : page === 'ai-analyst' ? featureNav.aiAnalyst : page === 'global-markets' ? (GLOBAL_MARKETS_LABELS[language] || GLOBAL_MARKETS_LABELS.en) : t(label)}</span>
                 {page === 'subscription' && (
                   <span className="nav-premium">PRO</span>
                 )}
@@ -2224,7 +2238,9 @@ function App({ user, onLoginClick, onLogout }) {
             <strong>
               {activePage === 'market'
                 ? t('marketTitle')
-                : t(
+                 : activePage === 'global-markets'
+                  ? (GLOBAL_MARKETS_LABELS[language] || GLOBAL_MARKETS_LABELS.en)
+                  : t(
                     navigationItems.find(
                       ([page]) => page === activePage
                     )?.[1] || 'market'
@@ -2772,6 +2788,8 @@ function App({ user, onLoginClick, onLogout }) {
                 navigateTo('market')
               }}
             />
+          ) : activePage === 'global-markets' ? (
+            <GlobalMarkets language={language} />
           ) : activePage === 'academy' ? (
             <Academy language={language} />
           ) : activePage === 'settings' ? (
