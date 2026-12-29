@@ -167,6 +167,7 @@ const translations = {
     biasBear: 'Преобладает нисходящее направление',
     biasBull: 'Преобладает восходящее направление',
     biasMixed: 'Направление пока не определено',
+    valuesTitle: '{text.valuesTitle}',
     note: 'Анализ основан на дневных исторических данных. Сила тренда оценивается по расхождению EMA, наклону SMA 200 и согласованности индикаторов. Не является торговой рекомендацией.'
   },
 
@@ -219,6 +220,7 @@ const translations = {
     biasBear: 'Переважає низхідний напрямок',
     biasBull: 'Переважає висхідний напрямок',
     biasMixed: 'Напрямок поки не визначений',
+    valuesTitle: 'ЗНАЧЕННЯ ІНДИКАТОРІВ',
     note: 'Аналіз базується на денних історичних даних. Сила тренду оцінюється за розбіжністю EMA, нахилом SMA 200 та узгодженістю індикаторів. Не є торговою рекомендацією.'
   },
 
@@ -271,6 +273,7 @@ const translations = {
     biasBear: 'Abwärtsrichtung überwiegt',
     biasBull: 'Aufwärtsrichtung überwiegt',
     biasMixed: 'Richtung noch unklar',
+    valuesTitle: 'INDIKATORWERTE',
     note: 'Analyse anhand täglicher historischer Daten. Die Trendstärke basiert auf EMA-Abstand, SMA-200-Steigung und Indikatorübereinstimmung. Keine Anlageempfehlung.'
   },
 
@@ -323,6 +326,7 @@ const translations = {
     biasBear: 'Downward direction prevails',
     biasBull: 'Upward direction prevails',
     biasMixed: 'Direction is not yet clear',
+    valuesTitle: 'INDICATOR VALUES',
     note: 'Based on daily historical data. Trend strength is estimated using EMA spread, SMA 200 slope and indicator alignment. Not a trading recommendation.'
   },
 
@@ -375,6 +379,7 @@ const translations = {
     biasBear: 'Predomina la dirección bajista',
     biasBull: 'Predomina la dirección alcista',
     biasMixed: 'La dirección aún no está clara',
+    valuesTitle: 'VALORES DE LOS INDICADORES',
     note: 'Basado en datos históricos diarios. La fuerza de la tendencia se estima mediante la separación EMA, la pendiente de SMA 200 y la coherencia de los indicadores. No es una recomendación de inversión.'
   },
 
@@ -427,6 +432,7 @@ const translations = {
     biasBear: 'La tendance baissière domine',
     biasBull: 'La tendance haussière domine',
     biasMixed: 'La direction reste incertaine',
+    valuesTitle: 'VALEURS DES INDICATEURS',
     note: 'Basé sur les données historiques quotidiennes. La force de la tendance est estimée à partir de l’écart EMA, de la pente SMA 200 et de la cohérence des indicateurs. Pas un conseil financier.'
   },
 
@@ -479,6 +485,7 @@ const translations = {
     biasBear: 'Predomina a direção de baixa',
     biasBull: 'Predomina a direção de alta',
     biasMixed: 'A direção ainda não está clara',
+    valuesTitle: 'VALORES DOS INDICADORES',
     note: 'Baseado em dados históricos diários. A força da tendência é estimada pela distância EMA, inclinação da SMA 200 e concordância dos indicadores. Não é uma recomendação de negociação.'
   },
 
@@ -531,6 +538,7 @@ const translations = {
     biasBear: 'Düşüş yönü baskın',
     biasBull: 'Yükseliş yönü baskın',
     biasMixed: 'Yön henüz net değil',
+    valuesTitle: 'GÖSTERGE DEĞERLERİ',
     note: 'Günlük geçmiş verilere dayanır. Trend gücü EMA farkı, SMA 200 eğimi ve gösterge uyumuyla tahmin edilir. Yatırım tavsiyesi değildir.'
   }
 }
