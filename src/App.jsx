@@ -947,7 +947,24 @@ function App({ user, onLoginClick, onLogout }) {
 
   const [language, setLanguage] = useState(() => {
     const savedLanguage = localStorage.getItem('coinpilot-language')
-    return translations[savedLanguage] ? savedLanguage : 'ru'
+    if (translations[savedLanguage]) return savedLanguage
+
+    const browserLanguages =
+      typeof navigator !== 'undefined'
+        ? [...(navigator.languages || []), navigator.language].filter(Boolean)
+        : []
+
+    for (const browserLanguage of browserLanguages) {
+      const languageCode = String(browserLanguage).toLowerCase().split('-')[0]
+      const supportedLanguage =
+        languageCode === 'nb' || languageCode === 'nn'
+          ? 'no'
+          : languageCode
+
+      if (translations[supportedLanguage]) return supportedLanguage
+    }
+
+    return 'en'
   })
 
   const t = useCallback((key) => translate(language, key), [language])
