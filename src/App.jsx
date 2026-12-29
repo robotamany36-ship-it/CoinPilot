@@ -21,8 +21,39 @@ import Settings from './Settings'
 import CandlestickChart from './CandlestickChart'
 import MarketIndicators from './MarketIndicators'
 import BitcoinHero from './BitcoinHero'
+import CryptoHeatmap from './CryptoHeatmap'
+import FearGreed from './FearGreed'
 import { translations, translate } from './translations'
 import { supabase } from './lib/supabase'
+
+const FEATURE_NAV_LABELS = {
+  en: { heatmap: 'Crypto Heatmap', fearGreed: 'Fear & Greed' },
+  de: { heatmap: 'Krypto-Heatmap', fearGreed: 'Angst & Gier' },
+  ru: { heatmap: 'Тепловая карта', fearGreed: 'Страх и жадность' },
+  uk: { heatmap: 'Теплова карта', fearGreed: 'Страх і жадібність' },
+  es: { heatmap: 'Mapa de calor', fearGreed: 'Miedo y codicia' },
+  fr: { heatmap: 'Carte thermique', fearGreed: 'Peur et cupidité' },
+  pt: { heatmap: 'Mapa de calor', fearGreed: 'Medo e ganância' },
+  tr: { heatmap: 'Isı haritası', fearGreed: 'Korku ve açgözlülük' },
+  pl: { heatmap: 'Mapa rynku', fearGreed: 'Strach i chciwość' },
+  cs: { heatmap: 'Tepelná mapa', fearGreed: 'Strach a chamtivost' },
+  ro: { heatmap: 'Hartă termică', fearGreed: 'Frică și lăcomie' },
+  it: { heatmap: 'Mappa termica', fearGreed: 'Paura e avidità' },
+  nl: { heatmap: 'Heatmap', fearGreed: 'Angst & hebzucht' },
+  el: { heatmap: 'Θερμικός χάρτης', fearGreed: 'Φόβος και απληστία' },
+  sk: { heatmap: 'Tepelná mapa', fearGreed: 'Strach a chamtivosť' },
+  hu: { heatmap: 'Hőtérkép', fearGreed: 'Félelem és kapzsiság' },
+  hr: { heatmap: 'Toplinska karta', fearGreed: 'Strah i pohlepa' },
+  sl: { heatmap: 'Toplotni zemljevid', fearGreed: 'Strah in pohlep' },
+  bg: { heatmap: 'Топлинна карта', fearGreed: 'Страх и алчност' },
+  sv: { heatmap: 'Värmekarta', fearGreed: 'Rädsla och girighet' },
+  da: { heatmap: 'Varmekort', fearGreed: 'Frygt og grådighed' },
+  no: { heatmap: 'Varmekart', fearGreed: 'Frykt og grådighet' },
+  fi: { heatmap: 'Lämpökartta', fearGreed: 'Pelko ja ahneus' },
+  et: { heatmap: 'Soojuskaart', fearGreed: 'Hirm ja ahnus' },
+  lv: { heatmap: 'Siltumkarte', fearGreed: 'Bailes un alkatība' },
+  lt: { heatmap: 'Šilumos žemėlapis', fearGreed: 'Baimė ir godumas' }
+}
 
 const SUPPORTED_CURRENCIES = [
   { code: 'eur', label: 'EUR €' },
@@ -1571,6 +1602,7 @@ function App({ user, onLoginClick, onLogout }) {
 
   const t = useCallback((key) => translate(language, key), [language])
   const marketUi = MARKET_UI_TRANSLATIONS[language] || MARKET_UI_TRANSLATIONS.en
+  const featureNav = FEATURE_NAV_LABELS[language] || FEATURE_NAV_LABELS.en
 
   // Проверка Premium-подписки через Supabase.
   // Если пользователь не вошёл или подписка не активна,
@@ -2099,6 +2131,8 @@ function App({ user, onLoginClick, onLogout }) {
     ['alerts', 'alerts'],
     ['news', 'news'],
     ['intelligence', 'intelligence'],
+    ['heatmap', 'heatmap'],
+    ['fear-greed', 'fearGreed'],
     ['academy', 'academy'],
     ['subscription', 'premium'],
     ['settings', 'settings']
@@ -2130,6 +2164,8 @@ function App({ user, onLoginClick, onLogout }) {
               alerts: '◉',
               news: '▤',
               intelligence: '✧',
+              heatmap: '▦',
+              'fear-greed': '◉',
               academy: '⌘',
               subscription: '♛',
               settings: '⚙'
@@ -2148,7 +2184,7 @@ function App({ user, onLoginClick, onLogout }) {
                 <span className="nav-icon" aria-hidden="true">
                   {icons[page]}
                 </span>
-                <span>{t(label)}</span>
+                <span>{page === 'heatmap' ? featureNav.heatmap : page === 'fear-greed' ? featureNav.fearGreed : t(label)}</span>
                 {page === 'subscription' && (
                   <span className="nav-premium">PRO</span>
                 )}
@@ -2711,6 +2747,18 @@ function App({ user, onLoginClick, onLogout }) {
               subscriptionChecking={subscriptionChecking}
               onNavigate={navigateTo}
             />
+          ) : activePage === 'heatmap' ? (
+            <CryptoHeatmap
+              coins={coins}
+              language={language}
+              currency={currency}
+              onSelectCoin={(coinId) => {
+                setChartCoin(coinId)
+                navigateTo('market')
+              }}
+            />
+          ) : activePage === 'fear-greed' ? (
+            <FearGreed language={language} />
           ) : activePage === 'academy' ? (
             <Academy language={language} />
           ) : activePage === 'settings' ? (
