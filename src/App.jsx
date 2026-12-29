@@ -54,6 +54,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'LIVE CRYPTO MARKET',
     poweredBy: 'POWERED BY COINPILOT',
+    workspaceLabel: "WORKSPACE",
+    liveMarketData: "LIVE MARKET DATA",
+    marketLive: "MARKET LIVE",
+    toggleNavigation: "Toggle navigation",
+    displayCurrency: "Display currency",
+    selectChartCoin: "Select cryptocurrency for chart",
+    premiumChartAvailable: "Candlestick chart is available in Premium",
+    checkingSubscription: "Checking subscription…",
+    premiumChartTitle: "Candlestick chart — Premium",
+    premiumChartDescription: "Unlock candlesticks, intervals from 1 minute to 1 month and advanced technical indicators with Premium.",
+    premiumChartAction: "Unlock Premium",
     line: 'Line',
     candles: 'Candles',
     fullscreen: 'Fullscreen',
@@ -87,6 +98,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "ŽIVÝ KRYPTOTRH",
     "poweredBy": "POHÁŇA COINPILOT",
+    workspaceLabel: "PRACOVNÝ PRIESTOR",
+    liveMarketData: "ŽIVÉ TRHOVÉ ÚDAJE",
+    marketLive: "TRH NAŽIVO",
+    toggleNavigation: "Prepnúť navigáciu",
+    displayCurrency: "Zobrazovaná mena",
+    selectChartCoin: "Vybrať kryptomenu pre graf",
+    premiumChartAvailable: "Sviečkový graf je dostupný v Premium",
+    checkingSubscription: "Kontrola predplatného…",
+    premiumChartTitle: "Sviečkový graf — Premium",
+    premiumChartDescription: "Odomknite sviečkové grafy, intervaly od 1 minúty do 1 mesiaca a pokročilé technické ukazovatele s Premium.",
+    premiumChartAction: "Odomknúť Premium",
     "line": "Čiara",
     "candles": "Sviečky",
     "fullscreen": "Celá obrazovka",
@@ -120,6 +142,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "ÉLŐ KRIPTOPIAC",
     "poweredBy": "A COINPILOT MŰKÖDTETI",
+    workspaceLabel: "MUNKATERÜLET",
+    liveMarketData: "ÉLŐ PIACI ADATOK",
+    marketLive: "PIAC ÉLŐBEN",
+    toggleNavigation: "Navigáció váltása",
+    displayCurrency: "Megjelenítési pénznem",
+    selectChartCoin: "Kriptovaluta kiválasztása a grafikonhoz",
+    premiumChartAvailable: "A gyertyagrafikon a Premium csomagban érhető el",
+    checkingSubscription: "Előfizetés ellenőrzése…",
+    premiumChartTitle: "Gyertyagrafikon — Premium",
+    premiumChartDescription: "Oldd fel a gyertyagrafikonokat, az 1 perctől 1 hónapig terjedő időközöket és a fejlett technikai mutatókat a Premium csomaggal.",
+    premiumChartAction: "Premium feloldása",
     "line": "Vonal",
     "candles": "Gyertyák",
     "fullscreen": "Teljes képernyő",
@@ -153,6 +186,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "KRIPTO TRŽIŠTE UŽIVO",
     "poweredBy": "POKREĆE COINPILOT",
+    workspaceLabel: "RADNI PROSTOR",
+    liveMarketData: "TRŽIŠNI PODACI UŽIVO",
+    marketLive: "TRŽIŠTE UŽIVO",
+    toggleNavigation: "Uključi/isključi navigaciju",
+    displayCurrency: "Valuta prikaza",
+    selectChartCoin: "Odaberite kriptovalutu za grafikon",
+    premiumChartAvailable: "Grafikon svijeća dostupan je u Premium paketu",
+    checkingSubscription: "Provjera pretplate…",
+    premiumChartTitle: "Grafikon svijeća — Premium",
+    premiumChartDescription: "Otključajte grafikone svijeća, intervale od 1 minute do 1 mjeseca i napredne tehničke pokazatelje uz Premium.",
+    premiumChartAction: "Otključaj Premium",
     "line": "Linija",
     "candles": "Svijeće",
     "fullscreen": "Cijeli zaslon",
@@ -186,6 +230,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "TRG KRIPTOVALUT V ŽIVO",
     "poweredBy": "POGanja COINPILOT",
+    workspaceLabel: "DELOVNI PROSTOR",
+    liveMarketData: "TRŽNI PODATKI V ŽIVO",
+    marketLive: "TRG V ŽIVO",
+    toggleNavigation: "Preklopi navigacijo",
+    displayCurrency: "Valuta prikaza",
+    selectChartCoin: "Izberite kriptovaluto za grafikon",
+    premiumChartAvailable: "Svečni grafikon je na voljo v paketu Premium",
+    checkingSubscription: "Preverjanje naročnine…",
+    premiumChartTitle: "Svečni grafikon — Premium",
+    premiumChartDescription: "Odklenite svečne grafikone, intervale od 1 minute do 1 meseca in napredne tehnične kazalnike s paketom Premium.",
+    premiumChartAction: "Odkleni Premium",
     "line": "Črta",
     "candles": "Svečniki",
     "fullscreen": "Celozaslonski način",
@@ -219,6 +274,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "КРИПТОПАЗАР НА ЖИВО",
     "poweredBy": "СЪЗДАДЕНО С COINPILOT",
+    workspaceLabel: "РАБОТНО ПРОСТРАНСТВО",
+    liveMarketData: "ПАЗАРНИ ДАННИ В РЕАЛНО ВРЕМЕ",
+    marketLive: "ПАЗАРЪТ Е НА ЖИВО",
+    toggleNavigation: "Превключване на навигацията",
+    displayCurrency: "Валута за показване",
+    selectChartCoin: "Изберете криптовалута за графиката",
+    premiumChartAvailable: "Графиката със свещи е достъпна в Premium",
+    checkingSubscription: "Проверка на абонамента…",
+    premiumChartTitle: "Графика със свещи — Premium",
+    premiumChartDescription: "Отключете графики със свещи, интервали от 1 минута до 1 месец и разширени технически индикатори с Premium.",
+    premiumChartAction: "Отключи Premium",
     "line": "Линия",
     "candles": "Свещи",
     "fullscreen": "Цял екран",
@@ -253,6 +319,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "RYNEK KRYPTO NA ŻYWO",
     poweredBy: "NAPĘDZANE PRZEZ COINPILOT",
+    workspaceLabel: "OBSZAR ROBOCZY",
+    liveMarketData: "DANE RYNKOWE NA ŻYWO",
+    marketLive: "RYNEK NA ŻYWO",
+    toggleNavigation: "Przełącz nawigację",
+    displayCurrency: "Waluta wyświetlania",
+    selectChartCoin: "Wybierz kryptowalutę do wykresu",
+    premiumChartAvailable: "Wykres świecowy jest dostępny w Premium",
+    checkingSubscription: "Sprawdzanie subskrypcji…",
+    premiumChartTitle: "Wykres świecowy — Premium",
+    premiumChartDescription: "Odblokuj wykresy świecowe, interwały od 1 minuty do 1 miesiąca i zaawansowane wskaźniki techniczne w Premium.",
+    premiumChartAction: "Odblokuj Premium",
     line: "Linia",
     candles: "Świece",
     fullscreen: "Pełny ekran",
@@ -286,6 +363,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "ŽIVÝ KRYPTOMĚNOVÝ TRH",
     poweredBy: "POHÁNÍ COINPILOT",
+    workspaceLabel: "PRACOVNÍ PROSTOR",
+    liveMarketData: "ŽIVÁ TRŽNÍ DATA",
+    marketLive: "TRH ŽIVĚ",
+    toggleNavigation: "Přepnout navigaci",
+    displayCurrency: "Zobrazovaná měna",
+    selectChartCoin: "Vybrat kryptoměnu pro graf",
+    premiumChartAvailable: "Svíčkový graf je dostupný v Premium",
+    checkingSubscription: "Kontrola předplatného…",
+    premiumChartTitle: "Svíčkový graf — Premium",
+    premiumChartDescription: "Odemkněte svíčkové grafy, intervaly od 1 minuty do 1 měsíce a pokročilé technické ukazatele s Premium.",
+    premiumChartAction: "Odemknout Premium",
     line: "Čára",
     candles: "Svíčky",
     fullscreen: "Celá obrazovka",
@@ -319,6 +407,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "PIAȚĂ CRIPTO ÎN DIRECT",
     poweredBy: "SUSȚINUT DE COINPILOT",
+    workspaceLabel: "SPAȚIU DE LUCRU",
+    liveMarketData: "DATE DE PIAȚĂ ÎN TIMP REAL",
+    marketLive: "PIAȚĂ LIVE",
+    toggleNavigation: "Comută navigarea",
+    displayCurrency: "Monedă de afișare",
+    selectChartCoin: "Selectează criptomoneda pentru grafic",
+    premiumChartAvailable: "Graficul cu lumânări este disponibil în Premium",
+    checkingSubscription: "Se verifică abonamentul…",
+    premiumChartTitle: "Grafic cu lumânări — Premium",
+    premiumChartDescription: "Deblochează graficele cu lumânări, intervale de la 1 minut la 1 lună și indicatori tehnici avansați cu Premium.",
+    premiumChartAction: "Deblochează Premium",
     line: "Linie",
     candles: "Lumânări",
     fullscreen: "Ecran complet",
@@ -353,6 +452,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "MERCATO CRYPTO IN TEMPO REALE",
     "poweredBy": "CON IL SUPPORTO DI COINPILOT",
+    workspaceLabel: "AREA DI LAVORO",
+    liveMarketData: "DATI DI MERCATO IN TEMPO REALE",
+    marketLive: "MERCATO LIVE",
+    toggleNavigation: "Mostra/nascondi navigazione",
+    displayCurrency: "Valuta di visualizzazione",
+    selectChartCoin: "Seleziona la criptovaluta per il grafico",
+    premiumChartAvailable: "Il grafico a candele è disponibile con Premium",
+    checkingSubscription: "Verifica dell'abbonamento…",
+    premiumChartTitle: "Grafico a candele — Premium",
+    premiumChartDescription: "Sblocca grafici a candele, intervalli da 1 minuto a 1 mese e indicatori tecnici avanzati con Premium.",
+    premiumChartAction: "Sblocca Premium",
     "line": "Linea",
     "candles": "Candele",
     "fullscreen": "Schermo intero",
@@ -386,6 +496,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "LIVE CRYPTOMARKT",
     "poweredBy": "MOGELIJK GEMAAKT DOOR COINPILOT",
+    workspaceLabel: "WERKRUIMTE",
+    liveMarketData: "LIVE MARKTGEGEVENS",
+    marketLive: "MARKT LIVE",
+    toggleNavigation: "Navigatie in-/uitschakelen",
+    displayCurrency: "Weergavevaluta",
+    selectChartCoin: "Selecteer cryptovaluta voor de grafiek",
+    premiumChartAvailable: "Candlestickgrafieken zijn beschikbaar in Premium",
+    checkingSubscription: "Abonnement controleren…",
+    premiumChartTitle: "Candlestickgrafiek — Premium",
+    premiumChartDescription: "Ontgrendel candlestickgrafieken, intervallen van 1 minuut tot 1 maand en geavanceerde technische indicatoren met Premium.",
+    premiumChartAction: "Premium ontgrendelen",
     "line": "Lijn",
     "candles": "Kaarsen",
     "fullscreen": "Volledig scherm",
@@ -419,6 +540,17 @@ const MARKET_UI_TRANSLATIONS = {
     "bitcoinPair": "BITCOIN · BTC",
     "liveCryptoMarket": "ΖΩΝΤΑΝΗ ΑΓΟΡΑ CRYPTO",
     "poweredBy": "ΜΕ ΤΗΝ ΥΠΟΣΤΗΡΙΞΗ ΤΟΥ COINPILOT",
+    workspaceLabel: "ΧΩΡΟΣ ΕΡΓΑΣΙΑΣ",
+    liveMarketData: "ΔΕΔΟΜΕΝΑ ΑΓΟΡΑΣ ΣΕ ΠΡΑΓΜΑΤΙΚΟ ΧΡΟΝΟ",
+    marketLive: "ΖΩΝΤΑΝΗ ΑΓΟΡΑ",
+    toggleNavigation: "Εναλλαγή πλοήγησης",
+    displayCurrency: "Νόμισμα εμφάνισης",
+    selectChartCoin: "Επιλογή κρυπτονομίσματος για το γράφημα",
+    premiumChartAvailable: "Το γράφημα κεριών είναι διαθέσιμο στο Premium",
+    checkingSubscription: "Έλεγχος συνδρομής…",
+    premiumChartTitle: "Γράφημα κεριών — Premium",
+    premiumChartDescription: "Ξεκλειδώστε γραφήματα κεριών, διαστήματα από 1 λεπτό έως 1 μήνα και προηγμένους τεχνικούς δείκτες με το Premium.",
+    premiumChartAction: "Ξεκλείδωμα Premium",
     "line": "Γραμμή",
     "candles": "Κεριά",
     "fullscreen": "Πλήρης οθόνη",
@@ -452,6 +584,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'KRYPTOMARKT LIVE',
     poweredBy: 'UNTERSTÜTZT VON COINPILOT',
+    workspaceLabel: "ARBEITSBEREICH",
+    liveMarketData: "LIVE-MARKTDATEN",
+    marketLive: "MARKT LIVE",
+    toggleNavigation: "Navigation umschalten",
+    displayCurrency: "Anzeigewährung",
+    selectChartCoin: "Kryptowährung für den Chart auswählen",
+    premiumChartAvailable: "Kerzendiagramm ist in Premium verfügbar",
+    checkingSubscription: "Abonnement wird überprüft…",
+    premiumChartTitle: "Kerzendiagramm — Premium",
+    premiumChartDescription: "Schalten Sie Kerzencharts, Intervalle von 1 Minute bis 1 Monat und erweiterte technische Indikatoren mit Premium frei.",
+    premiumChartAction: "Premium freischalten",
     line: 'Linie',
     candles: 'Kerzen',
     fullscreen: 'Vollbild',
@@ -485,6 +628,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'КРИПТОРЫНОК В РЕАЛЬНОМ ВРЕМЕНИ',
     poweredBy: 'ПРИ ПОДДЕРЖКЕ COINPILOT',
+    workspaceLabel: "РАБОЧЕЕ ПРОСТРАНСТВО",
+    liveMarketData: "РЫНОЧНЫЕ ДАННЫЕ В РЕАЛЬНОМ ВРЕМЕНИ",
+    marketLive: "РЫНОК В РЕАЛЬНОМ ВРЕМЕНИ",
+    toggleNavigation: "Переключить навигацию",
+    displayCurrency: "Валюта отображения",
+    selectChartCoin: "Выбрать криптовалюту для графика",
+    premiumChartAvailable: "Свечной график доступен в Premium",
+    checkingSubscription: "Проверяем подписку…",
+    premiumChartTitle: "Свечной график — Premium",
+    premiumChartDescription: "Откройте свечные графики, интервалы от 1 минуты до 1 месяца и расширенные технические индикаторы с Premium.",
+    premiumChartAction: "Открыть Premium",
     line: 'Линия',
     candles: 'Свечи',
     fullscreen: 'На весь экран',
@@ -518,6 +672,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'КРИПТОРИНОК У РЕАЛЬНОМУ ЧАСІ',
     poweredBy: 'ЗА ПІДТРИМКИ COINPILOT',
+    workspaceLabel: "РОБОЧИЙ ПРОСТІР",
+    liveMarketData: "РИНОКОВІ ДАНІ В РЕАЛЬНОМУ ЧАСІ",
+    marketLive: "РИНОК У РЕАЛЬНОМУ ЧАСІ",
+    toggleNavigation: "Перемкнути навігацію",
+    displayCurrency: "Валюта відображення",
+    selectChartCoin: "Вибрати криптовалюту для графіка",
+    premiumChartAvailable: "Свічковий графік доступний у Premium",
+    checkingSubscription: "Перевіряємо підписку…",
+    premiumChartTitle: "Свічковий графік — Premium",
+    premiumChartDescription: "Отримайте свічкові графіки, інтервали від 1 хвилини до 1 місяця та розширені технічні індикатори з Premium.",
+    premiumChartAction: "Відкрити Premium",
     line: 'Лінія',
     candles: 'Свічки',
     fullscreen: 'На весь екран',
@@ -551,6 +716,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'MERCADO CRIPTO EN VIVO',
     poweredBy: 'CON LA TECNOLOGÍA DE COINPILOT',
+    workspaceLabel: "ESPACIO DE TRABAJO",
+    liveMarketData: "DATOS DEL MERCADO EN DIRECTO",
+    marketLive: "MERCADO EN DIRECTO",
+    toggleNavigation: "Alternar navegación",
+    displayCurrency: "Moneda de visualización",
+    selectChartCoin: "Seleccionar criptomoneda para el gráfico",
+    premiumChartAvailable: "El gráfico de velas está disponible en Premium",
+    checkingSubscription: "Comprobando la suscripción…",
+    premiumChartTitle: "Gráfico de velas — Premium",
+    premiumChartDescription: "Desbloquea gráficos de velas, intervalos de 1 minuto a 1 mes e indicadores técnicos avanzados con Premium.",
+    premiumChartAction: "Activar Premium",
     line: 'Línea',
     candles: 'Velas',
     fullscreen: 'Pantalla completa',
@@ -584,6 +760,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'MARCHÉ CRYPTO EN DIRECT',
     poweredBy: 'PROPULSÉ PAR COINPILOT',
+    workspaceLabel: "ESPACE DE TRAVAIL",
+    liveMarketData: "DONNÉES DE MARCHÉ EN DIRECT",
+    marketLive: "MARCHÉ EN DIRECT",
+    toggleNavigation: "Afficher ou masquer la navigation",
+    displayCurrency: "Devise d’affichage",
+    selectChartCoin: "Sélectionner une cryptomonnaie pour le graphique",
+    premiumChartAvailable: "Le graphique en chandeliers est disponible avec Premium",
+    checkingSubscription: "Vérification de l’abonnement…",
+    premiumChartTitle: "Graphique en chandeliers — Premium",
+    premiumChartDescription: "Débloquez les chandeliers, les intervalles de 1 minute à 1 mois et les indicateurs techniques avancés avec Premium.",
+    premiumChartAction: "Débloquer Premium",
     line: 'Ligne',
     candles: 'Chandeliers',
     fullscreen: 'Plein écran',
@@ -617,6 +804,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'MERCADO CRIPTO EM DIRETO',
     poweredBy: 'COM TECNOLOGIA COINPILOT',
+    workspaceLabel: "ÁREA DE TRABALHO",
+    liveMarketData: "DADOS DE MERCADO EM TEMPO REAL",
+    marketLive: "MERCADO AO VIVO",
+    toggleNavigation: "Alternar navegação",
+    displayCurrency: "Moeda de apresentação",
+    selectChartCoin: "Selecionar criptomoeda para o gráfico",
+    premiumChartAvailable: "O gráfico de velas está disponível no Premium",
+    checkingSubscription: "A verificar a assinatura…",
+    premiumChartTitle: "Gráfico de velas — Premium",
+    premiumChartDescription: "Desbloqueie gráficos de velas, intervalos de 1 minuto a 1 mês e indicadores técnicos avançados com o Premium.",
+    premiumChartAction: "Ativar Premium",
     line: 'Linha',
     candles: 'Velas',
     fullscreen: 'Ecrã inteiro',
@@ -650,6 +848,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: 'BITCOIN · BTC',
     liveCryptoMarket: 'CANLI KRİPTO PİYASASI',
     poweredBy: 'COINPILOT TARAFINDAN SUNULUR',
+    workspaceLabel: "ÇALIŞMA ALANI",
+    liveMarketData: "CANLI PİYASA VERİLERİ",
+    marketLive: "PİYASA CANLI",
+    toggleNavigation: "Gezinmeyi aç/kapat",
+    displayCurrency: "Görüntüleme para birimi",
+    selectChartCoin: "Grafik için kripto para seçin",
+    premiumChartAvailable: "Mum grafik Premium'da kullanılabilir",
+    checkingSubscription: "Abonelik kontrol ediliyor…",
+    premiumChartTitle: "Mum grafik — Premium",
+    premiumChartDescription: "Premium ile mum grafiklerini, 1 dakikadan 1 aya kadar aralıkları ve gelişmiş teknik göstergeleri açın.",
+    premiumChartAction: "Premium'u aç",
     line: 'Çizgi',
     candles: 'Mumlar',
     fullscreen: 'Tam ekran',
@@ -947,6 +1156,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRYPTOMARKNAD I REALTID",
     poweredBy: "DRIVS AV COINPILOT",
+    workspaceLabel: "ARBETSYTA",
+    liveMarketData: "MARKNADSDATA I REALTID",
+    marketLive: "MARKNADEN ÄR LIVE",
+    toggleNavigation: "Växla navigering",
+    displayCurrency: "Visningsvaluta",
+    selectChartCoin: "Välj kryptovaluta för diagrammet",
+    premiumChartAvailable: "Candlestick-diagram är tillgängliga med Premium",
+    checkingSubscription: "Kontrollerar prenumerationen…",
+    premiumChartTitle: "Candlestick-diagram — Premium",
+    premiumChartDescription: "Lås upp candlestick-diagram, intervall från 1 minut till 1 månad och avancerade tekniska indikatorer med Premium.",
+    premiumChartAction: "Lås upp Premium",
     line: "Linje",
     candles: "Candlesticks",
     fullscreen: "Helskärm",
@@ -980,6 +1200,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRYPTOMARKED I REALTID",
     poweredBy: "DREVET AF COINPILOT",
+    workspaceLabel: "ARBEJDSOMRÅDE",
+    liveMarketData: "MARKEDSDATA I REALTID",
+    marketLive: "MARKEDET ER LIVE",
+    toggleNavigation: "Skift navigation",
+    displayCurrency: "Visningsvaluta",
+    selectChartCoin: "Vælg kryptovaluta til diagrammet",
+    premiumChartAvailable: "Candlestick-diagram er tilgængelige med Premium",
+    checkingSubscription: "Kontrollerer abonnement…",
+    premiumChartTitle: "Candlestick-diagram — Premium",
+    premiumChartDescription: "Lås op for candlestick-diagrammer, intervaller fra 1 minut til 1 måned og avancerede tekniske indikatorer med Premium.",
+    premiumChartAction: "Lås op for Premium",
     line: "Linje",
     candles: "Lys",
     fullscreen: "Fuld skærm",
@@ -1013,6 +1244,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRYPTOMARKEDET I SANNTID",
     poweredBy: "LEVERT AV COINPILOT",
+    workspaceLabel: "ARBEIDSOMRÅDE",
+    liveMarketData: "MARKEDSDATA I SANNTID",
+    marketLive: "MARKEDET ER LIVE",
+    toggleNavigation: "Veksle navigasjon",
+    displayCurrency: "Visningsvaluta",
+    selectChartCoin: "Velg kryptovaluta for diagrammet",
+    premiumChartAvailable: "Candlestick-diagrammer er tilgjengelige med Premium",
+    checkingSubscription: "Kontrollerer abonnementet…",
+    premiumChartTitle: "Candlestick-diagram — Premium",
+    premiumChartDescription: "Lås opp candlestick-diagrammer, intervaller fra 1 minutt til 1 måned og avanserte tekniske indikatorer med Premium.",
+    premiumChartAction: "Lås opp Premium",
     line: "Linje",
     candles: "Lys",
     fullscreen: "Fullskjerm",
@@ -1046,6 +1288,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRYPTOMARKKINAT REAALIAJASSA",
     poweredBy: "TOTEUTTAA COINPILOT",
+    workspaceLabel: "TYÖTILA",
+    liveMarketData: "MARKKINATIEDOT REAALIAJASSA",
+    marketLive: "MARKKINAT LIVE",
+    toggleNavigation: "Vaihda navigointia",
+    displayCurrency: "Näyttövaluutta",
+    selectChartCoin: "Valitse kaavion kryptovaluutta",
+    premiumChartAvailable: "Kynttiläkaaviot ovat saatavilla Premiumissa",
+    checkingSubscription: "Tarkistetaan tilausta…",
+    premiumChartTitle: "Kynttiläkaavio — Premium",
+    premiumChartDescription: "Avaa kynttiläkaaviot, 1 minuutin–1 kuukauden aikavälit ja edistyneet tekniset indikaattorit Premiumilla.",
+    premiumChartAction: "Avaa Premium",
     line: "Viiva",
     candles: "Kynttilät",
     fullscreen: "Koko näyttö",
@@ -1079,6 +1332,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRÜPTOTURG REAALAJAS",
     poweredBy: "TOOB TEIENI COINPILOT",
+    workspaceLabel: "TÖÖRUUM",
+    liveMarketData: "TURUANDMED REAALAJAS",
+    marketLive: "TURG OTSEÜLEKANDES",
+    toggleNavigation: "Lülita navigeerimist",
+    displayCurrency: "Kuvamise valuuta",
+    selectChartCoin: "Vali graafiku krüptovaluuta",
+    premiumChartAvailable: "Küünlagraafikud on saadaval Premiumis",
+    checkingSubscription: "Tellimuse kontrollimine…",
+    premiumChartTitle: "Küünlagraafik — Premium",
+    premiumChartDescription: "Ava küünlagraafikud, 1 minuti kuni 1 kuu intervallid ja täiustatud tehnilised näitajad Premiumiga.",
+    premiumChartAction: "Ava Premium",
     line: "Joon",
     candles: "Küünlad",
     fullscreen: "Täisekraan",
@@ -1112,6 +1376,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRIPTOVALŪTU TIRGUS REĀLLAIKĀ",
     poweredBy: "NODROŠINA COINPILOT",
+    workspaceLabel: "DARBA TELPA",
+    liveMarketData: "TIRGUS DATI REĀLLAIKĀ",
+    marketLive: "TIRGUS TIEŠRAIDĒ",
+    toggleNavigation: "Pārslēgt navigāciju",
+    displayCurrency: "Attēlošanas valūta",
+    selectChartCoin: "Izvēlieties diagrammas kriptovalūtu",
+    premiumChartAvailable: "Sveces diagrammas ir pieejamas Premium",
+    checkingSubscription: "Tiek pārbaudīts abonements…",
+    premiumChartTitle: "Sveces diagramma — Premium",
+    premiumChartDescription: "Atbloķējiet sveces diagrammas, intervālus no 1 minūtes līdz 1 mēnesim un paplašinātus tehniskos indikatorus ar Premium.",
+    premiumChartAction: "Atbloķēt Premium",
     line: "Līnija",
     candles: "Sveces",
     fullscreen: "Pilnekrāna režīms",
@@ -1145,6 +1420,17 @@ const MARKET_UI_TRANSLATIONS = {
     bitcoinPair: "BITCOIN · BTC",
     liveCryptoMarket: "KRIPTOVALIUTŲ RINKA REALIUOJU LAIKU",
     poweredBy: "PRISTATO COINPILOT",
+    workspaceLabel: "DARBO ERDVĖ",
+    liveMarketData: "RINKOS DUOMENYS REALIUOJU LAIKU",
+    marketLive: "RINKA VEIKIA TIESIOGIAI",
+    toggleNavigation: "Perjungti navigaciją",
+    displayCurrency: "Rodoma valiuta",
+    selectChartCoin: "Pasirinkite diagramos kriptovaliutą",
+    premiumChartAvailable: "Žvakių diagramos pasiekiamos su Premium",
+    checkingSubscription: "Tikrinama prenumerata…",
+    premiumChartTitle: "Žvakių diagrama — Premium",
+    premiumChartDescription: "Atrakinkite žvakių diagramas, intervalus nuo 1 minutės iki 1 mėnesio ir išplėstinius techninius indikatorius su Premium.",
+    premiumChartAction: "Atrakinti Premium",
     line: "Linija",
     candles: "Žvakės",
     fullscreen: "Visas ekranas",
@@ -1781,7 +2067,7 @@ function App({ user, onLoginClick, onLogout }) {
           </span>
         </button>
 
-        <div className="sidebar-caption">WORKSPACE</div>
+        <div className="sidebar-caption">{marketUi.workspaceLabel}</div>
 
         <nav className="main-nav" aria-label="Main navigation">
           {navigationItems.map(([page, label]) => {
@@ -1821,7 +2107,7 @@ function App({ user, onLoginClick, onLogout }) {
 
         <div className="sidebar-bottom">
           <div className="sidebar-status">
-            <span className="status-dot" /> LIVE MARKET DATA
+            <span className="status-dot" /> {marketUi.liveMarketData}
           </div>
           <div className="sidebar-version">
             COINPILOT TERMINAL · 2026
@@ -1834,7 +2120,7 @@ function App({ user, onLoginClick, onLogout }) {
           <button
             className="mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation"
+            aria-label={marketUi.toggleNavigation}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? '✕' : '☰'}
@@ -1857,14 +2143,14 @@ function App({ user, onLoginClick, onLogout }) {
 
           <div className="topbar-actions">
             <div className="market-live">
-              <span className="status-dot" /> MARKET LIVE
+              <span className="status-dot" /> {marketUi.marketLive}
             </div>
 
             <select
               className="currency-select"
               value={currency}
               onChange={(event) => setCurrency(event.target.value)}
-              aria-label="Display currency"
+              aria-label={marketUi.displayCurrency}
             >
               {SUPPORTED_CURRENCIES.map((item) => (
                 <option key={item.code} value={item.code}>
@@ -2032,7 +2318,7 @@ function App({ user, onLoginClick, onLogout }) {
                     <select
                       value={chartCoin}
                       onChange={(event) => setChartCoin(event.target.value)}
-                      aria-label="Select cryptocurrency for chart"
+                      aria-label={marketUi.selectChartCoin}
                       disabled={coins.length === 0}
                     >
                       {coins.map((coin) => (
@@ -2066,11 +2352,7 @@ function App({ user, onLoginClick, onLogout }) {
                         title={
                           isPremium && !subscriptionChecking
                             ? marketUi.candles
-                            : language === 'ru'
-                              ? 'Свечной график доступен в Premium'
-                              : language === 'de'
-                                ? 'Kerzendiagramm ist in Premium verfügbar'
-                                : 'Candlestick chart is available in Premium'
+                            : marketUi.premiumChartAvailable
                         }
                       >
                         {marketUi.candles}
@@ -2214,27 +2496,7 @@ function App({ user, onLoginClick, onLogout }) {
                     <div style={{ fontSize: '32px' }}>🔒</div>
 
                     <h3 style={{ margin: 0 }}>
-                      {subscriptionChecking
-                        ? language === 'ru'
-                          ? 'Проверяем подписку…'
-                          : language === 'de'
-                            ? 'Abonnement wird überprüft…'
-                            : 'Checking subscription…'
-                        : language === 'ru'
-                          ? 'Свечной график — Premium'
-                          : language === 'de'
-                            ? 'Kerzendiagramm — Premium'
-                            : language === 'uk'
-                              ? 'Свічковий графік — Premium'
-                              : language === 'es'
-                                ? 'Gráfico de velas — Premium'
-                                : language === 'fr'
-                                  ? 'Graphique en chandeliers — Premium'
-                                  : language === 'pt'
-                                    ? 'Gráfico de velas — Premium'
-                                    : language === 'tr'
-                                      ? 'Mum grafiği — Premium'
-                                      : 'Candlestick chart — Premium'}
+                      {subscriptionChecking ? marketUi.checkingSubscription : marketUi.premiumChartTitle}
                     </h3>
 
                     <p
@@ -2244,21 +2506,7 @@ function App({ user, onLoginClick, onLogout }) {
                         color: '#aab8af'
                       }}
                     >
-                      {language === 'ru'
-                        ? 'Откройте свечные графики, интервалы от 1 минуты до 1 месяца и расширенные технические индикаторы с Premium.'
-                        : language === 'de'
-                          ? 'Nutzen Sie Kerzencharts, Intervalle von 1 Minute bis 1 Monat und erweiterte technische Indikatoren mit Premium.'
-                          : language === 'uk'
-                            ? 'Отримайте свічкові графіки, інтервали від 1 хвилини до 1 місяця та розширені технічні індикатори з Premium.'
-                            : language === 'es'
-                              ? 'Desbloquea gráficos de velas, intervalos de 1 minuto a 1 mes e indicadores técnicos avanzados con Premium.'
-                              : language === 'fr'
-                                ? 'Débloquez les graphiques en chandeliers, les intervalles de 1 minute à 1 mois et les indicateurs techniques avancés avec Premium.'
-                                : language === 'pt'
-                                  ? 'Desbloqueie gráficos de velas, intervalos de 1 minuto a 1 mês e indicadores técnicos avançados com Premium.'
-                                  : language === 'tr'
-                                    ? 'Premium ile mum grafiklerinin, 1 dakikadan 1 aya kadar zaman aralıklarının ve gelişmiş teknik göstergelerin kilidini açın.'
-                                    : 'Unlock candlesticks, intervals from 1 minute to 1 month and advanced technical indicators with Premium.'}
+                      {marketUi.premiumChartDescription}
                     </p>
 
                     {!subscriptionChecking && (
@@ -2267,21 +2515,7 @@ function App({ user, onLoginClick, onLogout }) {
                         className="login-button"
                         onClick={() => navigateTo('subscription')}
                       >
-                        {language === 'ru'
-                          ? 'Открыть Premium'
-                          : language === 'de'
-                            ? 'Premium freischalten'
-                            : language === 'uk'
-                              ? 'Відкрити Premium'
-                              : language === 'es'
-                                ? 'Activar Premium'
-                                : language === 'fr'
-                                  ? 'Débloquer Premium'
-                                  : language === 'pt'
-                                    ? 'Ativar Premium'
-                                    : language === 'tr'
-                                      ? "Premium'a geç"
-                                      : 'Unlock Premium'}
+                        {marketUi.premiumChartAction}
                       </button>
                     )}
                   </div>
