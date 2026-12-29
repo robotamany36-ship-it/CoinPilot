@@ -1,5 +1,6 @@
 ﻿
 import { useEffect, useRef, useState } from 'react'
+import { translate } from './translations'
 import {
   createChart,
   CandlestickSeries,
@@ -396,7 +397,8 @@ export default function CandlestickChart({
   coin,
   symbol,
   currency,
-  interval
+  interval,
+  language = 'en'
 }) {
   const containerRef = useRef(null)
   const chartRef = useRef(null)
@@ -409,7 +411,8 @@ export default function CandlestickChart({
   const [error, setError] = useState('')
   const [live, setLive] = useState(false)
   const [dataSource, setDataSource] = useState('')
-  const [dataNote, setDataNote] = useState('')
+  const [dataNote, setDataNote] = useState(null)
+  const chartText = key => translate(language, key)
 
   // Create chart once.
   useEffect(() => {
@@ -746,7 +749,7 @@ export default function CandlestickChart({
       setLoading(true)
       setError('')
       setLive(false)
-      setDataNote('')
+      setDataNote(null)
 
       closeSocket()
 
@@ -800,13 +803,9 @@ export default function CandlestickChart({
         setDataSource(result.provider)
 
         if (result.converted) {
-          setDataNote(
-            `Historical prices converted from USDT to ${currency.toUpperCase()}.`
-          )
+          setDataNote({ type: 'converted', currency: currency.toUpperCase() })
         } else {
-          setDataNote(
-            `Historical candles and volume from ${result.provider} · ${result.pair} · ${candles.length} candles`
-          )
+          setDataNote({ type: 'candles', provider: result.provider, pair: result.pair, count: candles.length })
         }
 
         setLoading(false)
@@ -818,7 +817,7 @@ export default function CandlestickChart({
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err.message || 'Unable to load market data.')
+          setError(chartText('chartError'))
           setLoading(false)
         }
       }
@@ -837,14 +836,14 @@ export default function CandlestickChart({
       <div className="candlestick-status">
         <span>
           {loading
-            ? 'Loading market data...'
+            ? chartText('chartLoading')
             : error
-              ? 'Market data unavailable'
+              ? chartText('chartUnavailable')
               : live
-                ? '● Live market data'
+                ? chartText('chartLive')
                 : dataSource
-                  ? `${dataSource} · Historical data`
-                  : 'Historical market data'}
+                  ? `${dataSource} · ${chartText('chartHistorical')}`
+                  : chartText('chartHistoricalMarket')}
         </span>
 
         <span>
@@ -857,7 +856,14 @@ export default function CandlestickChart({
       )}
 
       {dataNote && (
-        <p className="chart-data-note">{dataNote}</p>
+        <p className="chart-data-note">
+          {dataNote.type === 'converted'
+            ? chartText('chartConverted').replace('{currency}', dataNote.currency)
+            : chartText('chartCandles')
+                .replace('{provider}', dataNote.provider)
+                .replace('{pair}', dataNote.pair)
+                .replace('{count}', String(dataNote.count))}
+        </p>
       )}
 
       <div
@@ -866,7 +872,7 @@ export default function CandlestickChart({
       />
 
       <div className="chart-attribution">
-        Market data: {dataSource || 'Multiple sources'} · Charting by{' '}
+        {chartText('chartDataLabel')} {dataSource || chartText('chartMultipleSources')} · {chartText('chartBy')}{' '}
         <a
           href="https://www.tradingview.com/"
           target="_blank"
