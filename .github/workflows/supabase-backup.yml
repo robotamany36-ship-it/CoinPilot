@@ -69,8 +69,35 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Safe diagnostics: never print the secret or any part of its value.
+          echo "SUPABASE_DB_URL_LENGTH=${#SUPABASE_DB_URL}"
+          if [[ "$SUPABASE_DB_URL" == postgres://* ]]; then
+            echo "URI_SCHEME_POSTGRES=true"
+          else
+            echo "URI_SCHEME_POSTGRES=false"
+          fi
+          if [[ "$SUPABASE_DB_URL" == postgresql://* ]]; then
+            echo "URI_SCHEME_POSTGRESQL=true"
+          else
+            echo "URI_SCHEME_POSTGRESQL=false"
+          fi
+          if [[ "$SUPABASE_DB_URL" =~ ^[[:space:]] ]]; then
+            echo "URI_HAS_LEADING_WHITESPACE=true"
+          else
+            echo "URI_HAS_LEADING_WHITESPACE=false"
+          fi
+          if [[ "$SUPABASE_DB_URL" =~ [[:space:]]$ ]]; then
+            echo "URI_HAS_TRAILING_WHITESPACE=true"
+          else
+            echo "URI_HAS_TRAILING_WHITESPACE=false"
+          fi
+          if [[ "$SUPABASE_DB_URL" == \"* || "$SUPABASE_DB_URL" == \'* ]]; then
+            echo "URI_HAS_LEADING_QUOTE=true"
+          else
+            echo "URI_HAS_LEADING_QUOTE=false"
+          fi
           if [[ "$SUPABASE_DB_URL" != postgres://* && "$SUPABASE_DB_URL" != postgresql://* ]]; then
-            echo "::error::SUPABASE_DB_URL must be a full Postgres connection URI beginning with postgres:// or postgresql:// (not a project ref, API key, or code example)."
+            echo "::error::SUPABASE_DB_URL must be a full Postgres connection URI beginning with postgres:// or postgresql://."
             exit 1
           fi
           mkdir -p backup
