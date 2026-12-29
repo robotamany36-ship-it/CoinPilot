@@ -1936,8 +1936,16 @@ export default function MarketIndicators({
       {!loading && !error && data && (
         <>
           <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            alignItems: 'stretch',
+            gap: 14,
+            marginBottom: 14
+          }}>
+          <div style={{
+            minWidth: 0,
+            height: '100%',
             padding: 16,
-            marginBottom: 14,
             background: 'rgba(255,255,255,0.035)',
             border: `1px solid ${marketSignal.color}55`,
             borderLeft: `3px solid ${marketSignal.color}`,
@@ -2107,8 +2115,9 @@ export default function MarketIndicators({
           </div>
 
           <div style={{
+            minWidth: 0,
+            height: '100%',
             padding: 16,
-            marginBottom: 14,
             background: 'rgba(255,255,255,0.025)',
             border: '1px solid #263a2e',
             borderRadius: 11
@@ -2210,6 +2219,7 @@ export default function MarketIndicators({
                 )}
             </div>
           </div>
+          </div>
 
           <div style={{
             color: '#00f58a',
@@ -2223,12 +2233,16 @@ export default function MarketIndicators({
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
             gap: 12
           }}>
             {cards.map(card => (
               <div key={card.name} style={{
                 minWidth: 0,
+                minHeight: 128,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
                 padding: 15,
                 background: 'rgba(255,255,255,0.025)',
                 border: '1px solid #263a2e',
