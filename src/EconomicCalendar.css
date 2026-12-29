@@ -1,0 +1,13 @@
+.economic-calendar-section{margin-top:22px;padding:18px;background:linear-gradient(145deg,#0b120e,#09100c);border:1px solid rgba(105,155,117,.17);border-radius:15px;min-width:0;overflow:hidden}
+.economic-calendar-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.economic-calendar-eyebrow{font:10px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--green,#00f58a);margin-bottom:7px}
+.economic-calendar-heading h2{margin:0 0 6px;font-size:17px;color:#eef7f0}
+.economic-calendar-heading p{margin:0;color:#84958a;font-size:12px;line-height:1.5}
+.economic-calendar-provider{flex:none;padding:7px 10px;border:1px solid rgba(105,155,117,.2);border-radius:999px;color:#b9c9bf;font:10px 'DM Mono',monospace}
+.economic-calendar-frame{height:620px;width:100%;overflow:hidden;border-radius:8px}
+.economic-calendar-frame .tradingview-widget-container__widget{height:calc(100% - 24px);width:100%}
+.economic-calendar-attribution{height:20px;text-align:right;font-size:10px}
+.economic-calendar-attribution a{color:#84958a;text-decoration:none}
+.economic-calendar-attribution a:hover{color:#00f58a}
+.economic-calendar-footer{display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(105,155,117,.14);padding-top:11px;margin-top:8px;color:#84958a;font-size:10px;line-height:1.5}
+@media(max-width:600px){.economic-calendar-section{padding:12px}.economic-calendar-heading{flex-direction:column}.economic-calendar-frame{height:570px}}
