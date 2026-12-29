@@ -21,8 +21,40 @@ import Settings from './Settings'
 import CandlestickChart from './CandlestickChart'
 import MarketIndicators from './MarketIndicators'
 import BitcoinHero from './BitcoinHero'
+import CryptoHeatmap from './CryptoHeatmap'
+import FearGreed from './FearGreed'
+import AIAnalyst from './AIAnalyst'
 import { translations, translate } from './translations'
 import { supabase } from './lib/supabase'
+
+const FEATURE_NAV_LABELS = {
+  en: { heatmap: 'Crypto Heatmap', fearGreed: 'Fear & Greed', aiAnalyst: 'AI Analyst' },
+  de: { heatmap: 'Krypto-Heatmap', fearGreed: 'Angst & Gier', aiAnalyst: 'KI-Analyst' },
+  ru: { heatmap: 'Тепловая карта', fearGreed: 'Страх и жадность', aiAnalyst: 'AI-аналитик' },
+  uk: { heatmap: 'Теплова карта', fearGreed: 'Страх і жадібність', aiAnalyst: 'AI-аналітик' },
+  es: { heatmap: 'Mapa de calor', fearGreed: 'Miedo y codicia', aiAnalyst: 'Analista IA' },
+  fr: { heatmap: 'Carte thermique', fearGreed: 'Peur et cupidité', aiAnalyst: 'Analyste IA' },
+  pt: { heatmap: 'Mapa de calor', fearGreed: 'Medo e ganância', aiAnalyst: 'Analista IA' },
+  tr: { heatmap: 'Isı haritası', fearGreed: 'Korku ve açgözlülük', aiAnalyst: 'Yapay Zekâ' },
+  pl: { heatmap: 'Mapa rynku', fearGreed: 'Strach i chciwość', aiAnalyst: 'Analityk AI' },
+  cs: { heatmap: 'Tepelná mapa', fearGreed: 'Strach a chamtivost', aiAnalyst: 'AI analytik' },
+  ro: { heatmap: 'Hartă termică', fearGreed: 'Frică și lăcomie', aiAnalyst: 'Analist AI' },
+  it: { heatmap: 'Mappa termica', fearGreed: 'Paura e avidità', aiAnalyst: 'Analista IA' },
+  nl: { heatmap: 'Heatmap', fearGreed: 'Angst & hebzucht', aiAnalyst: 'AI-analist' },
+  el: { heatmap: 'Θερμικός χάρτης', fearGreed: 'Φόβος και απληστία', aiAnalyst: 'Αναλυτής AI' },
+  sk: { heatmap: 'Tepelná mapa', fearGreed: 'Strach a chamtivosť', aiAnalyst: 'AI analytik' },
+  hu: { heatmap: 'Hőtérkép', fearGreed: 'Félelem és kapzsiság', aiAnalyst: 'MI-elemző' },
+  hr: { heatmap: 'Toplinska karta', fearGreed: 'Strah i pohlepa', aiAnalyst: 'AI analitičar' },
+  sl: { heatmap: 'Toplotni zemljevid', fearGreed: 'Strah in pohlep', aiAnalyst: 'Analitik AI' },
+  bg: { heatmap: 'Топлинна карта', fearGreed: 'Страх и алчност', aiAnalyst: 'AI анализатор' },
+  sv: { heatmap: 'Värmekarta', fearGreed: 'Rädsla och girighet', aiAnalyst: 'AI-analytiker' },
+  da: { heatmap: 'Varmekort', fearGreed: 'Frygt og grådighed', aiAnalyst: 'AI-analytiker' },
+  no: { heatmap: 'Varmekart', fearGreed: 'Frykt og grådighet', aiAnalyst: 'AI-analytiker' },
+  fi: { heatmap: 'Lämpökartta', fearGreed: 'Pelko ja ahneus', aiAnalyst: 'Tekoälyanalyytikko' },
+  et: { heatmap: 'Soojuskaart', fearGreed: 'Hirm ja ahnus', aiAnalyst: 'AI-analüütik' },
+  lv: { heatmap: 'Siltumkarte', fearGreed: 'Bailes un alkatība', aiAnalyst: 'AI analītiķis' },
+  lt: { heatmap: 'Šilumos žemėlapis', fearGreed: 'Baimė ir godumas', aiAnalyst: 'AI analitikas' }
+}
 
 const SUPPORTED_CURRENCIES = [
   { code: 'eur', label: 'EUR €' },
@@ -1571,6 +1603,7 @@ function App({ user, onLoginClick, onLogout }) {
 
   const t = useCallback((key) => translate(language, key), [language])
   const marketUi = MARKET_UI_TRANSLATIONS[language] || MARKET_UI_TRANSLATIONS.en
+  const featureNav = FEATURE_NAV_LABELS[language] || FEATURE_NAV_LABELS.en
 
   // Проверка Premium-подписки через Supabase.
   // Если пользователь не вошёл или подписка не активна,
@@ -2099,6 +2132,9 @@ function App({ user, onLoginClick, onLogout }) {
     ['alerts', 'alerts'],
     ['news', 'news'],
     ['intelligence', 'intelligence'],
+    ['heatmap', 'heatmap'],
+    ['fear-greed', 'fearGreed'],
+    ['ai-analyst', 'aiAnalyst'],
     ['academy', 'academy'],
     ['subscription', 'premium'],
     ['settings', 'settings']
@@ -2130,6 +2166,9 @@ function App({ user, onLoginClick, onLogout }) {
               alerts: '◉',
               news: '▤',
               intelligence: '✧',
+              heatmap: '▦',
+              'fear-greed': '◉',
+              'ai-analyst': '✧',
               academy: '⌘',
               subscription: '♛',
               settings: '⚙'
@@ -2148,7 +2187,7 @@ function App({ user, onLoginClick, onLogout }) {
                 <span className="nav-icon" aria-hidden="true">
                   {icons[page]}
                 </span>
-                <span>{t(label)}</span>
+                <span>{page === 'heatmap' ? featureNav.heatmap : page === 'fear-greed' ? featureNav.fearGreed : page === 'ai-analyst' ? featureNav.aiAnalyst : t(label)}</span>
                 {page === 'subscription' && (
                   <span className="nav-premium">PRO</span>
                 )}
@@ -2710,6 +2749,28 @@ function App({ user, onLoginClick, onLogout }) {
               isPremium={isPremium}
               subscriptionChecking={subscriptionChecking}
               onNavigate={navigateTo}
+            />
+          ) : activePage === 'heatmap' ? (
+            <CryptoHeatmap
+              coins={coins}
+              language={language}
+              currency={currency}
+              onSelectCoin={(coinId) => {
+                setChartCoin(coinId)
+                navigateTo('market')
+              }}
+            />
+          ) : activePage === 'fear-greed' ? (
+            <FearGreed language={language} />
+          ) : activePage === 'ai-analyst' ? (
+            <AIAnalyst
+              coins={coins}
+              currency={currency}
+              language={language}
+              onSelectCoin={(coinId) => {
+                setChartCoin(coinId)
+                navigateTo('market')
+              }}
             />
           ) : activePage === 'academy' ? (
             <Academy language={language} />
