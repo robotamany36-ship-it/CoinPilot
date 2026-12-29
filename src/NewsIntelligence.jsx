@@ -46,8 +46,15 @@ const assets = [
 const positiveWords = ['surge', 'rally', 'gain', 'growth', 'rise', 'record high', 'approval', 'adoption', 'partnership', 'bullish', 'рост', 'роста', 'вырос', 'росту', 'одобр', 'принят', 'партнер', 'партнёр', 'прибыль', 'росте', 'hauss', 'hausse', 'subida', 'crecimiento', 'aumento', 'anstieg', 'zuwachs']
 const negativeWords = ['crash', 'drop', 'fall', 'loss', 'decline', 'hack', 'exploit', 'lawsuit', 'ban', 'warning', 'bearish', 'паден', 'снижен', 'обвал', 'взлом', 'хак', 'иск', 'запрет', 'убыт', 'потер', 'baiss', 'chute', 'caída', 'baisse', 'rückgang', 'einbruch']
 
+function hasTerm(text, term) {
+  if (term.length <= 4 && /^[a-z0-9]+$/i.test(term)) {
+    return new RegExp(`\\\\b${term}\\\\b`, 'i').test(text)
+  }
+  return text.includes(term)
+}
+
 function countMatches(text, words) {
-  return words.reduce((count, word) => count + (text.includes(word) ? 1 : 0), 0)
+  return words.reduce((count, word) => count + (hasTerm(text, word) ? 1 : 0), 0)
 }
 
 export default function NewsIntelligence({ articles = [], language = 'en' }) {
@@ -57,7 +64,7 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
     const combined = source.map(item => `${item.title || ''} ${item.description || ''}`.toLowerCase())
     const mentions = assets.map(([symbol, terms]) => ({
       symbol,
-      count: combined.reduce((total, articleText) => total + (terms.some(term => articleText.includes(term)) ? 1 : 0), 0)
+      count: combined.reduce((total, articleText) => total + (terms.some(term => hasTerm(articleText, term)) ? 1 : 0), 0)
     })).filter(item => item.count > 0).sort((a, b) => b.count - a.count)
     const positive = combined.reduce((sum, value) => sum + countMatches(value, positiveWords), 0)
     const negative = combined.reduce((sum, value) => sum + countMatches(value, negativeWords), 0)
