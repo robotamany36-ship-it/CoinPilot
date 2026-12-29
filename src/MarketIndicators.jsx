@@ -168,6 +168,7 @@ const translations = {
     biasBull: 'Преобладает восходящее направление',
     biasMixed: 'Направление пока не определено',
     valuesTitle: 'ЗНАЧЕНИЯ ИНДИКАТОРОВ',
+        scoreNote: "Количество условий, подтверждающих направление, а не вероятность прогноза.",
     note: 'Анализ основан на дневных исторических данных. Сила тренда оценивается по расхождению EMA, наклону SMA 200 и согласованности индикаторов. Не является торговой рекомендацией.'
   },
 
@@ -221,6 +222,7 @@ const translations = {
     biasBull: 'Переважає висхідний напрямок',
     biasMixed: 'Напрямок поки не визначений',
     valuesTitle: 'ЗНАЧЕННЯ ІНДИКАТОРІВ',
+        scoreNote: "Кількість умов, що підтверджують напрямок, а не ймовірність прогнозу.",
     note: 'Аналіз базується на денних історичних даних. Сила тренду оцінюється за розбіжністю EMA, нахилом SMA 200 та узгодженістю індикаторів. Не є торговою рекомендацією.'
   },
 
@@ -274,6 +276,7 @@ const translations = {
     biasBull: 'Aufwärtsrichtung überwiegt',
     biasMixed: 'Richtung noch unklar',
     valuesTitle: 'INDIKATORWERTE',
+        scoreNote: "Anzahl der Bedingungen, die die Richtung bestätigen – keine Prognosewahrscheinlichkeit.",
     note: 'Analyse anhand täglicher historischer Daten. Die Trendstärke basiert auf EMA-Abstand, SMA-200-Steigung und Indikatorübereinstimmung. Keine Anlageempfehlung.'
   },
 
@@ -327,6 +330,7 @@ const translations = {
         biasBull: "Uppåtgående riktning dominerar",
         biasMixed: "Riktningen är ännu oklar",
         valuesTitle: "INDIKATORVÄRDEN",
+        scoreNote: "Antalet villkor som stöder riktningen, inte sannolikheten för en prognos.",
         note: "Baserat på historiska dagsdata. Trendstyrkan uppskattas med EMA-spridning, SMA 200-lutning och indikatorernas samstämmighet. Inte en handelsrekommendation."
     },
   da:     {
@@ -379,6 +383,7 @@ const translations = {
         biasBull: "Opadgående retning dominerer",
         biasMixed: "Retningen er endnu uklar",
         valuesTitle: "INDIKATORVÆRDIER",
+        scoreNote: "Antallet af betingelser, der understøtter retningen, ikke sandsynligheden for en prognose.",
         note: "Baseret på historiske dagsdata. Trendstyrken estimeres ud fra EMA-spænd, SMA 200-hældning og indikatorernes sammenhæng. Ikke en handelsanbefaling."
     },
   no:     {
@@ -431,6 +436,7 @@ const translations = {
         biasBull: "Oppadgående retning dominerer",
         biasMixed: "Retningen er foreløpig uklar",
         valuesTitle: "INDIKATORVERDIER",
+        scoreNote: "Antall vilkår som støtter retningen, ikke sannsynligheten for en prognose.",
         note: "Basert på historiske dagsdata. Trendstyrke anslås ved hjelp av EMA-spredning, SMA 200-helning og indikatorsamsvar. Ikke en handelsanbefaling."
     },
   fi:     {
@@ -483,6 +489,7 @@ const translations = {
         biasBull: "Noususuunta vallitsee",
         biasMixed: "Suunta ei ole vielä selvä",
         valuesTitle: "INDIKAATTORIEN ARVOT",
+        scoreNote: "Suunnan vahvistavien ehtojen määrä, ei ennusteen todennäköisyys.",
         note: "Perustuu historiallisiin päivätietoihin. Trendin vahvuus arvioidaan EMA-eron, SMA 200:n kulmakertoimen ja indikaattorien yhtenäisyyden avulla. Ei kaupankäyntisuositus."
     },
   et:     {
@@ -535,6 +542,7 @@ const translations = {
         biasBull: "Valitseb tõususuund",
         biasMixed: "Suund pole veel selge",
         valuesTitle: "INDIKAATORITE VÄÄRTUSED",
+        scoreNote: "Suunda kinnitavate tingimuste arv, mitte prognoosi tõenäosus.",
         note: "Põhineb ajaloolistel päevaandmetel. Trendi tugevust hinnatakse EMA vahe, SMA 200 kalde ja indikaatorite kooskõla järgi. Ei ole kauplemissoovitus."
     },
   lv:     {
@@ -587,6 +595,7 @@ const translations = {
         biasBull: "Dominē augšupejošs virziens",
         biasMixed: "Virziens vēl nav skaidrs",
         valuesTitle: "INDIKATORU VĒRTĪBAS",
+        scoreNote: "Nosacījumu skaits, kas apstiprina virzienu, nevis prognozes varbūtība.",
         note: "Balstīts uz vēsturiskajiem dienas datiem. Tendences spēks tiek novērtēts pēc EMA starpības, SMA 200 slīpuma un indikatoru saskaņotības. Tas nav tirdzniecības ieteikums."
     },
   lt:     {
@@ -639,6 +648,7 @@ const translations = {
         biasBull: "Vyrauja kilimo kryptis",
         biasMixed: "Kryptis dar neaiški",
         valuesTitle: "RODIKLIŲ VERTĖS",
+        scoreNote: "Sąlygų, patvirtinančių kryptį, skaičius, o ne prognozės tikimybė.",
         note: "Pagrįsta istoriniais dienos duomenimis. Tendencijos stiprumas vertinamas pagal EMA skirtumą, SMA 200 nuolydį ir rodiklių suderinamumą. Tai nėra prekybos rekomendacija."
     },
   en: {
@@ -691,6 +701,7 @@ const translations = {
     biasBull: 'Upward direction prevails',
     biasMixed: 'Direction is not yet clear',
     valuesTitle: 'INDICATOR VALUES',
+        scoreNote: "Number of conditions supporting the direction, not the probability of a forecast.",
     note: 'Based on daily historical data. Trend strength is estimated using EMA spread, SMA 200 slope and indicator alignment. Not a trading recommendation.'
   },
 
@@ -744,6 +755,7 @@ const translations = {
     biasBull: 'Predomina la dirección alcista',
     biasMixed: 'La dirección aún no está clara',
     valuesTitle: 'VALORES DE LOS INDICADORES',
+        scoreNote: "Número de condiciones que respaldan la dirección, no la probabilidad de una previsión.",
     note: 'Basado en datos históricos diarios. La fuerza de la tendencia se estima mediante la separación EMA, la pendiente de SMA 200 y la coherencia de los indicadores. No es una recomendación de inversión.'
   },
 
@@ -797,6 +809,7 @@ const translations = {
     biasBull: 'La tendance haussière domine',
     biasMixed: 'La direction reste incertaine',
     valuesTitle: 'VALEURS DES INDICATEURS',
+        scoreNote: "Nombre de conditions confirmant la direction, et non probabilité d’une prévision.",
     note: 'Basé sur les données historiques quotidiennes. La force de la tendance est estimée à partir de l’écart EMA, de la pente SMA 200 et de la cohérence des indicateurs. Pas un conseil financier.'
   },
 
@@ -850,6 +863,7 @@ const translations = {
     biasBull: 'Predomina a direção de alta',
     biasMixed: 'A direção ainda não está clara',
     valuesTitle: 'VALORES DOS INDICADORES',
+        scoreNote: "Número de condições que confirmam a direção, não a probabilidade de uma previsão.",
     note: 'Baseado em dados históricos diários. A força da tendência é estimada pela distância EMA, inclinação da SMA 200 e concordância dos indicadores. Não é uma recomendação de negociação.'
   },
 
@@ -903,6 +917,7 @@ const translations = {
     biasBull: 'Yükseliş yönü baskın',
     biasMixed: 'Yön henüz net değil',
     valuesTitle: 'GÖSTERGE DEĞERLERİ',
+        scoreNote: "Yönü destekleyen koşulların sayısıdır; tahmin olasılığı değildir.",
     note: 'Günlük geçmiş verilere dayanır. Trend gücü EMA farkı, SMA 200 eğimi ve gösterge uyumuyla tahmin edilir. Yatırım tavsiyesi değildir.'
   }
 }
@@ -1426,7 +1441,7 @@ export default function MarketIndicators({
                 fontSize: 10,
                 marginTop: 7
               }}>
-                {marketSignal.score}/5 — количество условий, подтверждающих направление, а не вероятность прогноза.
+                {marketSignal.score}/5 — {text.scoreNote}
               </div>
             </div>
 
