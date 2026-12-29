@@ -88,6 +88,706 @@ const translations = {
     items: [{"title":"Ce este o criptomonedă","description":"Descoperă activele digitale și modul lor de funcționare.","content":["O criptomonedă este un activ digital care poate fi transferat între utilizatori prin rețele specializate.","Spre deosebire de banii tradiționali, multe criptomonede funcționează fără un emitent central unic.","Prețurile criptomonedelor se pot schimba semnificativ. Înțelege riscurile înainte de a lua decizii financiare."]},{"title":"Cum funcționează Bitcoin","description":"Descoperă prima și cea mai cunoscută criptomonedă.","content":["Bitcoin este o rețea de plăți descentralizată și un activ digital.","Tranzacțiile sunt înregistrate într-un registru public numit blockchain.","Blocurile noi sunt create folosind mecanismul Proof of Work."]},{"title":"Ce este blockchain-ul","description":"Înțelege cum funcționează tehnologia registrelor distribuite.","content":["Un blockchain este o succesiune de blocuri de date conectate între ele.","Copii ale registrului pot fi păstrate de numeroși participanți la rețea.","Mecanismele criptografice ajută la verificarea integrității înregistrărilor."]},{"title":"Portofele crypto","description":"Află diferența dintre portofelele hot și cold.","content":["Un portofel crypto gestionează cheile care oferă acces la activele de pe blockchain.","Portofelele hot sunt conectate la internet; portofelele cold păstrează cheile offline.","Nu comunica niciodată altcuiva fraza de recuperare sau cheile private."]},{"title":"Cum să citești graficele","description":"Învață despre preț, volum și mișcările pieței.","content":["Un grafic arată evoluția prețului unui activ într-o perioadă selectată.","Volumul tranzacțiilor ajută la măsurarea activității pieței.","Evoluțiile anterioare ale prețurilor nu garantează rezultate viitoare."]},{"title":"Cum să recunoști escrocheriile","description":"Află despre escrocheriile frecvente din industria crypto.","content":["Fii prudent în fața promisiunilor de câștiguri mari garantate.","Verifică adresele site-urilor și nu introduce niciodată fraza de recuperare pe pagini necunoscute.","Nu avea încredere în persoane necunoscute care te presează să transferi urgent fonduri."]},{"title":"Analiză fundamentală","description":"Descoperă indicatorii importanți pentru evaluarea proiectelor crypto.","content":["Analiza fundamentală ia în considerare tehnologia proiectului, echipa, cazurile de utilizare și economia acestuia.","Factorii utili includ capitalizarea de piață, oferta de tokenuri, activitatea rețelei și concurența.","Niciun indicator singular nu poate garanta succesul unui proiect."]},{"title":"Contracte inteligente","description":"Înțelege cum rulează programele pe blockchain.","content":["Un contract inteligent este un program care rulează într-o rețea blockchain.","Contractele inteligente sunt folosite în DeFi, NFT-uri și alte aplicații.","Erorile din codul unui contract inteligent pot duce la pierderea fondurilor."]}]
   },
 
+  sv: {
+      "eyebrow": "COINPILOT UTBILDNINGSCENTER",
+      "title": "Kryptoakademin",
+      "subtitle": "Lär dig om kryptovalutor, blockkedjeteknik, säkerhet och marknadsanalys.",
+      "progress": "Dina framsteg",
+      "completedCount": "Slutförda lektioner",
+      "all": "Alla lektioner",
+      "basics": "Grunderna",
+      "technology": "Teknik",
+      "security": "Säkerhet",
+      "analytics": "Analys",
+      "back": "← Alla lektioner",
+      "library": "Kunskapsbibliotek",
+      "choose": "Välj en lektion och lär dig i din egen takt.",
+      "lessons": "lektioner",
+      "completed": "✓ Slutförd",
+      "repeat": "Upprepa lektionen",
+      "start": "Börja lära dig",
+      "markDone": "Markera som slutförd",
+      "done": "✓ Lektionen är slutförd",
+      "disclaimer": "Utbildningsmaterialet är endast avsett för information och utgör inte investeringsrådgivning.",
+      "beginner": "Nybörjare",
+      "intermediate": "Medelnivå",
+      "advanced": "Avancerad",
+      "minutes": "minuter",
+      "items": [
+        {
+          "title": "Vad är kryptovaluta?",
+          "description": "Lär dig om digitala tillgångar och hur de fungerar.",
+          "content": [
+            "Kryptovaluta är en digital tillgång som kan överföras mellan användare via särskilda nätverk.",
+            "Till skillnad från traditionella pengar fungerar många kryptovalutor utan en central utgivare.",
+            "Kryptovalutapriser kan förändras kraftigt. Lär dig riskerna innan du fattar ekonomiska beslut."
+          ]
+        },
+        {
+          "title": "Så fungerar Bitcoin",
+          "description": "Lär känna den första och mest kända kryptovalutan.",
+          "content": [
+            "Bitcoin är ett decentraliserat betalningsnätverk och en digital tillgång.",
+            "Transaktioner registreras i en offentlig liggare som kallas blockkedja.",
+            "Nya block skapas med hjälp av mekanismen Proof of Work."
+          ]
+        },
+        {
+          "title": "Vad är blockkedja?",
+          "description": "Upptäck hur tekniken med distribuerade liggare fungerar.",
+          "content": [
+            "En blockkedja är en sekvens av sammanlänkade datablock.",
+            "Kopior av liggaren kan lagras av många deltagare i nätverket.",
+            "Kryptografiska metoder hjälper till att kontrollera posternas integritet."
+          ]
+        },
+        {
+          "title": "Kryptoplånböcker",
+          "description": "Lär dig skillnaden mellan heta och kalla plånböcker.",
+          "content": [
+            "En kryptoplånbok hanterar nycklar som ger åtkomst till tillgångar på blockkedjan.",
+            "Heta plånböcker är anslutna till internet, medan kalla plånböcker lagrar nycklar offline.",
+            "Dela aldrig din återställningsfras eller dina privata nycklar med någon."
+          ]
+        },
+        {
+          "title": "Så läser du diagram",
+          "description": "Lär dig om pris, volym och marknadsrörelser.",
+          "content": [
+            "Ett diagram visar hur en tillgångs pris förändras under en vald period.",
+            "Handelsvolymen hjälper till att mäta marknadsaktiviteten.",
+            "Tidigare prisrörelser garanterar inte framtida resultat."
+          ]
+        },
+        {
+          "title": "Så känner du igen bedrägerier",
+          "description": "Lär dig om de vanligaste bedrägerierna inom krypto.",
+          "content": [
+            "Var försiktig med löften om garanterad och hög avkastning.",
+            "Kontrollera webbadresser och skriv aldrig in din återställningsfras på okända webbplatser.",
+            "Lita inte på främlingar som pressar dig att snabbt överföra pengar."
+          ]
+        },
+        {
+          "title": "Fundamental analys",
+          "description": "Lär dig viktiga mått för att bedöma kryptoprojekt.",
+          "content": [
+            "Fundamental analys omfattar projektets teknik, team, användningsområden och ekonomi.",
+            "Viktiga faktorer är marknadsvärde, tokenutbud, nätverksaktivitet och konkurrens.",
+            "Ingen enskild indikator garanterar att ett projekt lyckas."
+          ]
+        },
+        {
+          "title": "Smarta kontrakt",
+          "description": "Lär dig hur program fungerar på en blockkedja.",
+          "content": [
+            "Ett smart kontrakt är ett program som körs på ett blockkedjenätverk.",
+            "Smarta kontrakt används inom DeFi, NFT och andra applikationer.",
+            "Fel i koden för ett smart kontrakt kan leda till förlust av tillgångar."
+          ]
+        }
+      ]
+    },
+  da: {
+      "eyebrow": "COINPILOT LÆRINGSCENTER",
+      "title": "Kryptoakademiet",
+      "subtitle": "Lær om kryptovaluta, blockchain-teknologi, sikkerhed og markedsanalyse.",
+      "progress": "Dine fremskridt",
+      "completedCount": "Gennemførte lektioner",
+      "all": "Alle lektioner",
+      "basics": "Grundlæggende",
+      "technology": "Teknologi",
+      "security": "Sikkerhed",
+      "analytics": "Analyse",
+      "back": "← Alle lektioner",
+      "library": "Vidensbibliotek",
+      "choose": "Vælg en lektion, og lær i dit eget tempo.",
+      "lessons": "lektioner",
+      "completed": "✓ Gennemført",
+      "repeat": "Gentag lektionen",
+      "start": "Begynd at lære",
+      "markDone": "Markér som gennemført",
+      "done": "✓ Lektionen er gennemført",
+      "disclaimer": "Undervisningsmaterialet er kun til informationsformål og udgør ikke investeringsrådgivning.",
+      "beginner": "Begynder",
+      "intermediate": "Mellemniveau",
+      "advanced": "Avanceret",
+      "minutes": "minutter",
+      "items": [
+        {
+          "title": "Hvad er kryptovaluta?",
+          "description": "Lær om digitale aktiver, og hvordan de fungerer.",
+          "content": [
+            "Kryptovaluta er et digitalt aktiv, der kan overføres mellem brugere via særlige netværk.",
+            "I modsætning til traditionelle penge fungerer mange kryptovalutaer uden en central udsteder.",
+            "Priserne på kryptovalutaer kan ændre sig kraftigt. Sæt dig ind i risikoen, før du træffer økonomiske beslutninger."
+          ]
+        },
+        {
+          "title": "Sådan fungerer Bitcoin",
+          "description": "Lær den første og mest kendte kryptovaluta at kende.",
+          "content": [
+            "Bitcoin er et decentraliseret betalingsnetværk og et digitalt aktiv.",
+            "Transaktioner registreres i en offentlig fortegnelse kaldet en blockchain.",
+            "Nye blokke oprettes ved hjælp af mekanismen Proof of Work."
+          ]
+        },
+        {
+          "title": "Hvad er blockchain?",
+          "description": "Find ud af, hvordan distribueret ledger-teknologi fungerer.",
+          "content": [
+            "En blockchain er en sekvens af sammenkædede datablokke.",
+            "Kopier af fortegnelsen kan opbevares af mange deltagere i netværket.",
+            "Kryptografiske mekanismer hjælper med at kontrollere posternes integritet."
+          ]
+        },
+        {
+          "title": "Kryptovaluta-wallets",
+          "description": "Lær forskellen mellem hot wallets og cold wallets.",
+          "content": [
+            "En kryptowallet håndterer nøgler, der giver adgang til aktiver på blockchainen.",
+            "Hot wallets er forbundet til internettet, mens cold wallets opbevarer nøgler offline.",
+            "Del aldrig din gendannelsesfrase eller dine private nøgler med nogen."
+          ]
+        },
+        {
+          "title": "Sådan læser du diagrammer",
+          "description": "Lær om pris, volumen og markedsbevægelser.",
+          "content": [
+            "Et diagram viser, hvordan prisen på et aktiv ændrer sig i en valgt periode.",
+            "Handelsvolumen hjælper med at måle markedsaktiviteten.",
+            "Tidligere prisbevægelser garanterer ikke fremtidige resultater."
+          ]
+        },
+        {
+          "title": "Sådan genkender du svindel",
+          "description": "Lær om de mest almindelige svindelnumre i kryptobranchen.",
+          "content": [
+            "Vær forsigtig med løfter om garanteret og høj fortjeneste.",
+            "Kontrollér webadresser, og indtast aldrig din gendannelsesfrase på ukendte websteder.",
+            "Stol ikke på fremmede, der presser dig til hurtigt at overføre penge."
+          ]
+        },
+        {
+          "title": "Fundamental analyse",
+          "description": "Lær de vigtigste indikatorer til vurdering af kryptoprojekter.",
+          "content": [
+            "Fundamental analyse omfatter projektets teknologi, team, anvendelser og økonomi.",
+            "Nyttige faktorer er markedsværdi, tokenudbud, netværksaktivitet og konkurrence.",
+            "Ingen enkelt indikator garanterer et projekts succes."
+          ]
+        },
+        {
+          "title": "Smarte kontrakter",
+          "description": "Lær, hvordan programmer fungerer på en blockchain.",
+          "content": [
+            "En smart kontrakt er et program, der kører på et blockchain-netværk.",
+            "Smarte kontrakter bruges i DeFi, NFT'er og andre applikationer.",
+            "Fejl i en smart kontrakts kode kan føre til tab af aktiver."
+          ]
+        }
+      ]
+    },
+  no: {
+      "eyebrow": "COINPILOT LÆRINGSSENTER",
+      "title": "Kryptoakademiet",
+      "subtitle": "Lær om kryptovaluta, blokkjedeteknologi, sikkerhet og markedsanalyse.",
+      "progress": "Din fremgang",
+      "completedCount": "Fullførte leksjoner",
+      "all": "Alle leksjoner",
+      "basics": "Grunnleggende",
+      "technology": "Teknologi",
+      "security": "Sikkerhet",
+      "analytics": "Analyse",
+      "back": "← Alle leksjoner",
+      "library": "Kunnskapsbibliotek",
+      "choose": "Velg en leksjon og lær i ditt eget tempo.",
+      "lessons": "leksjoner",
+      "completed": "✓ Fullført",
+      "repeat": "Gjenta leksjonen",
+      "start": "Start læringen",
+      "markDone": "Merk som fullført",
+      "done": "✓ Leksjonen er fullført",
+      "disclaimer": "Opplæringsmaterialet er kun ment som informasjon og er ikke investeringsrådgivning.",
+      "beginner": "Nybegynner",
+      "intermediate": "Middels nivå",
+      "advanced": "Avansert",
+      "minutes": "minutter",
+      "items": [
+        {
+          "title": "Hva er kryptovaluta?",
+          "description": "Lær om digitale aktiva og hvordan de fungerer.",
+          "content": [
+            "Kryptovaluta er et digitalt aktiv som kan overføres mellom brukere via spesielle nettverk.",
+            "I motsetning til tradisjonelle penger fungerer mange kryptovalutaer uten en sentral utsteder.",
+            "Prisene på kryptovaluta kan endre seg kraftig. Sett deg inn i risikoen før du tar økonomiske beslutninger."
+          ]
+        },
+        {
+          "title": "Slik fungerer Bitcoin",
+          "description": "Bli kjent med den første og mest kjente kryptovalutaen.",
+          "content": [
+            "Bitcoin er et desentralisert betalingsnettverk og et digitalt aktiv.",
+            "Transaksjoner registreres i et offentlig register kalt blokkjeden.",
+            "Nye blokker opprettes ved hjelp av mekanismen Proof of Work."
+          ]
+        },
+        {
+          "title": "Hva er blokkjede?",
+          "description": "Lær hvordan distribuert registerteknologi fungerer.",
+          "content": [
+            "En blokkjede er en sekvens av sammenkoblede datablokker.",
+            "Kopier av registeret kan lagres av mange deltakere i nettverket.",
+            "Kryptografiske mekanismer bidrar til å kontrollere integriteten til oppføringene."
+          ]
+        },
+        {
+          "title": "Kryptolommebøker",
+          "description": "Lær forskjellen mellom hot wallets og cold wallets.",
+          "content": [
+            "En kryptolommebok håndterer nøkler som gir tilgang til aktiva på blokkjeden.",
+            "Hot wallets er koblet til internett, mens cold wallets lagrer nøkler frakoblet.",
+            "Del aldri gjenopprettingsfrasen eller de private nøklene dine med noen."
+          ]
+        },
+        {
+          "title": "Slik leser du diagrammer",
+          "description": "Lær om pris, volum og markedsbevegelser.",
+          "content": [
+            "Et diagram viser hvordan prisen på et aktivum endrer seg i en valgt periode.",
+            "Handelsvolum hjelper med å måle markedsaktiviteten.",
+            "Tidligere prisbevegelser garanterer ikke fremtidige resultater."
+          ]
+        },
+        {
+          "title": "Slik kjenner du igjen svindel",
+          "description": "Lær om de vanligste svindelmetodene i kryptobransjen.",
+          "content": [
+            "Vær forsiktig med løfter om garantert og høy avkastning.",
+            "Kontroller nettadresser, og skriv aldri inn gjenopprettingsfrasen på ukjente nettsteder.",
+            "Ikke stol på fremmede som presser deg til å overføre penger raskt."
+          ]
+        },
+        {
+          "title": "Fundamental analyse",
+          "description": "Lær viktige indikatorer for å vurdere kryptoprosjekter.",
+          "content": [
+            "Fundamental analyse omfatter prosjektets teknologi, team, bruksområder og økonomi.",
+            "Nyttige faktorer er markedsverdi, tokenutstedelse, nettverksaktivitet og konkurranse.",
+            "Ingen enkeltindikator garanterer at et prosjekt lykkes."
+          ]
+        },
+        {
+          "title": "Smarta kontrakter",
+          "description": "Lær hvordan programmer fungerer på en blokkjede.",
+          "content": [
+            "En smart kontrakt er et program som kjører på et blokkjedenettverk.",
+            "Smarte kontrakter brukes i DeFi, NFT-er og andre applikasjoner.",
+            "Feil i koden til en smart kontrakt kan føre til tap av aktiva."
+          ]
+        }
+      ]
+    },
+  fi: {
+      "eyebrow": "COINPILOT OPPIMISKESKUS",
+      "title": "Kryptoakatemia",
+      "subtitle": "Opi kryptovaluutoista, lohkoketjuteknologiasta, tietoturvasta ja markkina-analyysistä.",
+      "progress": "Edistymisesi",
+      "completedCount": "Suoritetut oppitunnit",
+      "all": "Kaikki oppitunnit",
+      "basics": "Perusteet",
+      "technology": "Teknologia",
+      "security": "Tietoturva",
+      "analytics": "Analytiikka",
+      "back": "← Kaikki oppitunnit",
+      "library": "Tietokirjasto",
+      "choose": "Valitse oppitunti ja opiskele omaan tahtiisi.",
+      "lessons": "oppituntia",
+      "completed": "✓ Suoritettu",
+      "repeat": "Kertaa oppitunti",
+      "start": "Aloita opiskelu",
+      "markDone": "Merkitse suoritetuksi",
+      "done": "✓ Oppitunti suoritettu",
+      "disclaimer": "Oppimateriaali on tarkoitettu vain tiedoksi, eikä se ole sijoitusneuvontaa.",
+      "beginner": "Aloittelija",
+      "intermediate": "Keskitaso",
+      "advanced": "Edistynyt",
+      "minutes": "minuuttia",
+      "items": [
+        {
+          "title": "Mitä kryptovaluutta on?",
+          "description": "Tutustu digitaalisiin varoihin ja niiden toimintaperiaatteisiin.",
+          "content": [
+            "Kryptovaluutta on digitaalinen omaisuuserä, jota voidaan siirtää käyttäjien välillä erityisten verkkojen kautta.",
+            "Toisin kuin perinteinen raha, monet kryptovaluutat toimivat ilman keskitettyä liikkeeseenlaskijaa.",
+            "Kryptovaluuttojen hinnat voivat muuttua voimakkaasti. Perehdy riskeihin ennen taloudellisia päätöksiä."
+          ]
+        },
+        {
+          "title": "Näin Bitcoin toimii",
+          "description": "Tutustu ensimmäiseen ja tunnetuimpaan kryptovaluuttaan.",
+          "content": [
+            "Bitcoin on hajautettu maksuverkko ja digitaalinen omaisuuserä.",
+            "Tapahtumat tallennetaan julkiseen rekisteriin, jota kutsutaan lohkoketjuksi.",
+            "Uusia lohkoja luodaan Proof of Work -mekanismin avulla."
+          ]
+        },
+        {
+          "title": "Mikä on lohkoketju?",
+          "description": "Opi, miten hajautettu tilikirjateknologia toimii.",
+          "content": [
+            "Lohkoketju on toisiinsa linkitettyjen tietolohkojen ketju.",
+            "Monet verkoston osallistujat voivat säilyttää kopioita rekisteristä.",
+            "Kryptografiset menetelmät auttavat tarkistamaan tietojen eheyden."
+          ]
+        },
+        {
+          "title": "Kryptovaluuttalompakot",
+          "description": "Tutustu kuumien ja kylmien lompakoiden eroihin.",
+          "content": [
+            "Kryptovaluuttalompakko hallitsee avaimia, joilla pääsee käsiksi lohkoketjun varoihin.",
+            "Kuumat lompakot ovat yhteydessä internetiin, kun taas kylmät lompakot säilyttävät avaimet offline-tilassa.",
+            "Älä koskaan jaa palautuslausettasi tai yksityisiä avaimiasi kenellekään."
+          ]
+        },
+        {
+          "title": "Näin luet kaavioita",
+          "description": "Tutustu hintaan, volyymiin ja markkinoiden liikkeisiin.",
+          "content": [
+            "Kaavio näyttää omaisuuserän hinnan muutokset valitulla ajanjaksolla.",
+            "Kaupankäyntivolyymi auttaa mittaamaan markkinoiden aktiivisuutta.",
+            "Aiemmat hintamuutokset eivät takaa tulevia tuloksia."
+          ]
+        },
+        {
+          "title": "Näin tunnistat huijaukset",
+          "description": "Tutustu kryptomaailman yleisimpiin huijauksiin.",
+          "content": [
+            "Suhtaudu varovasti lupauksiin taatuista ja suurista tuotoista.",
+            "Tarkista verkko-osoitteet äläkä koskaan syötä palautuslausettasi tuntemattomille sivustoille.",
+            "Älä luota tuntemattomiin, jotka painostavat siirtämään varoja kiireellisesti."
+          ]
+        },
+        {
+          "title": "Fundamenttianalyysi",
+          "description": "Tutustu kryptoprojektien arvioinnin tärkeimpiin mittareihin.",
+          "content": [
+            "Fundamenttianalyysi huomioi projektin teknologian, tiimin, käyttötapaukset ja talouden.",
+            "Hyödyllisiä tekijöitä ovat markkina-arvo, tokenien tarjonta, verkon aktiivisuus ja kilpailu.",
+            "Yksikään yksittäinen mittari ei takaa projektin menestystä."
+          ]
+        },
+        {
+          "title": "Älysopimukset",
+          "description": "Opi, miten ohjelmat toimivat lohkoketjussa.",
+          "content": [
+            "Älysopimus on lohkoketjuverkossa toimiva ohjelma.",
+            "Älysopimuksia käytetään DeFi-palveluissa, NFT:issä ja muissa sovelluksissa.",
+            "Älysopimuksen koodivirheet voivat johtaa varojen menetykseen."
+          ]
+        }
+      ]
+    },
+  et: {
+      "eyebrow": "COINPILOTI ÕPPEKESKUS",
+      "title": "Krüptoakadeemia",
+      "subtitle": "Õpi tundma krüptovaluutasid, plokiahela tehnoloogiat, turvalisust ja turuanalüüsi.",
+      "progress": "Sinu edenemine",
+      "completedCount": "Läbitud õppetunnid",
+      "all": "Kõik õppetunnid",
+      "basics": "Põhitõed",
+      "technology": "Tehnoloogia",
+      "security": "Turvalisus",
+      "analytics": "Analüütika",
+      "back": "← Kõik õppetunnid",
+      "library": "Teadmiste kogu",
+      "choose": "Vali õppetund ja õpi omas tempos.",
+      "lessons": "õppetundi",
+      "completed": "✓ Läbitud",
+      "repeat": "Korda õppetundi",
+      "start": "Alusta õppimist",
+      "markDone": "Märgi läbituks",
+      "done": "✓ Õppetund läbitud",
+      "disclaimer": "Õppematerjal on ainult teavitava eesmärgiga ega kujuta endast investeerimisnõu.",
+      "beginner": "Algaja",
+      "intermediate": "Kesktase",
+      "advanced": "Edasijõudnu",
+      "minutes": "minutit",
+      "items": [
+        {
+          "title": "Mis on krüptovaluuta?",
+          "description": "Tutvu digitaalsete varade ja nende toimimisega.",
+          "content": [
+            "Krüptovaluuta on digitaalne vara, mida saab erivõrkude kaudu kasutajate vahel üle kanda.",
+            "Erinevalt tavalisest rahast toimivad paljud krüptovaluutad ilma keskse väljaandjata.",
+            "Krüptovaluutade hinnad võivad tugevalt kõikuda. Enne finantsotsuseid tutvu riskidega."
+          ]
+        },
+        {
+          "title": "Kuidas Bitcoin töötab",
+          "description": "Tutvu esimese ja tuntuima krüptovaluutaga.",
+          "content": [
+            "Bitcoin on detsentraliseeritud maksevõrk ja digitaalne vara.",
+            "Tehingud salvestatakse avalikku registrisse, mida nimetatakse plokiahelaks.",
+            "Uued plokid luuakse Proof of Work mehhanismi abil."
+          ]
+        },
+        {
+          "title": "Mis on plokiahel?",
+          "description": "Uuri, kuidas hajutatud registri tehnoloogia töötab.",
+          "content": [
+            "Plokiahel on omavahel ühendatud andmeplokkide jada.",
+            "Registri koopiaid võivad hoida paljud võrgus osalejad.",
+            "Krüptograafilised meetodid aitavad kontrollida kirjete terviklikkust."
+          ]
+        },
+        {
+          "title": "Krüptorahakotid",
+          "description": "Õpi tundma kuumade ja külmade rahakottide erinevust.",
+          "content": [
+            "Krüptorahakott haldab võtmeid, mis annavad ligipääsu plokiahelas olevatele varadele.",
+            "Kuumad rahakotid on internetiga ühendatud, külmad rahakotid hoiavad võtmeid võrguühenduseta.",
+            "Ära jaga kunagi oma taastamisfraasi ega privaatvõtmeid kellegagi."
+          ]
+        },
+        {
+          "title": "Kuidas graafikuid lugeda",
+          "description": "Tutvu hinna, mahu ja turuliikumistega.",
+          "content": [
+            "Graafik näitab vara hinna muutumist valitud ajavahemikul.",
+            "Kauplemismaht aitab mõõta turu aktiivsust.",
+            "Varasemad hinnaliikumised ei taga tulevasi tulemusi."
+          ]
+        },
+        {
+          "title": "Kuidas pettusi ära tunda",
+          "description": "Tutvu krüptovaldkonna levinumate pettustega.",
+          "content": [
+            "Ole ettevaatlik garanteeritud ja suure kasumi lubadustega.",
+            "Kontrolli veebiaadresse ning ära sisesta taastamisfraasi tundmatutele veebilehtedele.",
+            "Ära usalda võõraid, kes survestavad sind kiiresti raha üle kandma."
+          ]
+        },
+        {
+          "title": "Fundamentaalanalüüs",
+          "description": "Õpi tundma krüptoprojektide hindamise põhinäitajaid.",
+          "content": [
+            "Fundamentaalanalüüs käsitleb projekti tehnoloogiat, meeskonda, kasutusvõimalusi ja majandust.",
+            "Kasulikud tegurid on turukapitalisatsioon, tokenite pakkumine, võrgu aktiivsus ja konkurents.",
+            "Ükski näitaja ei taga projekti edu."
+          ]
+        },
+        {
+          "title": "Nutikad lepingud",
+          "description": "Uuri, kuidas programmid plokiahelas töötavad.",
+          "content": [
+            "Nutikas leping on plokiahela võrgus töötav programm.",
+            "Nutikaid lepinguid kasutatakse DeFis, NFT-des ja muudes rakendustes.",
+            "Nutika lepingu koodivead võivad põhjustada varade kaotuse."
+          ]
+        }
+      ]
+    },
+  lv: {
+      "eyebrow": "COINPILOT IZGLĪTĪBAS CENTRS",
+      "title": "Kriptoakadēmija",
+      "subtitle": "Uzzini par kriptovalūtām, blokķēdes tehnoloģiju, drošību un tirgus analīzi.",
+      "progress": "Tavs progress",
+      "completedCount": "Pabeigtās nodarbības",
+      "all": "Visas nodarbības",
+      "basics": "Pamati",
+      "technology": "Tehnoloģija",
+      "security": "Drošība",
+      "analytics": "Analītika",
+      "back": "← Visas nodarbības",
+      "library": "Zināšanu bibliotēka",
+      "choose": "Izvēlies nodarbību un mācies savā tempā.",
+      "lessons": "nodarbības",
+      "completed": "✓ Pabeigta",
+      "repeat": "Atkārtot nodarbību",
+      "start": "Sākt mācīties",
+      "markDone": "Atzīmēt kā pabeigtu",
+      "done": "✓ Nodarbība pabeigta",
+      "disclaimer": "Mācību materiāli paredzēti tikai informatīviem nolūkiem un nav ieguldījumu konsultācija.",
+      "beginner": "Iesācējs",
+      "intermediate": "Vidējs līmenis",
+      "advanced": "Pieredzējis",
+      "minutes": "minūtes",
+      "items": [
+        {
+          "title": "Kas ir kriptovalūta?",
+          "description": "Iepazīsti digitālos aktīvus un to darbības principus.",
+          "content": [
+            "Kriptovalūta ir digitāls aktīvs, ko var pārsūtīt starp lietotājiem, izmantojot īpašus tīklus.",
+            "Atšķirībā no tradicionālās naudas daudzas kriptovalūtas darbojas bez viena centrāla emitenta.",
+            "Kriptovalūtu cenas var būtiski svārstīties. Pirms finanšu lēmumiem iepazīsti riskus."
+          ]
+        },
+        {
+          "title": "Kā darbojas Bitcoin",
+          "description": "Iepazīsti pirmo un pazīstamāko kriptovalūtu.",
+          "content": [
+            "Bitcoin ir decentralizēts maksājumu tīkls un digitāls aktīvs.",
+            "Darījumi tiek reģistrēti publiskā reģistrā, ko sauc par blokķēdi.",
+            "Jauni bloki tiek izveidoti, izmantojot Proof of Work mehānismu."
+          ]
+        },
+        {
+          "title": "Kas ir blokķēde?",
+          "description": "Uzzini, kā darbojas sadalītās virsgrāmatas tehnoloģija.",
+          "content": [
+            "Blokķēde ir savstarpēji saistītu datu bloku virkne.",
+            "Reģistra kopijas var glabāt daudzi tīkla dalībnieki.",
+            "Kriptogrāfiskie mehānismi palīdz pārbaudīt ierakstu integritāti."
+          ]
+        },
+        {
+          "title": "Kriptovalūtu maki",
+          "description": "Uzzini atšķirību starp karstajiem un aukstajiem makiem.",
+          "content": [
+            "Kriptovalūtu maks pārvalda atslēgas, kas nodrošina piekļuvi blokķēdes aktīviem.",
+            "Karstie maki ir savienoti ar internetu, bet aukstie maki glabā atslēgas bezsaistē.",
+            "Nekad nevienam neizpaud atkopšanas frāzi vai privātās atslēgas."
+          ]
+        },
+        {
+          "title": "Kā lasīt diagrammas",
+          "description": "Iepazīsti cenu, apjomu un tirgus kustības.",
+          "content": [
+            "Diagramma parāda aktīva cenas izmaiņas izvēlētajā periodā.",
+            "Tirdzniecības apjoms palīdz novērtēt tirgus aktivitāti.",
+            "Iepriekšējās cenu izmaiņas negarantē nākotnes rezultātus."
+          ]
+        },
+        {
+          "title": "Kā atpazīt krāpšanu",
+          "description": "Iepazīsti izplatītākos kriptovalūtu nozares krāpšanas veidus.",
+          "content": [
+            "Esi piesardzīgs pret solījumiem par garantētu un lielu peļņu.",
+            "Pārbaudi vietņu adreses un nekad neievadi atkopšanas frāzi nezināmās vietnēs.",
+            "Neuzticies svešiniekiem, kuri steidzina pārskaitīt līdzekļus."
+          ]
+        },
+        {
+          "title": "Fundamentālā analīze",
+          "description": "Iepazīsti galvenos rādītājus kriptovalūtu projektu izvērtēšanai.",
+          "content": [
+            "Fundamentālā analīze ietver projekta tehnoloģiju, komandu, lietojumus un ekonomiku.",
+            "Noderīgi faktori ir tirgus kapitalizācija, tokenu piedāvājums, tīkla aktivitāte un konkurence.",
+            "Neviens atsevišķs rādītājs negarantē projekta panākumus."
+          ]
+        },
+        {
+          "title": "Viedie līgumi",
+          "description": "Uzzini, kā programmas darbojas blokķēdē.",
+          "content": [
+            "Viedais līgums ir programma, kas darbojas blokķēdes tīklā.",
+            "Viedos līgumus izmanto DeFi, NFT un citās lietotnēs.",
+            "Kļūdas viedā līguma kodā var izraisīt aktīvu zaudēšanu."
+          ]
+        }
+      ]
+    },
+  lt: {
+      "eyebrow": "COINPILOT MOKYMOSI CENTRAS",
+      "title": "Kripto akademija",
+      "subtitle": "Sužinok apie kriptovaliutas, blokų grandinės technologiją, saugumą ir rinkos analizę.",
+      "progress": "Tavo pažanga",
+      "completedCount": "Baigtos pamokos",
+      "all": "Visos pamokos",
+      "basics": "Pagrindai",
+      "technology": "Technologija",
+      "security": "Saugumas",
+      "analytics": "Analitika",
+      "back": "← Visos pamokos",
+      "library": "Žinių biblioteka",
+      "choose": "Pasirink pamoką ir mokykis savo tempu.",
+      "lessons": "pamokos",
+      "completed": "✓ Baigta",
+      "repeat": "Kartoti pamoką",
+      "start": "Pradėti mokytis",
+      "markDone": "Pažymėti kaip baigtą",
+      "done": "✓ Pamoka baigta",
+      "disclaimer": "Mokomoji medžiaga skirta tik informuoti ir nėra investavimo rekomendacija.",
+      "beginner": "Pradedantysis",
+      "intermediate": "Vidutinis lygis",
+      "advanced": "Pažengęs",
+      "minutes": "minutės",
+      "items": [
+        {
+          "title": "Kas yra kriptovaliuta?",
+          "description": "Sužinok apie skaitmeninį turtą ir jo veikimo principus.",
+          "content": [
+            "Kriptovaliuta yra skaitmeninis turtas, kurį galima perduoti naudotojams per specialius tinklus.",
+            "Skirtingai nuo tradicinių pinigų, daugelis kriptovaliutų veikia be vieno centrinio leidėjo.",
+            "Kriptovaliutų kainos gali smarkiai svyruoti. Prieš priimdamas finansinius sprendimus susipažink su rizika."
+          ]
+        },
+        {
+          "title": "Kaip veikia Bitcoin",
+          "description": "Susipažink su pirmąja ir žinomiausia kriptovaliuta.",
+          "content": [
+            "Bitcoin yra decentralizuotas mokėjimų tinklas ir skaitmeninis turtas.",
+            "Sandoriai įrašomi į viešą registrą, vadinamą blokų grandine.",
+            "Nauji blokai kuriami naudojant Proof of Work mechanizmą."
+          ]
+        },
+        {
+          "title": "Kas yra blokų grandinė?",
+          "description": "Sužinok, kaip veikia paskirstyto registro technologija.",
+          "content": [
+            "Blokų grandinė yra susietų duomenų blokų seka.",
+            "Registro kopijas gali saugoti daugelis tinklo dalyvių.",
+            "Kriptografiniai mechanizmai padeda tikrinti įrašų vientisumą."
+          ]
+        },
+        {
+          "title": "Kriptovaliutų piniginės",
+          "description": "Sužinok apie karštųjų ir šaltųjų piniginių skirtumus.",
+          "content": [
+            "Kriptovaliutų piniginė valdo raktus, suteikiančius prieigą prie blokų grandinės turto.",
+            "Karštosios piniginės prijungtos prie interneto, o šaltosios raktus saugo neprisijungus.",
+            "Niekam neatskleisk atkūrimo frazės ar privačiųjų raktų."
+          ]
+        },
+        {
+          "title": "Kaip skaityti diagramas",
+          "description": "Sužinok apie kainą, apimtį ir rinkos pokyčius.",
+          "content": [
+            "Diagrama rodo turto kainos pokyčius pasirinktu laikotarpiu.",
+            "Prekybos apimtis padeda įvertinti rinkos aktyvumą.",
+            "Ankstesni kainų pokyčiai negarantuoja būsimų rezultatų."
+          ]
+        },
+        {
+          "title": "Kaip atpažinti sukčiavimą",
+          "description": "Sužinok apie dažniausias sukčiavimo schemas kriptovaliutų srityje.",
+          "content": [
+            "Būk atsargus dėl garantuoto ir didelio pelno pažadų.",
+            "Tikrindamas svetainių adresus niekada nevesk atkūrimo frazės nežinomose svetainėse.",
+            "Nepasitikėk nepažįstamaisiais, kurie spaudžia skubiai pervesti lėšas."
+          ]
+        },
+        {
+          "title": "Fundamentinė analizė",
+          "description": "Sužinok pagrindinius kriptovaliutų projektų vertinimo rodiklius.",
+          "content": [
+            "Fundamentinė analizė apima projekto technologiją, komandą, panaudojimo atvejus ir ekonomiką.",
+            "Naudingi veiksniai yra rinkos kapitalizacija, žetonų pasiūla, tinklo aktyvumas ir konkurencija.",
+            "Nė vienas atskiras rodiklis negarantuoja projekto sėkmės."
+          ]
+        },
+        {
+          "title": "Išmaniosios sutartys",
+          "description": "Sužinok, kaip programos veikia blokų grandinėje.",
+          "content": [
+            "Išmanioji sutartis yra blokų grandinės tinkle veikianti programa.",
+            "Išmaniosios sutartys naudojamos DeFi, NFT ir kitose programose.",
+            "Išmaniosios sutarties kodo klaidos gali lemti turto praradimą."
+          ]
+        }
+      ]
+    },
   ru: {
     eyebrow: 'COINPILOT LEARNING CENTER',
     title: 'Криптоакадемия',
