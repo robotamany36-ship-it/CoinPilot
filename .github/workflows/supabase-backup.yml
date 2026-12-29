@@ -63,7 +63,7 @@ jobs:
           set -euo pipefail
           supabase --version
 
-      - name: Export database roles, schema, and data
+      - name: Export database schema and data
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         shell: bash
@@ -74,10 +74,11 @@ jobs:
             exit 1
           fi
           mkdir -p backup
-          supabase db dump --remote="$SUPABASE_DB_URL" --role-only -f backup/roles.sql
+          # Supabase-managed Postgres roles are not portable application data.
+          # Skip pg_dumpall --role-only: it uses a separate cluster-wide connection
+          # and was the failing step with the Supabase pooler. Dump app schema/data.
           supabase db dump --remote="$SUPABASE_DB_URL" -f backup/schema.sql
           supabase db dump --remote="$SUPABASE_DB_URL" --use-copy --data-only -f backup/data.sql
-          test -s backup/roles.sql
           test -s backup/schema.sql
           test -s backup/data.sql
 
@@ -89,7 +90,7 @@ jobs:
           set -euo pipefail
           archive="coinpilot-db-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
           encrypted="${archive}.gpg"
-          tar -czf "$archive" -C backup roles.sql schema.sql data.sql
+          tar -czf "$archive" -C backup schema.sql data.sql
           umask 077
           printf '%s' "$BACKUP_ENCRYPTION_PASSPHRASE" > .backup-passphrase
           gpg --batch --yes --pinentry-mode loopback \
