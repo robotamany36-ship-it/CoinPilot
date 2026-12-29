@@ -1,0 +1,40 @@
+.global-watchlist-section .watchlist-section-heading > div { min-width: 0; }
+.global-watchlist-section .watchlist-section-heading p {
+  margin: 7px 0 0;
+  color: #91a096;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.global-watchlist-add-title { margin: 24px 0 0; color: #e4ebe6; font-size: 15px; }
+.global-watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.global-watchlist-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #263a2e;
+  border-radius: 12px;
+  background: rgba(8, 15, 10, .55);
+}
+.global-watchlist-card-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.global-watchlist-card-main strong { color: #fff; font-size: 14px; }
+.global-watchlist-card-main span { color: #4ade80; font-size: 12px; }
+.global-watchlist-card-main small { color: #91a096; font-size: 11px; }
+.global-watchlist-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.global-watchlist-actions button {
+  min-height: 34px; padding: 7px 10px; border: 1px solid rgba(56,212,119,.25);
+  border-radius: 8px; background: #163321; color: #4ade80; font: 650 11px inherit; cursor: pointer;
+}
+.global-watchlist-actions button:hover { border-color: #38d477; background: #245033; }
+.global-watchlist-actions .watchlist-remove { border-color: rgba(239,119,119,.22); background: rgba(239,119,119,.07); color: #ff8585; }
+@media (max-width: 850px) { .global-watchlist-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .global-watchlist-card { align-items: flex-start; flex-direction: column; }
+  .global-watchlist-actions { width: 100%; justify-content: flex-start; }
+}
