@@ -63,7 +63,7 @@ function loadTradingViewWebComponent() {
 
       const script = document.createElement('script')
       script.type = 'module'
-      script.src = 'https://www.tradingview-widget.com/w/en/tv-advanced-chart.js'
+      script.src = 'https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js'
       script.dataset.tvAdvancedChart = 'true'
       script.addEventListener('load', resolve, { once: true })
       script.addEventListener('error', reject, { once: true })
