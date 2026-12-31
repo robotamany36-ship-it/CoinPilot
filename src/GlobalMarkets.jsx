@@ -12,7 +12,7 @@ const MARKETS = [
   { id: 'gas', name: 'Natural Gas', symbol: 'NYMEX:NG1!', category: 'energy', unit: 'USD / MMBtu' },
   { id: 'sp500', name: 'S&P 500', symbol: 'SP:SPX', category: 'indices', unit: 'points' },
   { id: 'nasdaq', name: 'Nasdaq 100', symbol: 'NASDAQ:NDX', category: 'indices', unit: 'points' },
-  { id: 'dow', name: 'Dow Jones', symbol: 'DJ:DJI', category: 'indices', unit: 'points' },
+  { id: 'dow', name: 'Dow Jones', symbol: 'TVC:DJI', category: 'indices', unit: 'points' },
   { id: 'dax', name: 'DAX 40', symbol: 'XETR:DAX', category: 'indices', unit: 'points' },
   { id: 'ftse', name: 'FTSE 100', symbol: 'TVC:UKX', category: 'indices', unit: 'points' },
   { id: 'nikkei', name: 'Nikkei 225', symbol: 'TVC:NI225', category: 'indices', unit: 'points' },
