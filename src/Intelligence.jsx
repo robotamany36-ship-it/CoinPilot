@@ -2748,6 +2748,8 @@ export default function Intelligence({
                 title={t.volumeLeaders}
                 items={volumeLeaders}
                 type="volume"
+                t={t}
+                money={money}
               />
             </>
           )}
