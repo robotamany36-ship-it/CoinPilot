@@ -12,7 +12,7 @@ const MARKETS = [
   { id: 'gas', name: 'Natural Gas', symbol: 'NYMEX:NG1!', category: 'energy', unit: 'USD / MMBtu' },
   { id: 'sp500', name: 'S&P 500', symbol: 'SP:SPX', category: 'indices', unit: 'points' },
   { id: 'nasdaq', name: 'Nasdaq 100', symbol: 'NASDAQ:NDX', category: 'indices', unit: 'points' },
-  { id: 'dow', name: 'Dow Jones', symbol: 'DJ:DJI', category: 'indices', unit: 'points' },
+  { id: 'dow', name: 'Dow Jones', symbol: 'TVC:DJI', category: 'indices', unit: 'points' },
   { id: 'dax', name: 'DAX 40', symbol: 'XETR:DAX', category: 'indices', unit: 'points' },
   { id: 'ftse', name: 'FTSE 100', symbol: 'TVC:UKX', category: 'indices', unit: 'points' },
   { id: 'nikkei', name: 'Nikkei 225', symbol: 'TVC:NI225', category: 'indices', unit: 'points' },
@@ -44,45 +44,81 @@ const COPY = {
 
 const CATEGORY_KEYS = ['all', 'metals', 'energy', 'indices', 'forex', 'agriculture']
 
+let tradingViewWebComponentPromise
+
+function loadTradingViewWebComponent() {
+  if (!tradingViewWebComponentPromise) {
+    tradingViewWebComponentPromise = new Promise((resolve, reject) => {
+      if (customElements.get('tv-advanced-chart')) {
+        resolve()
+        return
+      }
+
+      const existingScript = document.querySelector('script[data-tv-advanced-chart]')
+      if (existingScript) {
+        existingScript.addEventListener('load', resolve, { once: true })
+        existingScript.addEventListener('error', reject, { once: true })
+        return
+      }
+
+      const script = document.createElement('script')
+      script.type = 'module'
+      script.src = 'https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js'
+      script.dataset.tvAdvancedChart = 'true'
+      script.addEventListener('load', resolve, { once: true })
+      script.addEventListener('error', reject, { once: true })
+      document.head.appendChild(script)
+    })
+  }
+
+  return tradingViewWebComponentPromise
+}
+
 function TradingViewWidget({ symbol, language, category }) {
   const containerRef = useRef(null)
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
-    container.innerHTML = ''
-    container.classList.add('tradingview-widget-container')
-    const wrapper = document.createElement('div')
-    wrapper.className = 'tradingview-widget-container__widget'
-    wrapper.style.height = '100%'
-    wrapper.style.width = '100%'
-    container.appendChild(wrapper)
-    const script = document.createElement('script')
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
-    script.async = true
-    script.type = 'text/javascript'
-    script.text = JSON.stringify({
-      autosize: true,
-      symbol,
-      interval: 'D',
-      timezone: 'Etc/UTC',
-      theme: 'dark',
-      style: '1',
-      locale: language === 'ru' || language === 'uk' ? 'ru' : language,
-      backgroundColor: 'rgba(6, 9, 7, 1)',
-      gridColor: 'rgba(132, 149, 138, 0.08)',
-      hide_top_toolbar: false,
-      hide_legend: false,
-      allow_symbol_change: true,
-      save_image: false,
-      calendar: false,
-      support_host: 'https://www.tradingview.com'
-    })
-    container.appendChild(script)
-    return () => { container.innerHTML = '' }
+
+    let cancelled = false
+    container.replaceChildren()
+
+    const loading = document.createElement('div')
+    loading.className = 'gm-chart-loading'
+    loading.textContent = 'Loading TradingView chart…'
+    container.appendChild(loading)
+
+    loadTradingViewWebComponent()
+      .then(() => {
+        if (cancelled) return
+
+        const chart = document.createElement('tv-advanced-chart')
+        chart.setAttribute('symbol', symbol)
+        chart.setAttribute('interval', '1D')
+        chart.setAttribute('timezone', 'Etc/UTC')
+        chart.setAttribute('theme', 'dark')
+        chart.setAttribute('locale', language === 'ru' || language === 'uk' ? 'ru' : language)
+        chart.setAttribute('allow-symbol-change', 'true')
+        chart.style.width = '100%'
+        chart.style.height = '100%'
+        container.replaceChildren(chart)
+      })
+      .catch(() => {
+        if (cancelled) return
+        const error = document.createElement('div')
+        error.className = 'gm-chart-loading'
+        error.textContent = 'TradingView chart could not be loaded. Please try again.'
+        container.replaceChildren(error)
+      })
+
+    return () => {
+      cancelled = true
+      container.replaceChildren()
+    }
   }, [symbol, language])
 
-  return <div className="gm-chart-frame tradingview-widget-container" ref={containerRef} aria-label={category} />
+  return <div className="gm-chart-frame gm-chart-web-component" ref={containerRef} aria-label={category} />
 }
 
 export default function GlobalMarkets({ language = 'en' }) {
