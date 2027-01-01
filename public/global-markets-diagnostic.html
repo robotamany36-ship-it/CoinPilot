@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>CoinPilot Global Markets — TradingView Isolation Test</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, Arial, sans-serif; background: #060907; color: #e8f2ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; }
+    header { max-width: 1440px; margin: 0 auto 24px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { color: #aab8af; line-height: 1.5; margin: 0 0 8px; }
+    .grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+    .card { min-width: 0; border: 1px solid #20352a; border-radius: 12px; overflow: hidden; background: #0a110d; }
+    .card h2 { font-size: 15px; font-weight: 600; margin: 0; padding: 13px 16px; }
+    .symbol { color: #8ca397; font: 12px ui-monospace, monospace; margin-left: 8px; }
+    .tradingview-widget-container { width: 100%; height: 430px; }
+    .tradingview-widget-container__widget { width: 100%; height: 100%; }
+    .note { max-width: 1440px; margin: 20px auto 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CoinPilot — TradingView isolation test</h1>
+    <p>Standalone official Advanced Chart embeds. This page bypasses React and the GlobalMarkets component.</p>
+    <p>Compare the five agriculture symbols with Natural Gas, which was reported working in CoinPilot.</p>
+  </header>
+  <main class="grid">
+    <section class="card"><h2>Wheat <span class="symbol">CBOT:ZW1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"CBOT:ZW1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+    <section class="card"><h2>Corn <span class="symbol">CBOT:ZC1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"CBOT:ZC1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+    <section class="card"><h2>Coffee <span class="symbol">ICEUS:KC1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"ICEUS:KC1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+    <section class="card"><h2>Cocoa <span class="symbol">ICEUS:CC1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"ICEUS:CC1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+    <section class="card"><h2>Sugar <span class="symbol">ICEUS:SB1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"ICEUS:SB1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+    <section class="card"><h2>Natural Gas — control <span class="symbol">NYMEX:NG1!</span></h2><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"NYMEX:NG1!","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","backgroundColor":"rgba(6, 9, 7, 1)","gridColor":"rgba(132, 149, 138, 0.08)","allow_symbol_change":false,"save_image":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></section>
+  </main>
+  <p class="note">Diagnostic only. No production application code or market configuration is changed.</p>
+</body>
+</html>
