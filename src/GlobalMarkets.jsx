@@ -20,11 +20,11 @@ const MARKETS = [
   { id: 'gbpusd', name: 'GBP / USD', symbol: 'FX:GBPUSD', category: 'forex', unit: 'exchange rate' },
   { id: 'usdjpy', name: 'USD / JPY', symbol: 'FX:USDJPY', category: 'forex', unit: 'exchange rate' },
   { id: 'usdchf', name: 'USD / CHF', symbol: 'FX:USDCHF', category: 'forex', unit: 'exchange rate' },
-  { id: 'wheat', name: 'Wheat', symbol: 'CBOT:ZW1!', category: 'agriculture', unit: 'US cents / bushel' },
-  { id: 'corn', name: 'Corn', symbol: 'CBOT:ZC1!', category: 'agriculture', unit: 'US cents / bushel' },
-  { id: 'coffee', name: 'Coffee', symbol: 'ICEUS:KC1!', category: 'agriculture', unit: 'US cents / lb' },
-  { id: 'cocoa', name: 'Cocoa', symbol: 'ICEUS:CC1!', category: 'agriculture', unit: 'USD / tonne' },
-  { id: 'sugar', name: 'Sugar', symbol: 'ICEUS:SB1!', category: 'agriculture', unit: 'US cents / lb' }
+  { id: 'wheat', name: 'Wheat', symbol: 'OANDA:WHEATUSD', category: 'agriculture', unit: 'CFD quote' },
+  { id: 'corn', name: 'Corn', symbol: 'OANDA:CORNUSD', category: 'agriculture', unit: 'CFD quote' },
+  { id: 'coffee', name: 'Coffee', symbol: 'CAPITALCOM:COFFEE', category: 'agriculture', unit: 'CFD quote' },
+  { id: 'cocoa', name: 'Cocoa', symbol: 'CAPITALCOM:COCOA', category: 'agriculture', unit: 'CFD quote' },
+  { id: 'sugar', name: 'Sugar', symbol: 'OANDA:SUGARUSD', category: 'agriculture', unit: 'CFD quote' }
 ]
 
 const COPY = {
