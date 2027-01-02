@@ -2,32 +2,32 @@ import { useMemo } from 'react'
 import './NewsIntelligence.css'
 
 const copy = {
-  en: ['News intelligence', 'Coverage signals from the latest articles', 'Most mentioned', 'Positive tone', 'Negative tone', 'Mixed / neutral', 'Articles analyzed', 'mentions', 'Keyword-based editorial signals only. They are not verified market impact, predictions, or investment advice.'],
-  de: ['News-Analyse', 'Signale aus den neuesten Artikeln', 'Am häufigsten erwähnt', 'Positiver Ton', 'Negativer Ton', 'Gemischt / neutral', 'Analysierte Artikel', 'Erwähnungen', 'Nur schlüsselwortbasierte redaktionelle Signale. Keine bestätigte Marktbewegung, Prognose oder Anlageberatung.'],
-  ru: ['Аналитика новостей', 'Сигналы по последним публикациям', 'Чаще всего упоминаются', 'Позитивный тон', 'Негативный тон', 'Смешанный / нейтральный', 'Проанализировано статей', 'упоминаний', 'Это анализ ключевых слов в публикациях, а не подтверждённое влияние на рынок, прогноз или инвестиционная рекомендация.'],
-  uk: ['Аналітика новин', 'Сигнали з останніх публікацій', 'Найчастіше згадуються', 'Позитивний тон', 'Негативний тон', 'Змішаний / нейтральний', 'Проаналізовано статей', 'згадок', 'Це аналіз ключових слів у публікаціях, а не підтверджений вплив на ринок, прогноз чи інвестиційна рекомендація.'],
-  es: ['Análisis de noticias', 'Señales de los artículos recientes', 'Más mencionados', 'Tono positivo', 'Tono negativo', 'Mixto / neutral', 'Artículos analizados', 'menciones', 'Señales editoriales basadas en palabras clave; no son impacto de mercado verificado, predicciones ni asesoramiento financiero.'],
-  fr: ['Analyse des actualités', 'Signaux issus des derniers articles', 'Les plus mentionnés', 'Ton positif', 'Ton négatif', 'Mixte / neutre', 'Articles analysés', 'mentions', 'Signaux éditoriaux fondés sur des mots-clés, pas un impact de marché vérifié, des prévisions ou un conseil financier.'],
-  pt: ['Análise de notícias', 'Sinais dos artigos recentes', 'Mais mencionados', 'Tom positivo', 'Tom negativo', 'Misto / neutro', 'Artigos analisados', 'menções', 'Sinais editoriais baseados em palavras-chave; não representam impacto de mercado verificado, previsões ou aconselhamento financeiro.'],
-  tr: ['Haber analizi', 'Son makalelerden sinyaller', 'En çok bahsedilenler', 'Olumlu ton', 'Olumsuz ton', 'Karışık / nötr', 'Analiz edilen makale', 'bahsedilme', 'Yalnızca anahtar kelime tabanlı editoryal sinyaller; doğrulanmış piyasa etkisi, tahmin veya yatırım tavsiyesi değildir.'],
-  pl: ['Analiza wiadomości', 'Sygnały z najnowszych artykułów', 'Najczęściej wspominane', 'Ton pozytywny', 'Ton negatywny', 'Mieszany / neutralny', 'Przeanalizowane artykuły', 'wzmianek', 'Sygnały redakcyjne oparte na słowach kluczowych, niepotwierdzony wpływ na rynek, prognozy ani porady inwestycyjne.'],
-  cs: ['Analýza zpráv', 'Signály z nejnovějších článků', 'Nejčastěji zmiňované', 'Pozitivní tón', 'Negativní tón', 'Smíšený / neutrální', 'Analyzované články', 'zmínek', 'Redakční signály založené na klíčových slovech; nejde o ověřený dopad na trh, prognózy ani investiční doporučení.'],
-  ro: ['Analiza știrilor', 'Semnale din articolele recente', 'Cele mai menționate', 'Ton pozitiv', 'Ton negativ', 'Mixt / neutru', 'Articole analizate', 'mențiuni', 'Semnale editoriale bazate pe cuvinte-cheie; nu reprezintă impact verificat asupra pieței, predicții sau recomandări de investiții.'],
-  it: ['Analisi delle notizie', 'Segnali dagli articoli recenti', 'Più menzionati', 'Tono positivo', 'Tono negativo', 'Misto / neutro', 'Articoli analizzati', 'menzioni', 'Segnali editoriali basati su parole chiave; non sono impatto di mercato verificato, previsioni o consigli finanziari.'],
-  nl: ['Nieuwsanalyses', 'Signalen uit recente artikelen', 'Meest genoemd', 'Positieve toon', 'Negatieve toon', 'Gemengd / neutraal', 'Geanalyseerde artikelen', 'vermeldingen', 'Redactionele signalen op basis van trefwoorden; geen bevestigde marktimpact, voorspellingen of beleggingsadvies.'],
-  el: ['Ανάλυση ειδήσεων', 'Σήματα από πρόσφατα άρθρα', 'Περισσότερες αναφορές', 'Θετικός τόνος', 'Αρνητικός τόνος', 'Μικτός / ουδέτερος', 'Άρθρα που αναλύθηκαν', 'αναφορές', 'Συντακτικά σήματα βάσει λέξεων-κλειδιών· δεν αποτελούν επιβεβαιωμένη επίδραση στην αγορά, προβλέψεις ή επενδυτικές συμβουλές.'],
+  en: ['News intelligence', 'Coverage signals from the latest articles', 'Most covered assets', 'Positive articles', 'Negative articles', 'Mixed articles', 'Articles analyzed', 'articles', 'Keyword-based editorial signals only. They are not verified market impact, predictions, or investment advice.'],
+  de: ['News-Analyse', 'Signale aus den neuesten Artikeln', 'Am häufigsten behandelte Assets', 'Positive Artikel', 'Negative Artikel', 'Gemischte Artikel', 'Analysierte Artikel', 'Artikel', 'Nur schlüsselwortbasierte redaktionelle Signale. Keine bestätigte Marktbewegung, Prognose oder Anlageberatung.'],
+  ru: ['Аналитика новостей', 'Сигналы по последним публикациям', 'Чаще всего освещаемые активы', 'Позитивные статьи', 'Негативные статьи', 'Смешанные статьи', 'Проанализировано статей', 'статей', 'Это анализ ключевых слов в публикациях, а не подтверждённое влияние на рынок, прогноз или инвестиционная рекомендация.'],
+  uk: ['Аналітика новин', 'Сигнали з останніх публікацій', 'Найчастіше висвітлювані активи', 'Позитивні статті', 'Негативні статті', 'Змішані статті', 'Проаналізовано статей', 'статей', 'Це аналіз ключових слів у публікаціях, а не підтверджений вплив на ринок, прогноз чи інвестиційна рекомендація.'],
+  es: ['Análisis de noticias', 'Señales de los artículos recientes', 'Activos más cubiertos', 'Artículos positivos', 'Artículos negativos', 'Artículos mixtos', 'Artículos analizados', 'artículos', 'Señales editoriales basadas en palabras clave; no son impacto de mercado verificado, predicciones ni asesoramiento financiero.'],
+  fr: ['Analyse des actualités', 'Signaux issus des derniers articles', 'Actifs les plus couverts', 'Articles positifs', 'Articles négatifs', 'Articles mixtes', 'Articles analysés', 'articles', 'Signaux éditoriaux fondés sur des mots-clés, pas un impact de marché vérifié, des prévisions ou un conseil financier.'],
+  pt: ['Análise de notícias', 'Sinais dos artigos recentes', 'Ativos mais abordados', 'Artigos positivos', 'Artigos negativos', 'Artigos mistos', 'Artigos analisados', 'artigos', 'Sinais editoriais baseados em palavras-chave; não representam impacto de mercado verificado, previsões ou aconselhamento financeiro.'],
+  tr: ['Haber analizi', 'Son makalelerden sinyaller', 'En çok ele alınan varlıklar', 'Olumlu makaleler', 'Olumsuz makaleler', 'Karma makaleler', 'Analiz edilen makaleler', 'makale', 'Yalnızca anahtar kelime tabanlı editoryal sinyaller; doğrulanmış piyasa etkisi, tahmin veya yatırım tavsiyesi değildir.'],
+  pl: ['Analiza wiadomości', 'Sygnały z najnowszych artykułów', 'Najczęściej omawiane aktywa', 'Artykuły pozytywne', 'Artykuły negatywne', 'Artykuły mieszane', 'Przeanalizowane artykuły', 'artykułów', 'Sygnały redakcyjne oparte na słowach kluczowych, niepotwierdzony wpływ na rynek, prognozy ani porady inwestycyjne.'],
+  cs: ['Analýza zpráv', 'Signály z nejnovějších článků', 'Nejčastěji pokrývaná aktiva', 'Pozitivní články', 'Negativní články', 'Smíšené články', 'Analyzované články', 'článků', 'Redakční signály založené na klíčových slovech; nejde o ověřený dopad na trh, prognózy ani investiční doporučení.'],
+  ro: ['Analiza știrilor', 'Semnale din articolele recente', 'Active cel mai des abordate', 'Articole pozitive', 'Articole negative', 'Articole mixte', 'Articole analizate', 'articole', 'Semnale editoriale bazate pe cuvinte-cheie; nu reprezintă impact verificat asupra pieței, predicții sau recomandări de investiții.'],
+  it: ['Analisi delle notizie', 'Segnali dagli articoli recenti', 'Asset più trattati', 'Articoli positivi', 'Articoli negativi', 'Articoli misti', 'Articoli analizzati', 'articoli', 'Segnali editoriali basati su parole chiave; non sono impatto di mercato verificato, previsioni o consigli finanziari.'],
+  nl: ['Nieuwsanalyses', 'Signalen uit recente artikelen', 'Meest behandelde activa', 'Positieve artikelen', 'Negatieve artikelen', 'Gemengde artikelen', 'Geanalyseerde artikelen', 'artikelen', 'Redactionele signalen op basis van trefwoorden; geen bevestigde marktimpact, voorspellingen of beleggingsadvies.'],
+  el: ['Ανάλυση ειδήσεων', 'Σήματα από πρόσφατα άρθρα', 'Περισσότερο καλυπτόμενα περιουσιακά στοιχεία', 'Θετικά άρθρα', 'Αρνητικά άρθρα', 'Μικτά άρθρα', 'Άρθρα που αναλύθηκαν', 'άρθρα', 'Συντακτικά σήματα βάσει λέξεων-κλειδιών· δεν αποτελούν επιβεβαιωμένη επίδραση στην αγορά, προβλέψεις ή επενδυτικές συμβουλές.'],
   sk: ['Analýza správ', 'Signály z najnovších článkov', 'Najčastejšie zmieňované', 'Pozitívny tón', 'Negatívny tón', 'Zmiešaný / neutrálny', 'Analyzované články', 'zmienok', 'Redakčné signály založené na kľúčových slovách; nejde o overený vplyv na trh, prognózy ani investičné odporúčania.'],
-  hu: ['Hírelemzés', 'Jelzések a legfrissebb cikkekből', 'Leggyakrabban említve', 'Pozitív hangvétel', 'Negatív hangvétel', 'Vegyes / semleges', 'Elemzett cikkek', 'említés', 'Kulcsszóalapú szerkesztőségi jelzések; nem igazolt piaci hatás, előrejelzés vagy befektetési tanács.'],
-  hr: ['Analiza vijesti', 'Signali iz najnovijih članaka', 'Najčešće spominjani', 'Pozitivan ton', 'Negativan ton', 'Mješovito / neutralno', 'Analizirani članci', 'spominjanja', 'Urednički signali temeljeni na ključnim riječima; nisu potvrđen utjecaj na tržište, predviđanja ni investicijski savjeti.'],
-  sl: ['Analiza novic', 'Signali iz najnovejših člankov', 'Največ omemb', 'Pozitiven ton', 'Negativen ton', 'Mešano / nevtralno', 'Analizirani članki', 'omemb', 'Uredniški signali na podlagi ključnih besed; niso potrjen vpliv na trg, napovedi ali naložbeni nasveti.'],
-  bg: ['Анализ на новините', 'Сигнали от последните статии', 'Най-често споменавани', 'Положителен тон', 'Отрицателен тон', 'Смесен / неутрален', 'Анализирани статии', 'споменавания', 'Редакционни сигнали по ключови думи; не са потвърдено пазарно влияние, прогнози или инвестиционен съвет.'],
-  sv: ['Nyhetsanalys', 'Signaler från de senaste artiklarna', 'Mest omnämnda', 'Positiv ton', 'Negativ ton', 'Blandad / neutral', 'Analyserade artiklar', 'omnämnanden', 'Redaktionella signaler baserade på nyckelord; inte verifierad marknadspåverkan, prognoser eller investeringsråd.'],
-  da: ['Nyhedsanalyse', 'Signaler fra de seneste artikler', 'Oftest nævnt', 'Positiv tone', 'Negativ tone', 'Blandet / neutral', 'Analyserede artikler', 'omtaler', 'Redaktionelle signaler baseret på nøgleord; ikke verificeret markedspåvirkning, prognoser eller investeringsrådgivning.'],
-  no: ['Nyhetsanalyse', 'Signaler fra de nyeste artiklene', 'Mest omtalt', 'Positiv tone', 'Negativ tone', 'Blandet / nøytral', 'Analyserte artikler', 'omtaler', 'Redaksjonelle signaler basert på nøkkelord; ikke bekreftet markedspåvirkning, prognoser eller investeringsråd.'],
-  fi: ['Uutisanalyysi', 'Signaalit uusimmista artikkeleista', 'Useimmin mainitut', 'Myönteinen sävy', 'Kielteinen sävy', 'Sekalainen / neutraali', 'Analysoidut artikkelit', 'mainintaa', 'Avainsanoihin perustuvia toimituksellisia signaaleja; eivät vahvistettua markkinavaikutusta, ennusteita tai sijoitusneuvontaa.'],
-  et: ['Uudiste analüüs', 'Signaalid viimastest artiklitest', 'Enim mainitud', 'Positiivne toon', 'Negatiivne toon', 'Segatud / neutraalne', 'Analüüsitud artiklid', 'mainimist', 'Märksõnapõhised toimetuslikud signaalid; mitte kinnitatud turumõju, prognoosid ega investeerimisnõuanded.'],
-  lv: ['Ziņu analīze', 'Signāli no jaunākajiem rakstiem', 'Visbiežāk pieminētie', 'Pozitīvs tonis', 'Negatīvs tonis', 'Jaukts / neitrāls', 'Analizētie raksti', 'pieminējumi', 'Atslēgvārdos balstīti redakcionāli signāli; nevis apstiprināta tirgus ietekme, prognozes vai ieguldījumu ieteikumi.'],
-  lt: ['Naujienų analizė', 'Signalai iš naujausių straipsnių', 'Dažniausiai minimi', 'Teigiamas tonas', 'Neigiamas tonas', 'Mišrus / neutralus', 'Išanalizuoti straipsniai', 'paminėjimai', 'Raktažodžiais pagrįsti redakciniai signalai; tai nėra patvirtintas poveikis rinkai, prognozės ar investavimo rekomendacijos.']
+  hu: ['Hírelemzés', 'Jelzések a legfrissebb cikkekből', 'Leggyakrabban tárgyalt eszközök', 'Pozitív cikkek', 'Negatív cikkek', 'Vegyes cikkek', 'Elemzett cikkek', 'cikk', 'Kulcsszóalapú szerkesztőségi jelzések; nem igazolt piaci hatás, előrejelzés vagy befektetési tanács.'],
+  hr: ['Analiza vijesti', 'Signali iz najnovijih članaka', 'Najčešće obrađivana imovina', 'Pozitivni članci', 'Negativni članci', 'Mješoviti članci', 'Analizirani članci', 'članaka', 'Urednički signali temeljeni na ključnim riječima; nisu potvrđen utjecaj na tržište, predviđanja ni investicijski savjeti.'],
+  sl: ['Analiza novic', 'Signali iz najnovejših člankov', 'Največkrat obravnavana sredstva', 'Pozitivni članki', 'Negativni članki', 'Mešani članki', 'Analizirani članki', 'člankov', 'Uredniški signali na podlagi ključnih besed; niso potrjen vpliv na trg, napovedi ali naložbeni nasveti.'],
+  bg: ['Анализ на новините', 'Сигнали от последните статии', 'Най-често отразявани активи', 'Положителни статии', 'Отрицателни статии', 'Смесени статии', 'Анализирани статии', 'статии', 'Редакционни сигнали по ключови думи; не са потвърдено пазарно влияние, прогнози или инвестиционен съвет.'],
+  sv: ['Nyhetsanalys', 'Signaler från de senaste artiklarna', 'Mest bevakade tillgångar', 'Positiva artiklar', 'Negativa artiklar', 'Blandade artiklar', 'Analyserade artiklar', 'artiklar', 'Redaktionella signaler baserade på nyckelord; inte verifierad marknadspåverkan, prognoser eller investeringsråd.'],
+  da: ['Nyhedsanalyse', 'Signaler fra de seneste artikler', 'Mest omtalte aktiver', 'Positive artikler', 'Negative artikler', 'Blandede artikler', 'Analyserede artikler', 'artikler', 'Redaktionelle signaler baseret på nøgleord; ikke verificeret markedspåvirkning, prognoser eller investeringsrådgivning.'],
+  no: ['Nyhetsanalyse', 'Signaler fra de nyeste artiklene', 'Mest omtalte aktiva', 'Positive artikler', 'Negative artikler', 'Blandede artikler', 'Analyserte artikler', 'artikler', 'Redaksjonelle signaler basert på nøkkelord; ikke bekreftet markedspåvirkning, prognoser eller investeringsråd.'],
+  fi: ['Uutisanalyysi', 'Signaalit uusimmista artikkeleista', 'Eniten käsitellyt varat', 'Myönteiset artikkelit', 'Kielteiset artikkelit', 'Sekalaiset artikkelit', 'Analysoidut artikkelit', 'artikkelia', 'Avainsanoihin perustuvia toimituksellisia signaaleja; eivät vahvistettua markkinavaikutusta, ennusteita tai sijoitusneuvontaa.'],
+  et: ['Uudiste analüüs', 'Signaalid viimastest artiklitest', 'Enim käsitletud varad', 'Positiivsed artiklid', 'Negatiivsed artiklid', 'Segatud artiklid', 'Analüüsitud artiklid', 'artiklit', 'Märksõnapõhised toimetuslikud signaalid; mitte kinnitatud turumõju, prognoosid ega investeerimisnõuanded.'],
+  lv: ['Ziņu analīze', 'Signāli no jaunākajiem rakstiem', 'Visvairāk aplūkotie aktīvi', 'Pozitīvi raksti', 'Negatīvi raksti', 'Jaukti raksti', 'Analizētie raksti', 'raksti', 'Atslēgvārdos balstīti redakcionāli signāli; nevis apstiprināta tirgus ietekme, prognozes vai ieguldījumu ieteikumi.'],
+  lt: ['Naujienų analizė', 'Signalai iš naujausių straipsnių', 'Dažniausiai aptariamas turtas', 'Teigiami straipsniai', 'Neigiami straipsniai', 'Mišrūs straipsniai', 'Išanalizuoti straipsniai', 'straipsniai', 'Raktažodžiais pagrįsti redakciniai signalai; tai nėra patvirtintas poveikis rinkai, prognozės ar investavimo rekomendacijos.']
 }
 
 const assets = [
@@ -69,11 +69,12 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
     const toneCounts = combined.reduce((counts, value) => {
       const positiveHits = countMatches(value, positiveWords)
       const negativeHits = countMatches(value, negativeWords)
-      if (positiveHits > negativeHits) counts.positive += 1
-      else if (negativeHits > positiveHits) counts.negative += 1
+      if (positiveHits > 0 && negativeHits > 0) counts.mixed += 1
+      else if (positiveHits > 0) counts.positive += 1
+      else if (negativeHits > 0) counts.negative += 1
       else counts.neutral += 1
       return counts
-    }, { positive: 0, negative: 0, neutral: 0 })
+    }, { positive: 0, negative: 0, mixed: 0, neutral: 0 })
     const tone = toneCounts.positive > toneCounts.negative * 1.25 ? 1 : toneCounts.negative > toneCounts.positive * 1.25 ? -1 : 0
     return { mentions: mentions.slice(0, 6), ...toneCounts, tone, count: source.length }
   }, [articles])
@@ -99,7 +100,7 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
             <div className="news-mention" key={item.symbol}>
               <strong>{item.symbol}</strong>
               <span className="news-mention-track"><i style={{ width: `${Math.max(8, item.count / summary.mentions[0].count * 100)}%` }} /></span>
-              <b>{item.count}</b>
+              <b>{item.count} {t[7]}</b>
             </div>
           )) : <p>—</p>}
         </div>
@@ -109,7 +110,8 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
           <div className="news-tone-breakdown">
             <span>{t[3]}: {summary.positive}</span>
             <span>{t[4]}: {summary.negative}</span>
-            <span>{t[5]}: {summary.neutral}</span>
+            <span>{t[5]}: {summary.mixed}</span>
+            <span>{t[9]}: {summary.neutral}</span>
           </div>
           <p className="news-intelligence-disclaimer">{t[8]}</p>
         </div>
