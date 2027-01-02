@@ -30,6 +30,16 @@ const copy = {
   lt: ['Naujienų analizė', 'Signalai iš naujausių straipsnių', 'Dažniausiai aptariamas turtas', 'Teigiami straipsniai', 'Neigiami straipsniai', 'Mišrūs straipsniai', 'Išanalizuoti straipsniai', 'straipsniai', 'Raktažodžiais pagrįsti redakciniai signalai; tai nėra patvirtintas poveikis rinkai, prognozės ar investavimo rekomendacijos.']
 }
 
+const neutralLabels = {
+  en: 'Neutral articles', de: 'Neutrale Artikel', ru: 'Нейтральные статьи', uk: 'Нейтральні статті',
+  es: 'Artículos neutrales', fr: 'Articles neutres', pt: 'Artigos neutros', tr: 'Nötr makaleler',
+  pl: 'Artykuły neutralne', cs: 'Neutrální články', ro: 'Articole neutre', it: 'Articoli neutrali',
+  nl: 'Neutrale artikelen', el: 'Ουδέτερα άρθρα', sk: 'Neutrálne články', hu: 'Semleges cikkek',
+  hr: 'Neutralni članci', sl: 'Nevtralni članki', bg: 'Неутрални статии', sv: 'Neutrala artiklar',
+  da: 'Neutrale artikler', no: 'Nøytrale artikler', fi: 'Neutraalit artikkelit', et: 'Neutraalsed artiklid',
+  lv: 'Neitrāli raksti', lt: 'Neutralūs straipsniai'
+}
+
 const assets = [
   ['BTC', ['bitcoin', 'btc']],
   ['ETH', ['ethereum', 'ether', 'eth']],
@@ -111,7 +121,7 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
             <span>{t[3]}: {summary.positive}</span>
             <span>{t[4]}: {summary.negative}</span>
             <span>{t[5]}: {summary.mixed}</span>
-            <span>{t[9]}: {summary.neutral}</span>
+            <span>{neutralLabels[language] || neutralLabels.en}: {summary.neutral}</span>
           </div>
           <p className="news-intelligence-disclaimer">{t[8]}</p>
         </div>
