@@ -66,10 +66,16 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
       symbol,
       count: combined.reduce((total, articleText) => total + (terms.some(term => hasTerm(articleText, term)) ? 1 : 0), 0)
     })).filter(item => item.count > 0).sort((a, b) => b.count - a.count)
-    const positive = combined.reduce((sum, value) => sum + countMatches(value, positiveWords), 0)
-    const negative = combined.reduce((sum, value) => sum + countMatches(value, negativeWords), 0)
-    const tone = positive > negative * 1.25 ? 1 : negative > positive * 1.25 ? -1 : 0
-    return { mentions: mentions.slice(0, 6), positive, negative, tone, count: source.length }
+    const toneCounts = combined.reduce((counts, value) => {
+      const positiveHits = countMatches(value, positiveWords)
+      const negativeHits = countMatches(value, negativeWords)
+      if (positiveHits > negativeHits) counts.positive += 1
+      else if (negativeHits > positiveHits) counts.negative += 1
+      else counts.neutral += 1
+      return counts
+    }, { positive: 0, negative: 0, neutral: 0 })
+    const tone = toneCounts.positive > toneCounts.negative * 1.25 ? 1 : toneCounts.negative > toneCounts.positive * 1.25 ? -1 : 0
+    return { mentions: mentions.slice(0, 6), ...toneCounts, tone, count: source.length }
   }, [articles])
 
   const toneLabel = summary.tone > 0 ? t[3] : summary.tone < 0 ? t[4] : t[5]
@@ -103,6 +109,7 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
           <div className="news-tone-breakdown">
             <span>{t[3]}: {summary.positive}</span>
             <span>{t[4]}: {summary.negative}</span>
+            <span>{t[5]}: {summary.neutral}</span>
           </div>
           <p className="news-intelligence-disclaimer">{t[8]}</p>
         </div>
