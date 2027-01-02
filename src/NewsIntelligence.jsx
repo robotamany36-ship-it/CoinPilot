@@ -30,6 +30,23 @@ const copy = {
   lt: ['Naujienų analizė', 'Signalai iš naujausių straipsnių', 'Dažniausiai aptariamas turtas', 'Teigiami straipsniai', 'Neigiami straipsniai', 'Mišrūs straipsniai', 'Išanalizuoti straipsniai', 'straipsniai', 'Raktažodžiais pagrįsti redakciniai signalai; tai nėra patvirtintas poveikis rinkai, prognozės ar investavimo rekomendacijos.']
 }
 
+const coverageLabels = {
+  en: 'Asset coverage', de: 'Asset-Abdeckung', ru: 'Упоминания активов в статьях', uk: 'Висвітлення активів у статтях',
+  es: 'Cobertura de activos', fr: 'Couverture des actifs', pt: 'Cobertura de ativos', tr: 'Varlık haber kapsamı',
+  pl: 'Omówienie aktywów', cs: 'Pokrytí aktiv', ro: 'Acoperirea activelor', it: 'Copertura degli asset',
+  nl: 'Behandelde assets', el: 'Κάλυψη περιουσιακών στοιχείων', sk: 'Pokrytie aktív', hu: 'Eszközlefedettség',
+  hr: 'Pokrivenost imovine', sl: 'Pokritost sredstev', bg: 'Отразяване на активи', sv: 'Tillgångsbevakning',
+  da: 'Aktivdækning', no: 'Aktivadekning', fi: 'Omaisuuserien uutisointi', et: 'Varade kajastus',
+  lv: 'Aktīvu atspoguļojums', lt: 'Turto aptarimas'
+}
+const articleSuffixes = {
+  en: 'articles', de: 'Artikel', ru: 'статей', uk: 'статей', es: 'artículos', fr: 'articles',
+  pt: 'artigos', tr: 'makale', pl: 'artykułów', cs: 'článků', ro: 'articole', it: 'articoli',
+  nl: 'artikelen', el: 'άρθρα', sk: 'článkov', hu: 'cikk', hr: 'članaka', sl: 'člankov',
+  bg: 'статии', sv: 'artiklar', da: 'artikler', no: 'artikler', fi: 'artikkelia',
+  et: 'artiklit', lv: 'raksti', lt: 'straipsniai'
+}
+
 const neutralLabels = {
   en: 'Neutral articles', de: 'Neutrale Artikel', ru: 'Нейтральные статьи', uk: 'Нейтральні статті',
   es: 'Artículos neutrales', fr: 'Articles neutres', pt: 'Artigos neutros', tr: 'Nötr makaleler',
@@ -105,12 +122,12 @@ export default function NewsIntelligence({ articles = [], language = 'en' }) {
       </div>
       <div className="news-intelligence-grid">
         <div className="news-intelligence-panel">
-          <h3>{t[2]}</h3>
+          <h3>{coverageLabels[language] || coverageLabels.en}</h3>
           {summary.mentions.length ? summary.mentions.map(item => (
             <div className="news-mention" key={item.symbol}>
               <strong>{item.symbol}</strong>
               <span className="news-mention-track"><i style={{ width: `${Math.max(8, item.count / summary.mentions[0].count * 100)}%` }} /></span>
-              <b>{item.count} {t[7]}</b>
+              <b>{item.count} {articleSuffixes[language] || articleSuffixes.en}</b>
             </div>
           )) : <p>—</p>}
         </div>
