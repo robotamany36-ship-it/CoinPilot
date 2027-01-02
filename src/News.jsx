@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import './News.css'
+import NewsIntelligence from './NewsIntelligence'
 
 const API_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/crypto-news`
 
@@ -1030,6 +1031,8 @@ export default function News({ language = 'ru' }) {
 
       {(!loading || hasArticles) && !showBlockingError && (
         <>
+          <NewsIntelligence articles={articles} language={language} />
+
           <div className="news-results">
             <span>{t.found} {filteredArticles.length}</span>
             <span>{updating ? t.updatingFeed : t.autoUpdate}</span>
